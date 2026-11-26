@@ -825,7 +825,7 @@
     "nombre_curso": "",
     "seccion": "",
     "nombre_taller": "Seminario de Título, sección 2 Taller Ruina",
-    "profesores": "Jenny Abud",
+    "profesores": "Jenny Abud + Renata Carreño",
     "codigo": "DIS8VIAT1_2",
     "horario": "MI 08:30 - 17:20",
     "instagram": "",
@@ -898,7 +898,7 @@
     "nombre_curso": "",
     "seccion": "",
     "nombre_taller": "Seminario de Título, vía Práctica Profesional.",
-    "profesores": "Joaquín Béjares",
+    "profesores": "Claudio Fredes + Felipe Sepúlveda",
     "codigo": "DIS8VIAP1_2",
     "horario": "VI 10:00 - 12:50",
     "instagram": "@mail.udp.cl",
@@ -917,12 +917,14 @@
     "nombre_curso": "",
     "seccion": "",
     "nombre_taller": "Seminario de Título, sección 6",
-    "profesores": "Filipa Briones + Jorge Iván Morales",
+    "profesores": "Jorge Iván Morales + Filipa Briones",
     "codigo": "DIS8VIAT1_2",
     "horario": "MI 10:00 - 18:45",
     "instagram": "",
     "descripcion": "",
-    "imagenes": []
+    "imagenes": [
+      "p58_03.jpg"
+    ]
   },
   {
     "pagina": 58,
@@ -935,6 +937,150 @@
     "horario": "MI 10:00 - 18:45",
     "instagram": "",
     "descripcion": "",
-    "imagenes": []
+    "imagenes": [
+      "p60_04.jpg"
+    ]
+  },
+  {
+    "pagina": 58,
+    "categoria": "Proyecto de Título",
+    "nombre_curso": "",
+    "seccion": "",
+    "nombre_taller": "Proyecto de Título, sección 1: Taller Singular",
+    "profesores": "Héctor Novoa + Natalia Rosselot",
+    "codigo": "DIS8VIAT2_2",
+    "horario": "MI 10:00 - 18:45",
+    "instagram": "",
+    "descripcion": "El Seminario y Taller de Título se plantea como una plataforma de formación avanzada centrada en la noción de \"lo Singular\". Esta categoría define la capacidad del estudiante para generar una propuesta de valor única, resultado de una combinación irreductible entre su visión personal y su competencia técnica. Entendemos este concepto no como una mera distinción estética, sino como la huella irrepetible que cada estudiante construye durante su formación; una síntesis de mirada crítica, criterio y método, situada en un contexto específico y verificable en sus resultados. El propósito del curso es acompañar el desarrollo integral del proyecto de título de todas las menciones, entendiéndolo como el hito de transición entre la academia y el ejercicio profesional. A través de una metodología que fomenta la autonomía y la reflexión crítica, se busca que el estudiante consolide una mirada proyectual propia, capaz de transformar contextos y generar nuevo conocimiento. El taller incentiva el desarrollo de soluciones que posean un alto compromiso formal en términos de exploración creativa contemporánea, viabilidad técnica y económica, aptas para la postulación a fondos concursables, el patentamiento o la inserción en el mercado, posicionando al diseño como una herramienta estratégica de transformación social y cultural. Respecto a resultados de los(as) titulados(as) del taller, un hito relevante es la obtención del 1er lugar del premio Chile-Diseño academia en las últimas 3 versiones.",
+    "imagenes": [
+      "p58_00.jpg",
+      "p58_01.jpg",
+      "p58_02.jpg",
+      "p58_03.jpg",
+      "p58_04.jpg",
+      "p58_05.jpg"
+    ]
+  },
+  {
+    "pagina": 59,
+    "categoria": "Proyecto de Título",
+    "nombre_curso": "",
+    "seccion": "",
+    "nombre_taller": "Proyecto de Título, sección 2 Taller Ruina",
+    "profesores": "Jenny Abud + Renata Carreño",
+    "codigo": "DIS8VIAT2_2",
+    "horario": "MI 08:30 - 17:20",
+    "instagram": "",
+    "descripcion": "Taller Ruina es un curso de quinto año de la Escuela de diseño, este año 2026 es su quinta versión que se imparte. Este taller se especializa en temáticas de Patrimonio, Cultura, Derechos Humanos y Diseño, este último su foco es desde investigaciones sobre la disciplina del diseño y análisis de metodologías, historia, etc. es decir un aporte a la disciplina misma desde investigaciones. La metodología del taller está dada por: primer semestre con Seminario de investigación es decir desde el diseño iniciamos una investigación con temas de interés por parte del estudiante, (pero enmarcados en los pilares del taller). Lectoescritura como herramienta para investigar y escribir. Entrega de una estructura de informe para construcción de marco teórico. Al finalizar la etapa de Seminario, pueden definir si su proyecto continúa en investigación o creación. Nuestras principales características son un taller con énfasis en el vínculo con el medio (segundo semestre) trabajo colaborativo de investigación y luego de creación desde un grupo curso (durante todo el año), generando una red de apoyo entre pares, desde investigaciones similares hasta creación de proyecto. El año 2025, 7 estudiantes fueron de Diseño industrial y 8 de mención gráfica. Premios Chile Diseño 2024; Sebastián Romero, Martín Leiva, Antonieta Pavéz; Latin American Design Awards 2025, Martín Leiva. Ejemplos de Vínculo con el medio: Biblioteca Nacional Daniela Martínez (2024), Carolina Leyton (2025), Instituto MICARE Perla Arrué (2022), Municipalidad de Pucón Consuelo Messa (2024), Laboratorio regenerativo UCV Alicia Silva (2025), entre otros.",
+    "imagenes": [
+      "p59_00.jpg",
+      "p59_01.jpg",
+      "p59_02.jpg",
+      "p59_03.jpg"
+    ]
+  },
+  {
+    "pagina": 60,
+    "categoria": "Proyecto de Título",
+    "nombre_curso": "",
+    "seccion": "",
+    "nombre_taller": "Proyecto de Título, sección 3: Taller Estratégico",
+    "profesores": "Cristian González y + Valentina Pizarro",
+    "codigo": "DIS8VIAT2_2",
+    "horario": "MI 10:00 - 18:45",
+    "instagram": "",
+    "descripcion": "El taller de titulación se centra en la estrategia como herramienta clave para el desarrollo de proyectos significativos y efectivos. Los estudiantes aprenderán a identificar oportunidades de diseño a través de un enfoque centrado en el usuario, para crear soluciones que respondan a las necesidades del mercado. El taller fomenta la colaboración entre los estudiantes, quienes trabajan en equipos multidisciplinarios para enriquecer el proceso de diseño. A través de dinámicas prácticas, se les anima a experimentar con prototipos y recibir retroalimentación constante. Al final del taller, los participantes no solo presentarán sus proyectos finales, sino que también obtendrán habilidades para pensar estratégicamente y aplicar métodos que les permitan identificar y capitalizar nuevas oportunidades en el ámbito del diseño. Los estudiantes tendrán la oportunidad de profundizar en temas de su interés, abriendo la puerta a una especialización que podrán desarrollar a lo largo de su carrera profesional. Los ámbitos de patrimonio, educación, diseño social y diseño de productos, entre otros, son parte de los escenarios donde los alumnos van a desenvolverse. Este enfoque les permitirá no solo adquirir conocimientos técnicos, sino también explorar sus inquietudes, posicionándose de manera competitiva en el mercado laboral con experiencia. El objetivo central del taller es preparar a los diseñadores para enfrentar los desafíos del mundo profesional con un enfoque sólido, basado en la investigación, especialización y diseño.",
+    "imagenes": [
+      "p60_00.jpg",
+      "p60_01.jpg",
+      "p60_02.jpg",
+      "p60_03.jpg",
+      "p60_04.jpg",
+      "p60_05.jpg"
+    ]
+  },
+  {
+    "pagina": 61,
+    "categoria": "Proyecto de Título",
+    "nombre_curso": "Proyecto de Título,",
+    "seccion": "DIS8VIAT1_2-04 · :",
+    "nombre_taller": "",
+    "profesores": "Guadalupe Gajardo y + Antonieta Aguayo",
+    "codigo": "DIS8VIAT2_2",
+    "horario": "MI 10:00 - 18:45",
+    "instagram": "",
+    "descripcion": "El taller tiene como pilar el desarrollo y la innovación en el ámbito de la industria textil, mediante una metodología de investigación aplicada orientada a la exploración, el análisis y la experimentación de materiales, técnicas y procesos, con el fin de generar propuestas textiles innovadoras y pertinentes dentro del contexto local. Durante el primer semestre, iniciamos un proceso de investigación y aplicación en áreas y técnicas específicas vinculadas al vestuario, la economía y los procesos circulares, así como a la innovación en el desarrollo o mejoramiento de materias primas textiles, entre otros enfoques. En el segundo semestre, se profundiza en el proceso y/o técnica desarrollada, con el objetivo de consolidar un producto viable y con impacto social, cultural o ambiental mediante visiones críticas y soluciones reales en relación al contexto en que se desarrolla la investigación. En este taller hemos desarrollado proyectos como la creación de un nuevo textil a partir de retazos descartados de fibras sintéticas, Textil no tejido a partir de Fibras recicladas, Desarrollo de investigación textil a base de material biocelular como alternativa en la industria del cuero, Revalorización de Residuos, Descartes Industriales de terrazo y Mármol, Transformación el vellón de lana, subproducto descartado de la industria ovina chilena, entre otros.",
+    "imagenes": [
+      "p61_00.jpg",
+      "p61_01.jpg",
+      "p61_02.jpg",
+      "p61_03.jpg"
+    ]
+  },
+  {
+    "pagina": 62,
+    "categoria": "Proyecto de Título",
+    "nombre_curso": "",
+    "seccion": "",
+    "nombre_taller": "Proyecto de Título, sección 5: DIP Diseño de Interfaces Phygitales",
+    "profesores": "Sergio Majluf y + Simón Gallardo",
+    "codigo": "DIS8VIAT2_2",
+    "horario": "MI 10:00 - 18:45",
+    "instagram": "",
+    "descripcion": "Se concibe como un proceso de diseño integral orientado al desarrollo de soluciones phygital, entendidas como sistemas donde lo físico y lo digital se articulan para responder a una problemática real, pertinente y contextualizada. En concordancia con los lineamientos formativos de buscamos proyectos que aborden el diseño como una orquestación de experiencias, donde la dimensión material, tecnológica, simbólica y de uso se integran en una propuesta con sentido social, técnico y cultural. El proceso se estructura en tres momentos entre el seminario y su continuidad en Proyecto de Título: ● Investigación y diagnóstico, orientados a comprender en profundidad el problema de diseño, su contexto y los actores involucrados, identificando una tensión relevante que justifique la propuesta. ● Ideación y definición del sistema phygital, donde se exploran y deciden las estrategias de articulación entre lo físico y lo digital asegurando coherencia entre la intención proyectual, la experiencia de usuario y los medios tecnológicos seleccionados. ● Prototipado y validación, entendidos como un proceso iterativo de prueba, error y ajuste. El prototipo se utiliza como herramienta de pensamiento y evaluación, permitiendo contrastar la hipótesis de diseño con usuarios reales y con los objetivos planteados.",
+    "imagenes": [
+      "p62_00.jpg",
+      "p62_01.jpg",
+      "p62_02.jpg"
+    ]
+  },
+  {
+    "pagina": 63,
+    "categoria": "Proyecto de Título",
+    "nombre_curso": "",
+    "seccion": "",
+    "nombre_taller": "Proyecto de Título, vía Práctica Profesional.",
+    "profesores": "Claudio Fredes + Felipe Sepúlveda",
+    "codigo": "DIS8VIAP2_2",
+    "horario": "VI 10:00 - 12:50",
+    "instagram": "@mail.udp.cl",
+    "descripcion": "El Taller de Titulación Profesional (TP1) es un curso orientado a la inserción laboral y a la consolidación de competencias profesionales mediante una experiencia prolongada en contextos reales de trabajo. A lo largo de dos semestres, los estudiantes se incorporan a una oficina, empresa o institución colaboradora, participando activamente en el desarrollo de proyectos de diseño y aportando con conocimientos técnicos, creativos, estratégicos e investigativos propios del perfil del diseñador UDP. Esta integración busca fortalecer la capacidad de análisis, gestión y resolución de problemas en un entorno laboral exigente y profesional. El programa cuenta con un listado de organizaciones asociadas en las que los y las estudiantes pueden integrarse, entre ellas: ● Cromolux ● Teks ● Teatro Municipal de Santiago ● Museo Nacional de Bellas Artes ● Museo Interactivo Mirador (MIM) ● Museo Taller ● Otros Pérez ● Entre otras instituciones colaboradoras Durante el proceso, cada estudiante trabaja bajo la supervisión de un/a profesional de la institución y con el acompañamiento académico de un/a docente de la Escuela, quien orienta el análisis crítico de la experiencia y la elaboración de propuestas de valor para la organización. En el primer semestre se trabaja en media jornada, y en el segundo, en jornada completa. Al finalizar el año académico, los proyectos desarrollados son presentados ante una comisión evaluadora como cierre del proceso de titulación.",
+    "imagenes": [
+      "p63_00.jpg",
+      "p63_01.jpg",
+      "p63_02.jpg",
+      "p63_03.jpg",
+      "p63_04.jpg"
+    ]
+  },
+  {
+    "pagina": 58,
+    "categoria": "Proyecto de Título",
+    "nombre_curso": "",
+    "seccion": "",
+    "nombre_taller": "Proyecto de Título, sección 6",
+    "profesores": "Jorge Iván Morales + Filipa Briones",
+    "codigo": "DIS8VIAT2_2",
+    "horario": "MI 10:00 - 18:45",
+    "instagram": "",
+    "descripcion": "",
+    "imagenes": [
+      "p58_03.jpg"
+    ]
+  },
+  {
+    "pagina": 58,
+    "categoria": "Proyecto de Título",
+    "nombre_curso": "",
+    "seccion": "",
+    "nombre_taller": "Proyecto de Título, sección 7",
+    "profesores": "Marycarmen Muñoz + Luca Dalbosco",
+    "codigo": "DIS8VIAT2_2",
+    "horario": "MI 10:00 - 18:45",
+    "instagram": "",
+    "descripcion": "",
+    "imagenes": [
+      "p60_04.jpg"
+    ]
   }
 ]
