@@ -1,0 +1,188 @@
+{
+ "_descripcion": "Convenios de la Escuela de Diseno UDP con coordenadas geograficas reales (WGS84). Reemplaza las posiciones de lienzo del mapa anterior, que tenian un desplazamiento sistematico de unos 190 m respecto de OpenStreetMap.",
+ "_fecha": "2026-11-26",
+ "_total": 16,
+ "_verificadas": 16,
+ "convenios": [
+  {
+   "sigla": "MSSA",
+   "nombre": "Museo de la Solidaridad S. Allende",
+   "lat": -33.454204,
+   "lon": -70.667715,
+   "direccion": "Museo de la Solidaridad Salvador Allende, 475, República, Santiago, Provincia de Santiago, Región Metropolitana de Santiago, 8320000, Chile",
+   "comuna": "Santiago",
+   "fuente": "OpenStreetMap / Nominatim",
+   "verificada": true,
+   "precision": "numero"
+  },
+  {
+   "sigla": "CEINA",
+   "nombre": "Centro Cultural CEINA",
+   "lat": -33.445308,
+   "lon": -70.650245,
+   "direccion": "Centro Arte Alameda - Sala Ceina, 33, Arturo Prat, Santiago, Provincia de Santiago, Región Metropolitana de Santiago, 8320000, Chile",
+   "comuna": "Santiago",
+   "fuente": "OpenStreetMap / Nominatim",
+   "verificada": true,
+   "precision": "numero"
+  },
+  {
+   "sigla": "MNBA",
+   "nombre": "Museo Nacional de Bellas Artes",
+   "lat": -33.435339,
+   "lon": -70.643578,
+   "direccion": "Museo Nacional de Bellas Artes, 650, José Miguel de la Barra, Santiago, Provincia de Santiago, Región Metropolitana de Santiago, 8320000, Chile",
+   "comuna": "Santiago",
+   "fuente": "OpenStreetMap / Nominatim",
+   "verificada": true,
+   "precision": "numero"
+  },
+  {
+   "sigla": "BN",
+   "nombre": "Biblioteca Nacional de Chile",
+   "lat": -33.442064,
+   "lon": -70.645665,
+   "direccion": "Biblioteca Nacional de Chile, 651, Avenida Libertador Bernardo O'Higgins, Santiago, Provincia de Santiago, Región Metropolitana de Santiago, 8320000, Chile",
+   "comuna": "Santiago",
+   "fuente": "OpenStreetMap / Nominatim",
+   "verificada": true,
+   "precision": "numero"
+  },
+  {
+   "sigla": "TM",
+   "nombre": "Teatro Municipal de Santiago",
+   "lat": -33.441167,
+   "lon": -70.647567,
+   "direccion": "Teatro Municipal de Santiago, 794, Agustinas, Santiago, Provincia de Santiago, Región Metropolitana de Santiago, 8320000, Chile",
+   "comuna": "Santiago",
+   "fuente": "OpenStreetMap / Nominatim",
+   "verificada": true,
+   "precision": "numero"
+  },
+  {
+   "sigla": "MIM",
+   "nombre": "Museo Interactivo Mirador",
+   "lat": -33.518857,
+   "lon": -70.613321,
+   "direccion": "Museo Interactivo Mirador, Explanada MIM, Villa Ovalle, La Granja, Santiago, Provincia de Santiago, Región Metropolitana de Santiago, 8320000, Chile",
+   "comuna": "La Granja",
+   "fuente": "OpenStreetMap / Nominatim",
+   "verificada": true,
+   "precision": "numero"
+  },
+  {
+   "sigla": "MAVI",
+   "nombre": "Museo de Artes Visuales",
+   "lat": -33.437625,
+   "lon": -70.640621,
+   "direccion": "Museo de Artes Visuales, 307, José Victorino Lastarria, Santiago, Provincia de Santiago, Región Metropolitana de Santiago, 8320000, Chile",
+   "comuna": "Santiago",
+   "fuente": "OpenStreetMap / Nominatim",
+   "verificada": true,
+   "precision": "numero"
+  },
+  {
+   "sigla": "ATQN",
+   "nombre": "Museo Artequin",
+   "lat": -33.444651,
+   "lon": -70.684112,
+   "direccion": "Museo Artequin, 3530, Avenida Portales, Santiago, Estación Central, Santiago, Provincia de Santiago, Región Metropolitana de Santiago, 8320000, Chile",
+   "comuna": "Estación Central",
+   "fuente": "OpenStreetMap / Nominatim",
+   "verificada": true,
+   "precision": "numero"
+  },
+  {
+   "sigla": "EFE",
+   "nombre": "Empresa de Ferrocarriles del Estado",
+   "lat": -33.44169,
+   "lon": -70.653021,
+   "direccion": "Edificio Plaza Constitucion, Morande 115, Santiago",
+   "comuna": "Santiago",
+   "fuente": "Direccion entregada por la Escuela, geocodificada con Nominatim",
+   "verificada": true,
+   "nota": "Sede del convenio segun la Escuela (Morande 115, piso 5). Se descarta el edificio corporativo de Exposicion 221 que habia encontrado la geocodificacion automatica.",
+   "precision": "numero"
+  },
+  {
+   "sigla": "MMDDHH",
+   "nombre": "Museo de la Memoria y los DDHH",
+   "lat": -33.439744,
+   "lon": -70.679405,
+   "direccion": "Museo de la Memoria y los Derechos Humanos, 501, Matucana, Santiago, Quinta Normal, Santiago, Provincia de Santiago, Región Metropolitana de Santiago, 8500000, Chile",
+   "comuna": "Quinta Normal",
+   "fuente": "OpenStreetMap / Nominatim",
+   "verificada": true,
+   "precision": "numero"
+  },
+  {
+   "sigla": "MEGM",
+   "nombre": "Museo de la Ed. Gabriela Mistral",
+   "lat": -33.441749,
+   "lon": -70.67828,
+   "direccion": "Museo de la Educación Gabriela Mistral, Compañía de Jesús, Santiago, Provincia de Santiago, Región Metropolitana de Santiago, 8320000, Chile",
+   "comuna": "Santiago",
+   "fuente": "OpenStreetMap / Nominatim",
+   "verificada": true,
+   "precision": "numero"
+  },
+  {
+   "sigla": "TECHO",
+   "nombre": "Fundacion TECHO Chile",
+   "lat": -33.507625,
+   "lon": -70.635447,
+   "direccion": "Departamental 440, San Joaquin (edificio etiquetado CFT Infocap)",
+   "comuna": "",
+   "fuente": "OpenStreetMap / Nominatim",
+   "verificada": true,
+   "nota": "Direccion confirmada en cl.techo.org/contacto (Departamental 440, San Joaquin). En OSM ese edificio figura como CFT Infocap.",
+   "precision": "numero"
+  },
+  {
+   "sigla": "RECOLETA",
+   "nombre": "I. Municipalidad de Recoleta",
+   "lat": -33.401851,
+   "lon": -70.643668,
+   "direccion": "Ilustre Municipalidad de Recoleta, Avenida Recoleta, Población La Consistorial, Recoleta, Santiago, Provincia de Santiago, Región Metropolitana de Santiago, 8320000, Chile",
+   "comuna": "Recoleta",
+   "fuente": "OpenStreetMap / Nominatim",
+   "verificada": true,
+   "precision": "numero"
+  },
+  {
+   "sigla": "MOBIL",
+   "nombre": "MOBIL Arquitectos",
+   "lat": -33.405999,
+   "lon": -70.570417,
+   "direccion": "Los Militares 5885, Nueva Las Condes, Las Condes",
+   "comuna": "Las Condes",
+   "fuente": "Direccion entregada por la Escuela, geocodificada con Nominatim",
+   "verificada": true,
+   "nota": "Edificio de oficinas identificado en OSM en el numero exacto.",
+   "precision": "numero"
+  },
+  {
+   "sigla": "AOA",
+   "nombre": "Asociacion Oficinas de Arquitectos",
+   "lat": -33.405999,
+   "lon": -70.570417,
+   "direccion": "Los Militares, Nueva Las Condes, Las Condes",
+   "comuna": "Las Condes",
+   "fuente": "Direccion corregida por la Escuela, geocodificada con Nominatim",
+   "verificada": true,
+   "nota": "Direccion corregida por la Escuela: Los Militares, Las Condes (no Juan de Dios Vial Correa, Providencia). La Escuela no dio el numero, asi que el punto queda en Los Militares 5885, el unico portal concreto que tenemos en esa calle y el mismo edificio de oficinas donde esta MOBIL. Falta confirmar el numero de la AOA para fijar el portal.",
+   "precision": "calle"
+  },
+  {
+   "sigla": "CROX",
+   "nombre": "Galeria Isabel Croxatto",
+   "lat": -33.417637,
+   "lon": -70.595871,
+   "direccion": "Isabel Croxatto Galería, Napoleón, El Golf, Las Condes, Santiago, Provincia de Santiago, Región Metropolitana de Santiago, 8320000, Chile",
+   "comuna": "Las Condes",
+   "fuente": "OpenStreetMap / Nominatim",
+   "verificada": true,
+   "precision": "numero"
+  }
+ ]
+}

@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Convenios — Vista en volumen</title>
+<style>
+  @font-face{font-family:'NectoMono';
+    src:url('../assets/fonts/NectoMono-Regular.woff2') format('woff2'),
+        url('../assets/fonts/NectoMono-Regular.otf') format('opentype');
+    font-weight:400; font-style:normal; font-display:swap;}
+  @font-face{font-family:'WorkSans';
+    src:url('../assets/fonts/WorkSans-Regular.woff2') format('woff2'),
+        url('../assets/fonts/WorkSans-Regular.ttf') format('truetype');
+    font-weight:400 800; font-style:normal; font-display:swap;}
+  :root{ --ink:#111; --paper:#f4f4f4; --dim:rgba(17,17,17,.55); --faint:rgba(17,17,17,.3);
+         --line:rgba(17,17,17,.35); --accent:#4a8cb0; }
+  *,*::before,*::after{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%;}
+  body{background:var(--paper); color:var(--ink);
+    font-family:'WorkSans',system-ui,sans-serif; -webkit-font-smoothing:antialiased; overflow:hidden;}
+
+  /* ---------- escenario ---------- */
+  #esc{position:fixed; inset:0;}
+  #lienzo{position:absolute; inset:0; width:100%; height:100%; display:block;
+    cursor:grab; touch-action:none;}
+  #lienzo.arrastrando{cursor:grabbing;}
+
+  /* trama de cruces, como en los otros diagramas */
+  #esc::before{content:''; position:absolute; inset:0; z-index:0; pointer-events:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48'><g stroke='%23111' stroke-width='.8' stroke-opacity='.13' stroke-linecap='square' fill='none'><path d='M24 20v8M20 24h8'/></g></svg>");
+    background-size:48px 48px;}
+
+  /* ---------- encabezado ---------- */
+  .top{position:absolute; top:0; left:0; right:0; z-index:5; padding:16px 20px;
+    display:flex; justify-content:space-between; align-items:flex-start; gap:24px; pointer-events:none;}
+  .tag{font-family:'NectoMono',monospace; font-size:14px; letter-spacing:.22em; text-transform:uppercase;
+    background:var(--paper); box-shadow:0 0 0 6px var(--paper);}
+  .tag small{display:block; opacity:.6; margin-top:3px; letter-spacing:.16em; font-size:11px;}
+  .modo{text-align:right; font-family:'NectoMono',monospace; font-size:11px; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--dim); background:var(--paper); box-shadow:0 0 0 6px var(--paper);}
+
+  /* ---------- listas laterales ---------- */
+  .rail{position:absolute; z-index:4; width:260px; top:92px; bottom:84px;
+    display:flex; flex-direction:column; gap:2px; overflow:hidden;
+    background:var(--paper); box-shadow:0 0 0 7px var(--paper);}
+  .rail.iz{left:28px;}
+  .rail.de{right:28px; text-align:right;}
+  .rail h5{font-family:'NectoMono',monospace; font-size:10px; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--dim); margin-bottom:8px;}
+  .fila{display:flex; align-items:baseline; gap:9px; padding:3px 0; cursor:pointer;
+    border-bottom:1px solid rgba(17,17,17,.12); transition:color .15s;}
+  .rail.de .fila{flex-direction:row-reverse;}
+  .fila b{font-family:'NectoMono',monospace; font-weight:400; font-size:11px; letter-spacing:.05em;
+    flex:none; min-width:62px;}
+  .rail.de .fila b{text-align:right;}
+  .fila span{font-size:10.5px; line-height:1.3; color:var(--dim);}
+  .fila:hover,.fila.on{color:var(--ink);}
+  .fila:hover span,.fila.on span{color:var(--ink);}
+  .fila.on b::after{content:' ●'; font-size:8px; vertical-align:middle;}
+  .rail.de .fila.on b::before{content:'● '; font-size:8px; vertical-align:middle;}
+  .rail.de .fila.on b::after{content:none;}
+
+  /* ---------- controles ---------- */
+  .ctrl{position:absolute; left:50%; transform:translateX(-50%); bottom:22px; z-index:6;
+    display:flex; flex-direction:column; align-items:center; gap:8px;}
+  .ctrl .botonera{display:flex; gap:8px; align-items:center;}
+  .btn{font-family:'NectoMono',monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase;
+    padding:8px 14px; border:1px solid var(--ink); background:var(--paper); color:var(--ink);
+    cursor:pointer; transition:background .16s, color .16s;}
+  .btn:hover{background:var(--ink); color:var(--paper);}
+  .btn[aria-pressed="true"]{background:var(--ink); color:var(--paper);}
+  .pista{font-family:'NectoMono',monospace; font-size:9.5px; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--faint); background:var(--paper); padding:0 6px;}
+
+  /* ---------- ficha ---------- */
+  .ficha{position:absolute; z-index:7; left:50%; transform:translateX(-50%); top:84px;
+    background:var(--ink); color:var(--paper); padding:12px 16px; max-width:420px;
+    opacity:0; pointer-events:none; transition:opacity .2s;}
+  .ficha.vis{opacity:1;}
+  .ficha b{display:block; font-family:'NectoMono',monospace; font-weight:400; font-size:15px;
+    letter-spacing:.08em; text-transform:uppercase;}
+  .ficha span{display:block; font-size:12px; margin-top:5px; opacity:.85;}
+  .ficha em{display:block; font-style:normal; font-family:'NectoMono',monospace; font-size:9px;
+    letter-spacing:.1em; text-transform:uppercase; margin-top:7px; opacity:.6;}
+
+  @media (max-width:1100px){ .rail{display:none;} }
+</style>
+</head>
+<body>
+
+  <div id="esc">
+    <canvas id="lienzo"></canvas>
+    <header class="top">
+      <div class="tag">Convenios<small>Escuela de Diseño UDP · vista en volumen</small></div>
+      <div class="modo" id="modo">Arrastra para girar · rueda para acercar</div>
+    </header>
+    <aside class="rail iz" id="railIz"></aside>
+    <aside class="rail de" id="railDe"></aside>
+    <div class="ficha" id="ficha" role="status"></div>
+    <div class="ctrl">
+      <div class="botonera">
+        <button class="btn" id="bReset" type="button">Volver a origen</button>
+        <button class="btn" id="bGirar" type="button" aria-pressed="false">Girar solo</button>
+        <button class="btn" id="bComunas" type="button" aria-pressed="true">Comunas</button>
+      </div>
+      <span class="pista" id="pista">16 convenios</span>
+    </div>
+  </div>
+
+<script>
+(function(){
+  "use strict";
+  /* 16 convenios con coordenadas reales (WGS84). Fuente: assets/data/convenios.json */
+  const CONV=[{"s":"MSSA","n":"Museo de la Solidaridad S. Allende","lat":-33.454204,"lon":-70.667715,"d":"Museo de la Solidaridad Salvador Allende, 475, República, Santiago, Provincia de Santiago, Región Metropolitana de Santiago, 8320000, Chile","c":"Santiago","pr":"numero"},{"s":"CEINA","n":"Centro Cultural CEINA","lat":-33.445308,"lon":-70.650245,"d":"Centro Arte Alameda - Sala Ceina, 33, Arturo Prat, Santiago, Provincia de Santiago, Región Metropolitana de Santiago, 8320000, Chile","c":"Santiago","pr":"numero"},{"s":"MNBA","n":"Museo Nacional de Bellas Artes","lat":-33.435339,"lon":-70.643578,"d":"Museo Nacional de Bellas Artes, 650, José Miguel de la Barra, Santiago, Provincia de Santiago, Región Metropolitana de Santiago, 8320000, Chile","c":"Santiago","pr":"numero"},{"s":"BN","n":"Biblioteca Nacional de Chile","lat":-33.442064,"lon":-70.645665,"d":"Biblioteca Nacional de Chile, 651, Avenida Libertador Bernardo O'Higgins, Santiago, Provincia de Santiago, Región Metropolitana de Santiago, 8320000, Chile","c":"Santiago","pr":"numero"},{"s":"TM","n":"Teatro Municipal de Santiago","lat":-33.441167,"lon":-70.647567,"d":"Teatro Municipal de Santiago, 794, Agustinas, Santiago, Provincia de Santiago, Región Metropolitana de Santiago, 8320000, Chile","c":"Santiago","pr":"numero","p":["Interpretacion Audiovisual Teatro Municipal de Santiago","Antonieta Lopez, Camilo Zuniga"]},{"s":"MIM","n":"Museo Interactivo Mirador","lat":-33.518857,"lon":-70.613321,"d":"Museo Interactivo Mirador, Explanada MIM, Villa Ovalle, La Granja, Santiago, Provincia de Santiago, Región Metropolitana de Santiago, 8320000, Chile","c":"La Granja","pr":"numero"},{"s":"MAVI","n":"Museo de Artes Visuales","lat":-33.437625,"lon":-70.640621,"d":"Museo de Artes Visuales, 307, José Victorino Lastarria, Santiago, Provincia de Santiago, Región Metropolitana de Santiago, 8320000, Chile","c":"Santiago","pr":"numero"},{"s":"ATQN","n":"Museo Artequin","lat":-33.444651,"lon":-70.684112,"d":"Museo Artequin, 3530, Avenida Portales, Santiago, Estación Central, Santiago, Provincia de Santiago, Región Metropolitana de Santiago, 8320000, Chile","c":"Estación Central","pr":"numero"},{"s":"EFE","n":"Empresa de Ferrocarriles del Estado","lat":-33.44169,"lon":-70.653021,"d":"Edificio Plaza Constitucion, Morande 115, Santiago","c":"Santiago","pr":"numero"},{"s":"MMDDHH","n":"Museo de la Memoria y los DDHH","lat":-33.439744,"lon":-70.679405,"d":"Museo de la Memoria y los Derechos Humanos, 501, Matucana, Santiago, Quinta Normal, Santiago, Provincia de Santiago, Región Metropolitana de Santiago, 8500000, Chile","c":"Quinta Normal","pr":"numero","p":["Repositorio Digital Archivo de Extranjeria, Memoria y Derechos Humanos 1973-1990","Antonieta Lopez, Camilo Zuniga · +3 proyectos mas"]},{"s":"MEGM","n":"Museo de la Ed. Gabriela Mistral","lat":-33.441749,"lon":-70.67828,"d":"Museo de la Educación Gabriela Mistral, Compañía de Jesús, Santiago, Provincia de Santiago, Región Metropolitana de Santiago, 8320000, Chile","c":"Santiago","pr":"numero"},{"s":"TECHO","n":"Fundacion TECHO Chile","lat":-33.507625,"lon":-70.635447,"d":"Departamental 440, San Joaquin (edificio etiquetado CFT Infocap)","c":"","pr":"numero"},{"s":"RECOLETA","n":"I. Municipalidad de Recoleta","lat":-33.401851,"lon":-70.643668,"d":"Ilustre Municipalidad de Recoleta, Avenida Recoleta, Población La Consistorial, Recoleta, Santiago, Provincia de Santiago, Región Metropolitana de Santiago, 8320000, Chile","c":"Recoleta","pr":"numero"},{"s":"MOBIL","n":"MOBIL Arquitectos","lat":-33.405999,"lon":-70.570417,"d":"Los Militares 5885, Nueva Las Condes, Las Condes","c":"Las Condes","pr":"numero"},{"s":"AOA","n":"Asociacion Oficinas de Arquitectos","lat":-33.405999,"lon":-70.570417,"d":"Los Militares, Nueva Las Condes, Las Condes","c":"Las Condes","pr":"calle"},{"s":"CROX","n":"Galeria Isabel Croxatto","lat":-33.417637,"lon":-70.595871,"d":"Isabel Croxatto Galería, Napoleón, El Golf, Las Condes, Santiago, Provincia de Santiago, Región Metropolitana de Santiago, 8320000, Chile","c":"Las Condes","pr":"numero"}];
+  /* contorno de las comunas donde caen los convenios, simplificado a ~7 m */
+  const COMUNAS=[{"n":"Recoleta","p":[[-70.65827,-33.40013],[-70.65722,-33.40532],[-70.65304,-33.4064],[-70.65327,-33.40721],[-70.65316,-33.40724],[-70.65314,-33.40942],[-70.65324,-33.40961],[-70.65349,-33.4096],[-70.6535,-33.41128],[-70.65268,-33.41128],[-70.65266,-33.41743],[-70.65161,-33.4175],[-70.65015,-33.41776],[-70.65081,-33.42143],[-70.65107,-33.42342],[-70.65173,-33.43099],[-70.6516,-33.43195],[-70.6354,-33.4357],[-70.63627,-33.43069],[-70.63598,-33.42986],[-70.63357,-33.42656],[-70.62985,-33.42032],[-70.6275,-33.41961],[-70.62499,-33.41791],[-70.62402,-33.41713],[-70.62306,-33.41609],[-70.62153,-33.41492],[-70.62085,-33.41351],[-70.61951,-33.41207],[-70.61724,-33.41154],[-70.616,-33.41091],[-70.61448,-33.40938],[-70.61387,-33.40901],[-70.61255,-33.40843],[-70.61124,-33.40751],[-70.61084,-33.40703],[-70.61045,-33.40607],[-70.61013,-33.40558],[-70.62492,-33.39412],[-70.62831,-33.3922],[-70.63831,-33.38481],[-70.64128,-33.38275],[-70.64315,-33.38167],[-70.64514,-33.38076],[-70.6568,-33.37641],[-70.6576,-33.37797],[-70.65773,-33.37854],[-70.65748,-33.38337],[-70.65712,-33.38659],[-70.65742,-33.38888],[-70.65721,-33.3928],[-70.65782,-33.39809],[-70.65827,-33.40013]]},{"n":"Quinta Normal","p":[[-70.72246,-33.4117],[-70.72183,-33.41224],[-70.71936,-33.41326],[-70.71711,-33.41466],[-70.71591,-33.41513],[-70.71676,-33.41661],[-70.71846,-33.42385],[-70.72026,-33.43052],[-70.72154,-33.43663],[-70.71033,-33.43818],[-70.70709,-33.43808],[-70.70737,-33.442],[-70.70734,-33.44606],[-70.70712,-33.44881],[-70.69819,-33.44769],[-70.6923,-33.44799],[-70.69172,-33.44012],[-70.69184,-33.43926],[-70.68414,-33.43872],[-70.68429,-33.43756],[-70.68374,-33.43753],[-70.68371,-33.43652],[-70.68103,-33.43602],[-70.68092,-33.43727],[-70.68081,-33.43727],[-70.68079,-33.4375],[-70.68106,-33.43752],[-70.68108,-33.4373],[-70.68196,-33.43741],[-70.68191,-33.43796],[-70.68177,-33.43795],[-70.68172,-33.43856],[-70.68008,-33.43844],[-70.6806,-33.43302],[-70.68072,-33.43005],[-70.6806,-33.42899],[-70.6801,-33.42809],[-70.67966,-33.42765],[-70.67915,-33.42732],[-70.67776,-33.4267],[-70.67697,-33.42658],[-70.6718,-33.42833],[-70.67179,-33.42758],[-70.67147,-33.42651],[-70.67291,-33.42606],[-70.67532,-33.42506],[-70.67903,-33.42324],[-70.68016,-33.42282],[-70.68175,-33.42248],[-70.68496,-33.42081],[-70.68826,-33.4198],[-70.68977,-33.41881],[-70.69072,-33.41838],[-70.69176,-33.41716],[-70.69207,-33.41654],[-70.69299,-33.41544],[-70.69498,-33.41366],[-70.69692,-33.41252],[-70.69779,-33.41211],[-70.69913,-33.41095],[-70.70074,-33.40979],[-70.70224,-33.4089],[-70.70389,-33.40814],[-70.70472,-33.40793],[-70.70551,-33.40787],[-70.71059,-33.40787],[-70.7134,-33.40815],[-70.71406,-33.40847],[-70.71512,-33.40932],[-70.71707,-33.40994],[-70.71951,-33.41025],[-70.72043,-33.41048],[-70.72088,-33.41066],[-70.72212,-33.41155],[-70.72246,-33.4117]]},{"n":"Estación Central","p":[[-70.73373,-33.46946],[-70.73167,-33.47018],[-70.72694,-33.47155],[-70.72217,-33.47309],[-70.71734,-33.47716],[-70.71616,-33.47835],[-70.71397,-33.47988],[-70.71368,-33.4803],[-70.71322,-33.48055],[-70.71257,-33.48116],[-70.71165,-33.48119],[-70.71144,-33.48136],[-70.70966,-33.48083],[-70.70912,-33.48081],[-70.70791,-33.48097],[-70.70689,-33.4809],[-70.69954,-33.47946],[-70.69866,-33.4794],[-70.69767,-33.47905],[-70.69215,-33.47792],[-70.69055,-33.47704],[-70.689,-33.47704],[-70.68572,-33.47604],[-70.68475,-33.47604],[-70.68264,-33.47651],[-70.67928,-33.47649],[-70.6759,-33.47668],[-70.67384,-33.47646],[-70.67255,-33.47647],[-70.67172,-33.47624],[-70.67178,-33.47591],[-70.67259,-33.47554],[-70.6729,-33.47494],[-70.67295,-33.47062],[-70.67924,-33.47067],[-70.67977,-33.47066],[-70.67987,-33.47057],[-70.67923,-33.46957],[-70.67913,-33.46914],[-70.67784,-33.45104],[-70.67787,-33.45059],[-70.67898,-33.45082],[-70.67958,-33.44386],[-70.69205,-33.44448],[-70.6923,-33.44799],[-70.69819,-33.44769],[-70.70712,-33.44881],[-70.70677,-33.45082],[-70.70626,-33.45241],[-70.70578,-33.45551],[-70.7056,-33.45732],[-70.71021,-33.45834],[-70.71131,-33.45853],[-70.71322,-33.45848],[-70.73161,-33.45492],[-70.73107,-33.45657],[-70.73118,-33.46796],[-70.73373,-33.46946]]},{"n":"La Granja","p":[[-70.63661,-33.51875],[-70.6355,-33.52872],[-70.63506,-33.5309],[-70.63463,-33.53426],[-70.63406,-33.54334],[-70.633,-33.54898],[-70.63065,-33.55979],[-70.61226,-33.55563],[-70.61481,-33.54652],[-70.6147,-33.54642],[-70.61388,-33.54656],[-70.61059,-33.54665],[-70.61032,-33.53925],[-70.61011,-33.53732],[-70.60975,-33.52621],[-70.6102,-33.52167],[-70.61054,-33.51951],[-70.61126,-33.51305],[-70.615,-33.5131],[-70.61958,-33.51423],[-70.62049,-33.51455],[-70.62531,-33.51689],[-70.6273,-33.51774],[-70.63661,-33.51875]]},{"n":"San Joaquín","p":[[-70.64196,-33.4764],[-70.64173,-33.48101],[-70.63981,-33.49543],[-70.63861,-33.50688],[-70.63725,-33.51318],[-70.63661,-33.51875],[-70.6273,-33.51774],[-70.62531,-33.51689],[-70.62049,-33.51455],[-70.61958,-33.51423],[-70.615,-33.5131],[-70.61126,-33.51305],[-70.61157,-33.51045],[-70.61349,-33.50862],[-70.61398,-33.50792],[-70.61424,-33.50726],[-70.61439,-33.50668],[-70.61434,-33.50618],[-70.61642,-33.49707],[-70.61838,-33.48781],[-70.61853,-33.48739],[-70.62063,-33.48392],[-70.62303,-33.47492],[-70.6241,-33.47048],[-70.62436,-33.47004],[-70.62509,-33.46954],[-70.62594,-33.47088],[-70.62661,-33.47149],[-70.62702,-33.47169],[-70.6393,-33.4761],[-70.64053,-33.47634],[-70.64196,-33.4764]]},{"n":"Las Condes","p":[[-70.60779,-33.41617],[-70.60665,-33.41627],[-70.60476,-33.41718],[-70.60333,-33.41737],[-70.60242,-33.4176],[-70.60129,-33.41823],[-70.5958,-33.42226],[-70.5894,-33.42728],[-70.5855,-33.43055],[-70.58444,-33.43172],[-70.57853,-33.43134],[-70.56491,-33.43096],[-70.55434,-33.43051],[-70.53916,-33.42884],[-70.53919,-33.43008],[-70.53899,-33.4313],[-70.53859,-33.43237],[-70.53805,-33.43336],[-70.52293,-33.43153],[-70.52159,-33.43227],[-70.51936,-33.4331],[-70.51688,-33.43445],[-70.51474,-33.43504],[-70.51327,-33.43528],[-70.51095,-33.43536],[-70.50804,-33.43603],[-70.50777,-33.43655],[-70.50609,-33.43751],[-70.50429,-33.43791],[-70.50365,-33.43825],[-70.50294,-33.43825],[-70.50151,-33.44057],[-70.50056,-33.4416],[-70.49953,-33.44299],[-70.49812,-33.44427],[-70.49619,-33.44578],[-70.49524,-33.44689],[-70.49498,-33.44782],[-70.49498,-33.4485],[-70.49558,-33.45079],[-70.49395,-33.45165],[-70.49164,-33.45366],[-70.48872,-33.45652],[-70.48709,-33.45946],[-70.48597,-33.46282],[-70.48542,-33.46327],[-70.48319,-33.4644],[-70.4827,-33.46482],[-70.48193,-33.46574],[-70.4809,-33.46637],[-70.48004,-33.46715],[-70.47961,-33.46767],[-70.47797,-33.46883],[-70.47709,-33.46977],[-70.47653,-33.47085],[-70.47601,-33.47146],[-70.47463,-33.47282],[-70.47415,-33.4735],[-70.47318,-33.47434],[-70.47203,-33.47499],[-70.47127,-33.47528],[-70.47091,-33.4752],[-70.46682,-33.47523],[-70.46442,-33.47554],[-70.46057,-33.47572],[-70.45997,-33.47612],[-70.4585,-33.47769],[-70.45826,-33.47777],[-70.45657,-33.47891],[-70.45611,-33.47946],[-70.45248,-33.48144],[-70.45147,-33.48242],[-70.45035,-33.48271],[-70.44773,-33.48394],[-70.44662,-33.48433],[-70.44578,-33.48474],[-70.44494,-33.48499],[-70.44208,-33.48557],[-70.43947,-33.48582],[-70.43879,-33.4858],[-70.43818,-33.48534],[-70.43687,-33.48318],[-70.43619,-33.48231],[-70.4341,-33.48085],[-70.43384,-33.48057],[-70.43358,-33.47895],[-70.43359,-33.4773],[-70.43298,-33.47615],[-70.43267,-33.47472],[-70.43234,-33.47416],[-70.43221,-33.47329],[-70.43238,-33.47282],[-70.43308,-33.47211],[-70.43366,-33.47102],[-70.43435,-33.47028],[-70.43466,-33.4697],[-70.43496,-33.46894],[-70.43484,-33.46812],[-70.43425,-33.46703],[-70.43347,-33.46394],[-70.43302,-33.4636],[-70.43235,-33.46354],[-70.43014,-33.46391],[-70.42881,-33.46166],[-70.42839,-33.46035],[-70.4279,-33.45934],[-70.42772,-33.45871],[-70.42781,-33.45671],[-70.42804,-33.45559],[-70.42852,-33.45464],[-70.42851,-33.45397],[-70.42813,-33.45327],[-70.42803,-33.45223],[-70.42832,-33.44901],[-70.42845,-33.44871],[-70.42966,-33.44748],[-70.43011,-33.44679],[-70.43049,-33.44641],[-70.43124,-33.44589],[-70.43171,-33.44454],[-70.43169,-33.44379],[-70.43128,-33.44269],[-70.43104,-33.44165],[-70.43102,-33.44088],[-70.43037,-33.43952],[-70.43028,-33.4387],[-70.43076,-33.43706],[-70.4311,-33.4367],[-70.43147,-33.43596],[-70.43174,-33.43479],[-70.43261,-33.43364],[-70.43338,-33.43222],[-70.43337,-33.43194],[-70.43315,-33.43135],[-70.43316,-33.4304],[-70.4334,-33.42978],[-70.43351,-33.42857],[-70.43423,-33.42715],[-70.43487,-33.42646],[-70.43604,-33.42621],[-70.43831,-33.4253],[-70.43944,-33.42529],[-70.44177,-33.4248],[-70.44386,-33.42461],[-70.44472,-33.42433],[-70.44514,-33.42408],[-70.44635,-33.42256],[-70.44719,-33.4222],[-70.44837,-33.42146],[-70.44905,-33.42068],[-70.45015,-33.41996],[-70.45186,-33.41822],[-70.45215,-33.41782],[-70.45297,-33.41501],[-70.45331,-33.40999],[-70.45322,-33.40781],[-70.45284,-33.40612],[-70.45258,-33.40419],[-70.45215,-33.40279],[-70.45206,-33.4019],[-70.45267,-33.40071],[-70.45417,-33.39713],[-70.45988,-33.39602],[-70.46073,-33.39577],[-70.46266,-33.39482],[-70.46293,-33.3948],[-70.46454,-33.39527],[-70.46508,-33.39524],[-70.46813,-33.39466],[-70.47032,-33.39371],[-70.47119,-33.39431],[-70.47175,-33.39451],[-70.47271,-33.39458],[-70.47383,-33.39455],[-70.47575,-33.39411],[-70.4764,-33.39382],[-70.47653,-33.39333],[-70.47653,-33.39201],[-70.47674,-33.39108],[-70.47829,-33.38928],[-70.47897,-33.38792],[-70.47919,-33.38595],[-70.47897,-33.38506],[-70.47914,-33.38402],[-70.48103,-33.3819],[-70.48211,-33.38051],[-70.48275,-33.37846],[-70.48301,-33.37728],[-70.48253,-33.37635],[-70.48163,-33.37495],[-70.48095,-33.37312],[-70.47983,-33.37172],[-70.47777,-33.37022],[-70.47657,-33.36965],[-70.47666,-33.36405],[-70.47768,-33.36431],[-70.47948,-33.36431],[-70.47995,-33.36418],[-70.48061,-33.36416],[-70.48161,-33.36433],[-70.48273,-33.36484],[-70.48297,-33.36485],[-70.48347,-33.36476],[-70.48382,-33.36445],[-70.48425,-33.36425],[-70.48549,-33.36446],[-70.48763,-33.36461],[-70.48867,-33.36464],[-70.48942,-33.36446],[-70.49126,-33.36438],[-70.49289,-33.36456],[-70.4942,-33.36535],[-70.49519,-33.36664],[-70.49548,-33.36682],[-70.49852,-33.367],[-70.4998,-33.36738],[-70.50426,-33.36948],[-70.50564,-33.36997],[-70.50963,-33.37041],[-70.51209,-33.37084],[-70.51582,-33.37198],[-70.51765,-33.37267],[-70.52476,-33.37576],[-70.52658,-33.37671],[-70.52785,-33.37766],[-70.52959,-33.37963],[-70.53424,-33.38407],[-70.53562,-33.38479],[-70.53936,-33.38635],[-70.5534,-33.39168],[-70.56971,-33.39735],[-70.57679,-33.40009],[-70.58318,-33.40275],[-70.58556,-33.40392],[-70.59022,-33.40496],[-70.59873,-33.408],[-70.60228,-33.40825],[-70.60538,-33.40925],[-70.60748,-33.41556],[-70.60779,-33.41617]]},{"n":"Providencia","p":[[-70.63627,-33.43069],[-70.63551,-33.43491],[-70.63536,-33.43673],[-70.63155,-33.44984],[-70.61875,-33.44726],[-70.61843,-33.44837],[-70.61373,-33.44756],[-70.61389,-33.44683],[-70.61119,-33.44642],[-70.60894,-33.44576],[-70.60449,-33.44517],[-70.59923,-33.44465],[-70.59915,-33.44491],[-70.59808,-33.44482],[-70.59774,-33.44495],[-70.59564,-33.44624],[-70.59282,-33.44776],[-70.59135,-33.44596],[-70.58718,-33.43943],[-70.58225,-33.43374],[-70.58353,-33.43284],[-70.5855,-33.43055],[-70.58882,-33.42775],[-70.5958,-33.42226],[-70.60129,-33.41823],[-70.60242,-33.4176],[-70.60333,-33.41737],[-70.60476,-33.41718],[-70.60665,-33.41627],[-70.60779,-33.41617],[-70.60748,-33.41556],[-70.60538,-33.40925],[-70.61347,-33.40884],[-70.61448,-33.40938],[-70.61576,-33.41071],[-70.61624,-33.41106],[-70.61724,-33.41154],[-70.61951,-33.41207],[-70.62085,-33.41351],[-70.62153,-33.41492],[-70.62306,-33.41609],[-70.62402,-33.41713],[-70.62499,-33.41791],[-70.6275,-33.41961],[-70.62985,-33.42032],[-70.63357,-33.42656],[-70.63598,-33.42986],[-70.63627,-33.43069]]},{"n":"Ñuñoa","p":[[-70.63155,-33.44984],[-70.63001,-33.45487],[-70.62612,-33.46857],[-70.62569,-33.46918],[-70.62457,-33.46985],[-70.62417,-33.47033],[-70.62303,-33.47492],[-70.59649,-33.47355],[-70.59216,-33.47377],[-70.58929,-33.47409],[-70.58716,-33.4737],[-70.58462,-33.47346],[-70.5837,-33.47319],[-70.57646,-33.46942],[-70.5739,-33.46254],[-70.57278,-33.46024],[-70.57199,-33.45805],[-70.57074,-33.45306],[-70.57332,-33.43806],[-70.57579,-33.43678],[-70.57666,-33.43643],[-70.57742,-33.43628],[-70.57828,-33.43597],[-70.58225,-33.43374],[-70.58718,-33.43943],[-70.59135,-33.44596],[-70.59282,-33.44776],[-70.59564,-33.44624],[-70.59774,-33.44495],[-70.59808,-33.44482],[-70.59915,-33.44491],[-70.59923,-33.44465],[-70.60449,-33.44517],[-70.60894,-33.44576],[-70.61119,-33.44642],[-70.61389,-33.44683],[-70.61373,-33.44756],[-70.61843,-33.44837],[-70.61875,-33.44726],[-70.63155,-33.44984]]},{"n":"Independencia","p":[[-70.68189,-33.40301],[-70.68064,-33.40516],[-70.68034,-33.406],[-70.67879,-33.41723],[-70.67845,-33.41842],[-70.67797,-33.41922],[-70.67734,-33.41991],[-70.67663,-33.42046],[-70.67509,-33.4214],[-70.67425,-33.42213],[-70.67195,-33.42503],[-70.67115,-33.42559],[-70.67133,-33.42602],[-70.66687,-33.42755],[-70.66414,-33.42864],[-70.66191,-33.42902],[-70.66019,-33.42964],[-70.65808,-33.43012],[-70.65683,-33.43074],[-70.6516,-33.43195],[-70.65173,-33.43099],[-70.65107,-33.42342],[-70.65081,-33.42143],[-70.65015,-33.41776],[-70.65161,-33.4175],[-70.65266,-33.41743],[-70.65268,-33.41128],[-70.6535,-33.41128],[-70.65349,-33.4096],[-70.65324,-33.40961],[-70.65314,-33.40942],[-70.65316,-33.40724],[-70.65327,-33.40721],[-70.65304,-33.4064],[-70.65722,-33.40532],[-70.65819,-33.40055],[-70.66064,-33.40095],[-70.66107,-33.39938],[-70.66638,-33.39894],[-70.66786,-33.39904],[-70.66813,-33.3991],[-70.66771,-33.39946],[-70.66802,-33.39959],[-70.67211,-33.39987],[-70.67219,-33.3997],[-70.67227,-33.39972],[-70.67914,-33.40222],[-70.68189,-33.40301]]},{"n":"Macul","p":[[-70.62303,-33.47492],[-70.62063,-33.48392],[-70.61853,-33.48739],[-70.61838,-33.48781],[-70.61642,-33.49707],[-70.61434,-33.50618],[-70.61434,-33.5069],[-70.61404,-33.5078],[-70.61368,-33.50836],[-70.61101,-33.50849],[-70.6093,-33.50844],[-70.59215,-33.50969],[-70.59141,-33.50984],[-70.59025,-33.51045],[-70.58935,-33.50535],[-70.58723,-33.50029],[-70.58127,-33.49071],[-70.58073,-33.48959],[-70.57646,-33.46942],[-70.58404,-33.47332],[-70.58462,-33.47346],[-70.58782,-33.47379],[-70.58913,-33.47408],[-70.59216,-33.47377],[-70.59649,-33.47355],[-70.62303,-33.47492]]},{"n":"San Miguel","p":[[-70.67105,-33.51076],[-70.65799,-33.51472],[-70.63802,-33.5187],[-70.63741,-33.51879],[-70.63661,-33.51875],[-70.63725,-33.51318],[-70.63861,-33.50688],[-70.63981,-33.49543],[-70.64173,-33.48101],[-70.64196,-33.4764],[-70.64825,-33.47657],[-70.64831,-33.47671],[-70.65403,-33.47656],[-70.65493,-33.47645],[-70.6559,-33.47883],[-70.65698,-33.4808],[-70.67105,-33.51076]]},{"n":"Santiago","p":[[-70.69205,-33.44448],[-70.67958,-33.44386],[-70.67898,-33.45082],[-70.67787,-33.45059],[-70.67784,-33.45104],[-70.67913,-33.46914],[-70.67923,-33.46957],[-70.67987,-33.47057],[-70.67977,-33.47066],[-70.67924,-33.47067],[-70.67295,-33.47062],[-70.6729,-33.47494],[-70.67259,-33.47554],[-70.67178,-33.47591],[-70.67172,-33.47624],[-70.67255,-33.47647],[-70.67384,-33.47646],[-70.67573,-33.47668],[-70.67928,-33.47649],[-70.68068,-33.47652],[-70.68082,-33.4784],[-70.67158,-33.47854],[-70.67155,-33.47584],[-70.66167,-33.47571],[-70.65653,-33.47619],[-70.65403,-33.47656],[-70.64831,-33.47671],[-70.64825,-33.47657],[-70.64014,-33.47629],[-70.6393,-33.4761],[-70.63743,-33.47547],[-70.62702,-33.47169],[-70.62661,-33.47149],[-70.62594,-33.47088],[-70.62509,-33.46954],[-70.62589,-33.46898],[-70.62621,-33.4683],[-70.63001,-33.45487],[-70.63052,-33.45339],[-70.63064,-33.45275],[-70.63493,-33.43835],[-70.63541,-33.43649],[-70.6354,-33.4357],[-70.65683,-33.43074],[-70.65826,-33.43006],[-70.66019,-33.42964],[-70.66223,-33.42894],[-70.66414,-33.42864],[-70.66687,-33.42755],[-70.67133,-33.42602],[-70.67179,-33.42758],[-70.6718,-33.42833],[-70.67657,-33.42667],[-70.6774,-33.4266],[-70.67789,-33.42675],[-70.67956,-33.42757],[-70.68027,-33.42832],[-70.68065,-33.42915],[-70.68072,-33.43005],[-70.6806,-33.43302],[-70.68008,-33.43844],[-70.68172,-33.43856],[-70.68177,-33.43795],[-70.68191,-33.43796],[-70.68196,-33.43741],[-70.68108,-33.4373],[-70.68106,-33.43752],[-70.68079,-33.4375],[-70.68081,-33.43727],[-70.68092,-33.43727],[-70.68103,-33.43602],[-70.68371,-33.43652],[-70.68374,-33.43753],[-70.68429,-33.43756],[-70.68414,-33.43872],[-70.69184,-33.43926],[-70.69172,-33.44012],[-70.69205,-33.44448]]}];
+
+  /* ---------- Geografía → metros locales ----------
+     A 28 km un plano tangente basta: el error de no usar una proyección formal es de centímetros,
+     y a cambio el dibujo es directo. X mira al este, Z al norte, Y es la altura. */
+  const ELIP_A = 6378137, ELIP_E2 = 0.0066943799901413165;   /* WGS84 */
+  let lat0 = 0, lon0 = 0;
+  (function(){
+    let a = 90, b = -90, c = 180, d = -180;
+    CONV.forEach(function(o){ a=Math.min(a,o.lat); b=Math.max(b,o.lat); c=Math.min(c,o.lon); d=Math.max(d,o.lon); });
+    lat0 = (a+b)/2; lon0 = (c+d)/2;
+  })();
+  /* Metros por grado en la latitud del encuadre, sobre el elipsoide: el radio meridional y el del
+     primer vertical no son el mismo número, y usar las constantes redondas del ecuador metía ~70 m
+     de error en los pares más separados (13 km). Con los radios propios de -33.46 baja a ~31 m. */
+  const senp = Math.sin(lat0*Math.PI/180), cosp = Math.cos(lat0*Math.PI/180);
+  const Wg = Math.sqrt(1 - ELIP_E2*senp*senp);
+  const mLat = (Math.PI/180) * ELIP_A*(1-ELIP_E2)/(Wg*Wg*Wg);
+  const kx = (Math.PI/180) * (ELIP_A/Wg) * cosp;
+  const aX = lon => (lon - lon0) * kx;
+  const aZ = lat => (lat - lat0) * mLat;
+
+  CONV.forEach(function(o){ o.x = aX(o.lon); o.z = aZ(o.lat); });
+  /* Dos convenios pueden compartir portal: MOBIL y la AOA están en el mismo edificio de oficinas
+     de Los Militares. Con la misma coordenada el mástil es uno solo y la segunda sigla queda
+     tapada, así que al repetido se le da un mástil más alto: se leen como dos pisos del mismo
+     edificio, sin mover la coordenada, que es el dato verificado. */
+  (function(){
+    const visto = {};
+    CONV.forEach(function(o){
+      const k = o.lat.toFixed(5) + ',' + o.lon.toFixed(5);
+      o.piso = (k in visto) ? ++visto[k] : (visto[k] = 0);
+    });
+  })();
+  COMUNAS.forEach(function(c){ c.pts = c.p.map(function(q){ return [aX(q[0]), aZ(q[1])]; }); });
+
+  /* ---------- Cámara orbital ---------- */
+  const cam = { yaw: 0.38, pitch: 0.95, dist: 34000, tx: 0, tz: 0, foco: 1.15, ox: 0, oy: 0 };
+  /* Encuadre inicial medido sobre los convenios, no sobre las comunas: las comunas se extienden
+     mucho más al oriente que los convenios y el conjunto quedaba descolgado hacia un costado. */
+  function encuadrar(){
+    let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
+    CONV.forEach(function(o){ x0=Math.min(x0,o.x); x1=Math.max(x1,o.x); z0=Math.min(z0,o.z); z1=Math.max(z1,o.z); });
+    cam.tx = (x0+x1)/2; cam.tz = (z0+z1)/2; cam.ox = 0; cam.oy = 0;
+    cam.dist = (Math.max(x1-x0, z1-z0) * 2.2) || 20000;
+    const margen = (W > 1100) ? 300 : 24;
+    const caja = { x0: margen, x1: W - margen, y0: 110, y1: H - 125 };
+
+    function huella(){
+      let a = 1e9, b = -1e9, c = 1e9, d = -1e9;
+      const A = alto();
+      for (let i = 0; i < CONV.length; i++){
+        const p = proy(CONV[i].x, A, CONV[i].z), q = proy(CONV[i].x, 0, CONV[i].z);
+        if (!p || !q) return null;
+        a=Math.min(a,p.X,q.X); b=Math.max(b,p.X,q.X); c=Math.min(c,p.Y,q.Y); d=Math.max(d,p.Y,q.Y);
+      }
+      return { a:a, b:b, c:c, d:d };
+    }
+    /* 1 · la distancia, solo por la razón entre lo que ocupa y el hueco libre. Converge sola porque
+       alejarse encoge la huella de forma monótona. */
+    for (let k = 0; k < 30; k++){
+      const h = huella();
+      if (!h) { cam.dist = Math.min(DIST_MAX, cam.dist * 1.3); continue; }
+      const razon = Math.max((h.b-h.a) / (caja.x1-caja.x0), (h.d-h.c) / (caja.y1-caja.y0));
+      if (razon > 0.95 || razon < 0.84){
+        cam.dist = Math.max(DIST_MIN, Math.min(DIST_MAX, cam.dist * Math.max(0.75, Math.min(1.4, razon/0.90))));
+      } else break;
+    }
+    /* 2 · el centrado NO se hace moviendo la mira: eso cambia la geometría y realimenta hasta
+       desbocarse. Se corre el punto principal en píxeles, que desplaza la imagen entera sin tocar
+       la escena, así que es exacto y basta una pasada. */
+    const h = huella();
+    if (h){
+      cam.ox = (caja.x0+caja.x1)/2 - (h.a+h.b)/2;
+      cam.oy = (caja.y0+caja.y1)/2 - (h.c+h.d)/2;
+    }
+    INI.tx = cam.tx; INI.tz = cam.tz; INI.dist = cam.dist; INI.ox = cam.ox; INI.oy = cam.oy;
+  }
+  const INI = Object.assign({}, cam);
+  const PITCH_MIN = 0.22, PITCH_MAX = 1.45, DIST_MIN = 900, DIST_MAX = 60000;
+
+  const lienzo = document.getElementById('lienzo'), ctx = lienzo.getContext('2d');
+  let W = 0, H = 0, dpr = 1;
+  function medir(){
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    W = lienzo.clientWidth; H = lienzo.clientHeight;
+    lienzo.width = Math.round(W*dpr); lienzo.height = Math.round(H*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+
+  /* mundo (x,y,z en metros) → pantalla. Devuelve null si cae detrás de la cámara. */
+  function proy(x, y, z){
+    const dx = x - cam.tx, dz = z - cam.tz;
+    const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+    const rx = dx*cy - dz*sy, rz = dx*sy + dz*cy;
+    const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+    const ry = y*cp - rz*sp, rz2 = y*sp + rz*cp;
+    const prof = rz2 + cam.dist;
+    if (prof < 200) return null;
+    const f = cam.foco * Math.max(W, H);
+    return { X: W/2 + cam.ox + f*rx/prof, Y: H/2 + cam.oy - f*ry/prof, prof: prof };
+  }
+
+  /* ---------- Dibujo ---------- */
+  let verComunas = true, sel = null, hover = null;
+
+  function trazaPolig(pts, y){
+    let primero = true, vivos = 0;
+    ctx.beginPath();
+    for (let i = 0; i < pts.length; i++){
+      const p = proy(pts[i][0], y, pts[i][1]);
+      if (!p) { primero = true; continue; }
+      vivos++;
+      if (primero) { ctx.moveTo(p.X, p.Y); primero = false; } else ctx.lineTo(p.X, p.Y);
+    }
+    return vivos;
+  }
+
+  function suelo(){
+    /* retícula cada 2 km: es la que deja leer el giro y la inclinación */
+    const paso = 2000, ext = 26000;
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(17,17,17,.10)';
+    ctx.beginPath();
+    for (let v = -ext; v <= ext; v += paso){
+      let p = proy(v, 0, -ext), q = proy(v, 0, ext);
+      if (p && q) { ctx.moveTo(p.X,p.Y); ctx.lineTo(q.X,q.Y); }
+      p = proy(-ext, 0, v); q = proy(ext, 0, v);
+      if (p && q) { ctx.moveTo(p.X,p.Y); ctx.lineTo(q.X,q.Y); }
+    }
+    ctx.stroke();
+  }
+
+  function comunas(){
+    if (!verComunas) return;
+    ctx.lineJoin = 'round';
+    COMUNAS.forEach(function(c){
+      if (!trazaPolig(c.pts, 0)) return;
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(17,17,17,.045)';
+      ctx.fill();
+      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = 'rgba(17,17,17,.38)';
+      ctx.stroke();
+    });
+  }
+
+  /* Altura de los mástiles, en metros de mundo. Proporcional a la distancia de cámara: con una altura
+     fija se leían como alfileres al alejarse y como torres al acercarse. Así el volumen —que es lo que
+     da el gesto 3D— se lee igual de lejos que de cerca. */
+  const alto = () => Math.max(260, cam.dist * 0.085);
+
+  function marcadores(){
+    const A = alto();
+    const f = cam.foco * Math.max(W, H);
+    const lista = CONV.map(function(o){
+      const base = proy(o.x, 0, o.z);
+      /* El mástil se levanta RECTO en pantalla. Proyectar su punta como un punto más del espacio es
+         correcto en perspectiva, pero hace que las verticales huyan hacia el punto de fuga y los
+         mástiles se vean torcidos, cada uno para un lado. Acá la punta es la base subida en píxeles:
+         la altura sigue encogiendo con la distancia, así que el volumen se mantiene, pero el eje
+         vertical queda a plomo. Es la misma convención que usan los mapas con marcadores. */
+      const tope = base ? { X: base.X, Y: base.Y - f * A * (1 + .5*(o.piso||0)) * Math.cos(cam.pitch) / base.prof,
+                            prof: base.prof } : null;
+      return { o: o, base: base, tope: tope, prof: base ? base.prof : 1e9 };
+    }).filter(function(m){ return m.base && m.tope; })
+      .sort(function(a,b){ return b.prof - a.prof; });   /* lejanos primero */
+
+    const puestas = [];
+    lista.forEach(function(m){
+      const o = m.o, activo = (sel === o.s), encima = (hover === o.s);
+      const esc = Math.max(.45, Math.min(1.6, 26000 / m.prof));
+
+      /* marca en el suelo: dice dónde está parado, aunque el mástil se vea inclinado */
+      /* el eje menor se achata con la inclinación; se acota a un mínimo positivo porque un radio
+         negativo hace que ellipse lance y con ello se cae el dibujo entero */
+      const menor = Math.max(0.8, 5*esc*Math.abs(Math.cos(cam.pitch))*0.9 + 1);
+      ctx.beginPath();
+      ctx.ellipse(m.base.X, m.base.Y, 5*esc, menor, 0, 0, 6.2832);
+      ctx.fillStyle = activo ? 'rgba(17,17,17,.55)' : 'rgba(17,17,17,.22)';
+      ctx.fill();
+
+      /* mástil */
+      ctx.beginPath();
+      ctx.moveTo(m.base.X, m.base.Y); ctx.lineTo(m.tope.X, m.tope.Y);
+      ctx.lineWidth = activo ? 2 : (encima ? 1.6 : 1);
+      ctx.strokeStyle = activo ? '#111' : 'rgba(17,17,17,.5)';
+      ctx.stroke();
+
+      /* nudo */
+      const r = (activo ? 7 : 5) * esc;
+      ctx.beginPath(); ctx.arc(m.tope.X, m.tope.Y, r, 0, 6.2832);
+      if (o.pr === 'calle'){                      /* precisión de calle, no de portal */
+        ctx.fillStyle = '#f4f4f4'; ctx.fill();
+        ctx.setLineDash([3,2]); ctx.lineWidth = 1.6; ctx.strokeStyle = '#111'; ctx.stroke();
+        ctx.setLineDash([]);
+      } else {
+        ctx.fillStyle = activo ? '#111' : 'rgba(17,17,17,.82)'; ctx.fill();
+      }
+      if (activo){
+        ctx.beginPath(); ctx.arc(m.tope.X, m.tope.Y, r + 6, 0, 6.2832);
+        ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(17,17,17,.45)'; ctx.stroke();
+      }
+
+      /* Sigla. Se reserva el rectángulo que ocupa y se descarta la que pisaría a otra ya puesta:
+         en el centro de Santiago hay ocho convenios en pocas cuadras y las siglas se apelmazaban.
+         La elegida y la que está bajo el cursor siempre ganan. */
+      ctx.font = (activo ? 13 : 11) + "px 'NectoMono', monospace";
+      const an = ctx.measureText(o.s).width;
+      const caja = { x: m.tope.X - an/2 - 3, y: m.tope.Y - r - 18, w: an + 6, h: 15 };
+      const forzada = activo || encima;
+      let choca = false;
+      if (!forzada){
+        for (let i = 0; i < puestas.length; i++){
+          const q = puestas[i];
+          if (caja.x < q.x+q.w && caja.x+caja.w > q.x && caja.y < q.y+q.h && caja.y+caja.h > q.y){ choca = true; break; }
+        }
+      }
+      if (!choca){
+        puestas.push(caja);
+        ctx.textAlign = 'center'; ctx.textBaseline = 'bottom';
+        ctx.fillStyle = '#f4f4f4';
+        ctx.fillRect(caja.x, caja.y, caja.w, caja.h);
+        ctx.fillStyle = '#111';
+        ctx.fillText(o.s, m.tope.X, m.tope.Y - r - 5);
+      }
+      m.r = r; o._px = m.tope.X; o._py = m.tope.Y; o._rr = Math.max(14, r + 8);
+    });
+    return lista;
+  }
+
+  function pintar(){
+    ctx.clearRect(0, 0, W, H);
+    suelo();
+    comunas();
+    marcadores();
+  }
+
+  /* ---------- Vuelo de cámara ---------- */
+  let vuelo = null;
+  function volarA(dest, ms){
+    const t0 = performance.now(), ini = { yaw: cam.yaw, pitch: cam.pitch, dist: cam.dist, tx: cam.tx, tz: cam.tz };
+    /* el giro toma siempre el camino corto */
+    let dy = (dest.yaw !== undefined) ? dest.yaw - ini.yaw : 0;
+    while (dy > Math.PI) dy -= 2*Math.PI;
+    while (dy < -Math.PI) dy += 2*Math.PI;
+    vuelo = { t0: t0, ms: ms || 1100, ini: ini, dest: dest, dy: dy };
+  }
+  const suave = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2;
+  function pasoVuelo(ahora){
+    if (!vuelo) return;
+    const t = Math.min(1, (ahora - vuelo.t0) / vuelo.ms), e = suave(t), i = vuelo.ini, d = vuelo.dest;
+    cam.yaw = i.yaw + vuelo.dy * e;
+    if (d.pitch !== undefined)
+      cam.pitch = Math.max(PITCH_MIN, Math.min(PITCH_MAX, i.pitch + (d.pitch - i.pitch) * e));
+    if (d.dist  !== undefined) cam.dist  = i.dist  + (d.dist  - i.dist ) * e;
+    if (d.tx    !== undefined) cam.tx    = i.tx    + (d.tx    - i.tx   ) * e;
+    if (d.tz    !== undefined) cam.tz    = i.tz    + (d.tz    - i.tz   ) * e;
+    if (t >= 1) vuelo = null;
+  }
+
+  /* ---------- Bucle ---------- */
+  let girando = false, ultimo = 0;
+  function cuadro(ahora){
+    if (girando && !vuelo && !arrastre) cam.yaw += (ahora - ultimo) * 0.00012;
+    ultimo = ahora;
+    pasoVuelo(ahora);
+    /* Si pintar lanza, el cuadro se pierde pero el bucle sigue: antes una sola excepción dejaba
+       la escena congelada para siempre, porque nunca se volvía a pedir el siguiente cuadro. */
+    try { pintar(); } catch (err) { if (!cuadro.avisado) { cuadro.avisado = true; console.error(err); } }
+    requestAnimationFrame(cuadro);
+  }
+
+  /* ---------- Gestos ---------- */
+  let arrastre = false, movido = 0, lx = 0, ly = 0;
+  lienzo.addEventListener('pointerdown', function(e){
+    arrastre = true; movido = 0; lx = e.clientX; ly = e.clientY;
+    lienzo.classList.add('arrastrando'); vuelo = null;
+    /* la captura del puntero es una comodidad, no un requisito: si el navegador la rechaza
+       (puede lanzar) el arrastre tiene que seguir funcionando igual */
+    try { lienzo.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  lienzo.addEventListener('pointermove', function(e){
+    const r = lienzo.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+    if (!arrastre){
+      let h = null;
+      for (let i = 0; i < CONV.length; i++){
+        const o = CONV[i];
+        if (o._px !== undefined && Math.hypot(mx - o._px, my - o._py) < o._rr){ h = o.s; break; }
+      }
+      if (h !== hover){ hover = h; marcarFilas(); lienzo.style.cursor = h ? 'pointer' : 'grab'; }
+      return;
+    }
+    const dx = e.clientX - lx, dy = e.clientY - ly;
+    movido += Math.abs(dx) + Math.abs(dy);
+    cam.yaw   -= dx * 0.005;                       /* horizontal: girar */
+    cam.pitch  = Math.max(PITCH_MIN, Math.min(PITCH_MAX, cam.pitch + dy * 0.004));  /* vertical: inclinar */
+    lx = e.clientX; ly = e.clientY;
+  });
+  function soltar(e){
+    if (!arrastre) return;
+    arrastre = false; lienzo.classList.remove('arrastrando');
+    if (movido < 5){                                /* fue un clic, no un arrastre */
+      const r = lienzo.getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top;
+      let elegido = null;
+      for (let i = 0; i < CONV.length; i++){
+        const o = CONV[i];
+        if (o._px !== undefined && Math.hypot(mx - o._px, my - o._py) < o._rr){ elegido = o.s; break; }
+      }
+      if (elegido) irA(elegido); else limpiar();
+    }
+  }
+  lienzo.addEventListener('pointerup', soltar);
+  lienzo.addEventListener('pointercancel', soltar);
+  lienzo.addEventListener('wheel', function(e){
+    e.preventDefault(); vuelo = null;
+    cam.dist = Math.max(DIST_MIN, Math.min(DIST_MAX, cam.dist * (e.deltaY > 0 ? 1.12 : 0.89)));
+  }, { passive: false });
+
+  /* ---------- Selección ---------- */
+  const ficha = document.getElementById('ficha');
+  function limpiar(){
+    sel = null; ficha.classList.remove('vis'); marcarFilas();
+  }
+  function irA(sigla){
+    const o = CONV.find(function(c){ return c.s === sigla; });
+    if (!o) return;
+    sel = sigla; girando = false; bGirar.setAttribute('aria-pressed', 'false');
+    ficha.innerHTML = '<b>' + o.s + '</b><span>' + o.n + '</span>'
+      + (o.d ? '<em>' + o.d + (o.pr === 'calle' ? ' · ubicación con precisión de calle' : '') + '</em>' : '');
+    ficha.classList.add('vis');
+    marcarFilas();
+    volarA({ tx: o.x, tz: o.z, dist: 2600, pitch: 1.02, yaw: cam.yaw + 0.5 }, 1200);
+  }
+
+  /* ---------- Listas ---------- */
+  const elFila = {};
+  function construirListas(){
+    const mitad = Math.ceil(CONV.length / 2);
+    [['railIz', CONV.slice(0, mitad)], ['railDe', CONV.slice(mitad)]].forEach(function(par){
+      const cont = document.getElementById(par[0]);
+      const h = document.createElement('h5');
+      h.textContent = par[0] === 'railIz' ? 'Convenios' : 'Convenios';
+      cont.append(h);
+      par[1].forEach(function(o){
+        const f = document.createElement('div'); f.className = 'fila';
+        const b = document.createElement('b'); b.textContent = o.s;
+        const s = document.createElement('span'); s.textContent = o.n;
+        f.append(b, s);
+        f.title = o.d || '';
+        f.addEventListener('click', function(){ irA(o.s); });
+        f.addEventListener('mouseenter', function(){ hover = o.s; marcarFilas(); });
+        f.addEventListener('mouseleave', function(){ hover = null; marcarFilas(); });
+        cont.append(f); elFila[o.s] = f;
+      });
+    });
+  }
+  function marcarFilas(){
+    CONV.forEach(function(o){
+      const f = elFila[o.s]; if (!f) return;
+      f.classList.toggle('on', sel === o.s || hover === o.s);
+    });
+  }
+
+  /* ---------- Controles ---------- */
+  const bGirar = document.getElementById('bGirar');
+  document.getElementById('bReset').addEventListener('click', function(){
+    limpiar();
+    volarA({ yaw: INI.yaw, pitch: INI.pitch, dist: INI.dist, tx: INI.tx, tz: INI.tz }, 900);
+  });
+  bGirar.addEventListener('click', function(){
+    girando = !girando; bGirar.setAttribute('aria-pressed', girando ? 'true' : 'false');
+    if (girando) vuelo = null;
+  });
+  const bCom = document.getElementById('bComunas');
+  bCom.addEventListener('click', function(){
+    verComunas = !verComunas; bCom.setAttribute('aria-pressed', verComunas ? 'true' : 'false');
+  });
+  addEventListener('keydown', function(e){
+    if (e.key === 'Escape') limpiar();
+  });
+
+  /* ---------- Arranque ---------- */
+  addEventListener('resize', medir);
+  medir();
+  encuadrar();
+  construirListas();
+  document.getElementById('pista').textContent = CONV.length + ' convenios · ' + COMUNAS.length + ' comunas';
+  requestAnimationFrame(function(t){ ultimo = t; cuadro(t); });
+})();
+</script>
+</body>
+</html>

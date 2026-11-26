@@ -57,6 +57,14 @@
   .mc-proyecto-real{border-bottom-style:solid; border-bottom-color:#111;}
   .mc-proyecto-real .mc-proyecto-tick{background:#111; width:18px; height:2px; margin-top:8px;}
   .mc-proyecto-real .mc-proyecto-txt{color:var(--ink);}
+  /* proyecto encendido: es el par del convenio seleccionado */
+  .mc-proyecto.is-active .mc-proyecto-tick{background:#111; width:22px; height:2px;}
+  .mc-proyecto.is-active .mc-proyecto-txt{color:var(--ink);}
+  .mc-proyecto{cursor:pointer;}
+  .mc-proyecto:hover .mc-proyecto-txt{color:var(--ink);}
+  /* ubicación sin confirmar: el punto se distingue del resto */
+  .mc-dot-aprox{fill:none; stroke:#111; stroke-width:2; stroke-dasharray:3 2;}
+  .mc-dot-aprox.is-active{fill:#111; stroke:#fff;}
   .mc-map-wrap{width:100%; align-self:stretch;}
   #mc-reset-btn{
     font-family:'NectoMono',monospace; font-size:0.56rem; letter-spacing:.06em; text-transform:uppercase;
@@ -125,7 +133,7 @@
 <circle class="mc-dot" data-sigla="TECHO" cx="993.6" cy="2310.9" r="7"/>
 <circle class="mc-dot" data-sigla="RECOLETA" cx="863.5" cy="200.0" r="7"/>
 <circle class="mc-dot" data-sigla="MOBIL" cx="2078.7" cy="278.4" r="7"/>
-<circle class="mc-dot" data-sigla="AOA" cx="2636.2" cy="2148.4" r="7"/>
+<circle class="mc-dot mc-dot-aprox" data-sigla="AOA" cx="2636.2" cy="2148.4" r="7"/>
 <circle class="mc-dot" data-sigla="CROX" cx="1648.8" cy="460.6" r="7"/>
       </svg>
     </div>
@@ -263,9 +271,12 @@ const items = document.querySelectorAll('.mc-item');
 const dots = document.querySelectorAll('.mc-dot');
 const etiqueta = document.getElementById('mc-etiqueta');
 
+const proyectos = document.querySelectorAll('.mc-proyecto');
+
 function limpiar() {
   items.forEach(it => it.classList.remove('is-active'));
   dots.forEach(d => d.classList.remove('is-active'));
+  proyectos.forEach(p => p.classList.remove('is-active'));
   if (etiqueta) etiqueta.style.display = 'none';
 }
 function irA(sigla) {
@@ -275,6 +286,7 @@ function irA(sigla) {
   const item = document.querySelector(`.mc-item[data-sigla="${sigla}"]`);
   item?.classList.add('is-active');
   document.querySelector(`.mc-dot[data-sigla="${sigla}"]`)?.classList.add('is-active');
+  document.querySelector(`.mc-proyecto[data-sigla="${sigla}"]`)?.classList.add('is-active');
   if (etiqueta && item) {
     const nombre = item.querySelector('.mc-nombre')?.textContent || '';
     etiqueta.innerHTML = `<strong>${sigla}</strong><span>${nombre}</span>`;
@@ -284,6 +296,27 @@ function irA(sigla) {
 }
 items.forEach(it => it.addEventListener('click', () => irA(it.dataset.sigla)));
 dots.forEach(dot => dot.addEventListener('click', () => irA(dot.dataset.sigla)));
+proyectos.forEach(p => p.addEventListener('click', () => irA(p.dataset.sigla)));
+
+/* Cada proyecto y su convenio son la misma fila, pero las cápsulas tienen distinto alto y las dos
+   columnas se iban desfasando: el proyecto del Teatro Municipal quedaba a la altura de otro convenio.
+   Se compensa la diferencia de cada par con margen, sin deformar las cápsulas, para que ambas
+   columnas avancen juntas. En pantalla angosta las listas se apilan y el pareo no aplica. */
+const apilado = () => window.matchMedia('(max-width:980px)').matches;
+function alinearPares() {
+  const L = [...proyectos], R = [...items];
+  L.concat(R).forEach(e => { e.style.marginBottom = ''; });
+  if (apilado()) return;
+  const n = Math.min(L.length, R.length);
+  for (let i = 0; i < n; i++) {
+    const a = L[i].getBoundingClientRect().height, b = R[i].getBoundingClientRect().height;
+    if (a < b) L[i].style.marginBottom = (b - a) + 'px';
+    else if (b < a) R[i].style.marginBottom = (a - b) + 'px';
+  }
+}
+alinearPares();
+addEventListener('resize', alinearPares);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(alinearPares);
 </script>
 </body>
 </html>
