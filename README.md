@@ -299,8 +299,6 @@ restaurarla (*revert*). El sitio se vuelve a publicar solo.
 4. **Videos:** subir `Facultad.mp4` o pasar los videos a Vimeo/YouTube.
 5. **Convenios:** confirmar el número de la AOA en Los Militares (hoy está
    en el 5885, con precisión de calle); 14 de los 16 convenios siguen sin
-   proyecto asociado; queda un
-   geojson de comunas duplicado (`assets/img/mapas_comunas.geojson` y
-   `assets/data/comunas-santiago.geojson`, idénticos).
+   proyecto asociado.
 6. **Repositorio:** transferirlo a la organización GitHub `disenoUDP`.
 7. **Agenda:** quitar la lectura en vivo de `rss2json.com`.
