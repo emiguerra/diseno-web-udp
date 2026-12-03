@@ -9,12 +9,16 @@
     src:url('../assets/fonts/NectoMono-Regular.woff2') format('woff2'),
         url('../assets/fonts/NectoMono-Regular.otf') format('opentype');
     font-weight:400; font-style:normal; font-display:swap;}
+  @font-face{font-family:'WorkFaAAD';
+    src:url('../assets/fonts/WorkFaAAD-A.woff2') format('woff2'),
+        url('../assets/fonts/WorkFaAAD-A.otf') format('opentype');
+    font-weight:400; font-style:normal; font-display:swap;}
   @font-face{font-family:'WorkSans';
     src:url('../assets/fonts/WorkSans-Regular.woff2') format('woff2'),
         url('../assets/fonts/WorkSans-Regular.ttf') format('truetype');
     font-weight:400 800; font-style:normal; font-display:swap;}
   :root{ --ink:#111; --paper:#f4f4f4; --dim:rgba(17,17,17,.55); --faint:rgba(17,17,17,.3);
-         --line:rgba(17,17,17,.35); }
+         --line:rgba(17,17,17,.35); --vidrio:rgba(244,244,244,.74); }
   *,*::before,*::after{box-sizing:border-box; margin:0; padding:0;}
   html,body{height:100%;}
   body{background:var(--paper); color:var(--ink);
@@ -34,52 +38,60 @@
     text-transform:uppercase; color:var(--dim); background:var(--paper); box-shadow:0 0 0 6px var(--paper);}
 
   /* ---------- columnas enlazadas ----------
-     Izquierda el convenio, derecha su proyecto, fila contra fila: la misma altura en ambas
-     columnas es lo que deja leer el par de un vistazo, sin líneas que crucen la pantalla. */
-  .rail{position:absolute; z-index:4; top:88px; bottom:78px; width:268px;
-    display:flex; flex-direction:column; overflow:hidden; pointer-events:none;}
-  /* el plano corre por detrás de las columnas: sin panel de fondo, cada fila lleva su propio
-     recuadro de papel opaco, y el hueco que queda entre filas deja pasar el arrastre */
-  .rail > *{pointer-events:auto; background:var(--paper);}
-  .rail.iz{left:22px;}
-  .rail.de{right:22px; text-align:right;}
-  .rail h5{font-family:'NectoMono',monospace; font-size:10px; letter-spacing:.2em;
-    text-transform:uppercase; color:var(--dim); margin-bottom:7px; flex:none;}
-  .rail{overflow-y:auto; scrollbar-width:thin;}
-  .rail::-webkit-scrollbar{width:4px;}
-  .rail::-webkit-scrollbar-thumb{background:rgba(17,17,17,.2);}
-  .fila{flex:none; display:flex; align-items:flex-start; gap:9px; cursor:pointer; padding:3px 2px;
-    border-bottom:1px solid rgba(17,17,17,.12); position:relative;}
-  .rail.de .fila{flex-direction:row-reverse;}
-  .fila b{font-family:'NectoMono',monospace; font-weight:400; font-size:11px; letter-spacing:.05em;
-    flex:none; min-width:58px; line-height:1.25; text-transform:uppercase;}
-  .rail.de .fila b{text-align:right;}
-  .fila span{font-size:10px; line-height:1.22; color:var(--dim); min-width:0;}
-  .fila em{display:block; font-style:normal; font-family:'NectoMono',monospace; font-size:8px;
-    letter-spacing:.06em; text-transform:uppercase; opacity:.65; margin-top:1px;}
-  .cat{flex:none; display:flex; justify-content:space-between; align-items:baseline; gap:8px;
-    margin:9px 0 2px; padding-bottom:3px; border-bottom:1px solid var(--ink);
-    font-family:'NectoMono',monospace; font-size:9px; letter-spacing:.14em; text-transform:uppercase;
-    color:var(--dim);}
-  .rail.de .cat{flex-direction:row-reverse;}
-  .cat i{font-style:normal;}
-  .cat u{text-decoration:none; opacity:.55;}
-  .cat.on{color:var(--ink);}
-  .cat.chispa{animation:chispa .62s ease-out 2;}
-  .fila.vacia span{color:var(--faint); font-style:italic;}
+     Diagramadas como los costados del Diagrama 03: bloque en porcentajes del viewport, cuerpos
+     en vh para que el texto escale con el bloque y las filas quepan en cualquier pantalla, y
+     bandera a la izquierda en los DOS costados —también en el derecho—, porque alinear a la
+     derecha obliga a buscar el principio de cada línea en un sitio distinto.
+     Lo único que cambia de cuerpo son los DOS títulos de columna: van en WorkFaAAD y en caja
+     baja, como los títulos del sitio (los de República 180). Las filas siguen igual que en el
+     Diagrama 03 —código en NectoMono, siempre en mayúscula, y nombre en Work Sans—, porque son
+     listas para recorrer, no titulares. */
+  /* Dos rectángulos por costado, no uno: el título en su caja negra y el cuerpo en la suya,
+     separados por un aire. Van pegados al borde de la pantalla, y el cuerpo es papel traslúcido
+     —el plano se sigue leyendo por debajo del texto—, para que mapa y lista convivan en vez de
+     taparse. El alto se ajusta a la lista, con un techo para no invadir los controles. */
+  .rail{position:absolute; z-index:4; display:flex; flex-direction:column; align-items:flex-start;
+    gap:1.1vh; top:11.5%; height:auto; max-height:80%; width:25.5%; background:none;}
+  .rail.iz{left:0;}
+  .rail.de{right:0; text-align:left;}
+  .lst{width:100%; min-height:0; overflow-y:auto; scrollbar-width:thin;
+    background:var(--vidrio); padding:1.2vh 18px 1.4vh;}
+  .lst::-webkit-scrollbar{width:4px;}
+  .lst::-webkit-scrollbar-thumb{background:rgba(17,17,17,.2);}
+  /* el título va metido en su rectángulo negro, como la marca de la Facultad en el plano */
+  .rail h5{flex:none; background:var(--ink); color:var(--paper);
+    font-family:'WorkFaAAD','Helvetica Neue',sans-serif; font-weight:400;
+    font-size:min(2.6vh,27px); line-height:1.04; letter-spacing:-.02em; text-transform:none;
+    padding:.55vh 18px .75vh; margin-bottom:0;}
+
+  /* encabezado de categoría: nombre a la izquierda, recuento a la derecha, regla al medio */
+  .cat{flex:none; display:flex; align-items:baseline; gap:8px; margin:1.1vh 0 .3vh;}
+  .cat:first-of-type{margin-top:0;}
+  .cat i{font-style:normal; font-family:'NectoMono',monospace; font-size:min(.89vh,9.8px);
+    letter-spacing:.18em; text-transform:uppercase; color:var(--ink);}
+  .cat s{flex:1; text-decoration:none; border-bottom:1px solid rgba(17,17,17,.22); transform:translateY(-3px);}
+  .cat u{text-decoration:none; font-family:'NectoMono',monospace; font-size:min(.78vh,8.6px);
+    letter-spacing:.14em; text-transform:uppercase; color:var(--dim); flex:none;}
+  .cat.on i,.cat.on u{color:var(--ink);}
+
+  .fila{flex:none; display:flex; gap:.8em; align-items:baseline; cursor:pointer; padding:.42vh 0;
+    position:relative; color:var(--dim); transition:color .14s;}
+  .fila b{flex:none; min-width:5.9em; font-family:'NectoMono',monospace; font-weight:400;
+    font-size:min(.92vh,10.1px); letter-spacing:.03em; text-transform:uppercase; color:var(--ink);}
+  .fila span{min-width:0; font-family:'WorkSans',system-ui,sans-serif;
+    font-size:min(.95vh,10.5px); line-height:1.34; color:inherit;}
+  .fila em{display:block; font-style:normal; font-family:'NectoMono',monospace;
+    font-size:min(.76vh,8.4px); letter-spacing:.14em; text-transform:uppercase; color:var(--dim);
+    margin-top:.22vh;}
+  .fila.vacia{color:var(--faint);}
   .fila:hover,.fila.on{color:var(--ink);}
-  .fila:hover span,.fila.on span{color:var(--ink);}
-  /* el destello: marca el par al encenderse, y después se queda quieto para poder leerlo */
-  .fila.chispa{animation:chispa .62s ease-out 2;}
-  /* el parpadeo termina en el tono de encendido: la cadena entera queda marcada después */
+  .fila.on b{text-decoration:underline; text-underline-offset:3px;}
+  /* el destello: marca la cadena al encenderse y después se queda quieto para poder leerla */
+  .fila.chispa,.cat.chispa{animation:chispa .62s ease-out 2;}
   @keyframes chispa{
-    0%{background:#cdcdcd;} 45%{background:var(--paper);}
-    60%{background:#cdcdcd;} 100%{background:#dedede;}
+    0%{background:rgba(17,17,17,.14);} 45%{background:transparent;}
+    60%{background:rgba(17,17,17,.14);} 100%{background:transparent;}
   }
-  .rail > .fila.on, .rail > .cat.on{background:#dedede;}
-  .fila.on b, .cat.on i{font-weight:400; color:var(--ink);}
-  .fila.on::before{content:''; position:absolute; top:0; bottom:0; left:0; width:2px; background:var(--ink);}
-  .rail.de .fila.on::before{left:auto; right:0;}
 
   .ctrl{position:absolute; left:50%; transform:translateX(-50%); bottom:18px; z-index:6;
     display:flex; flex-direction:column; align-items:center; gap:8px;}
@@ -286,9 +298,14 @@
     const m = marcoAct();
     return Math.max(W / (m.x1 - m.x0), H / (m.z1 - m.z0));
   }
+  /* Los costados son porcentuales, así que el hueco libre se mide sobre ellos, no con números
+     fijos: si el bloque cambia de ancho, el encuadre lo sigue solo. */
   function cajaLibre(){
-    const anchoRail = (W > 980) ? (W > 1240 ? 268 : 210) + 30 : 10;
-    return { x0: anchoRail + 16, x1: W - anchoRail - 16, y0: 96, y1: H - 92 };
+    const ri = document.getElementById('railIz'), rd = document.getElementById('railDe');
+    const visible = ri && ri.offsetParent !== null;
+    if (!visible) return { x0: 16, x1: W - 16, y0: 96, y1: H - 92 };
+    const a = ri.getBoundingClientRect(), b = rd.getBoundingClientRect();
+    return { x0: a.right + 24, x1: b.left - 24, y0: 96, y1: H - 92 };
   }
   const INI = { esc: 0.02, ox: 0, oy: 0 };
   function encuadrar(){
@@ -479,7 +496,7 @@
   }
 
   /* Sonda de verificación: publica en el DOM lo que hay que poder comprobar sin mirar —cuántas
-     siglas se dibujaron, cuántas se pisan, y si la huella del mapa cabe entera en el hueco libre.
+     siglas se dibujaron, cuántas se pisan, y cuántas caen fuera del hueco entre los costados.
      Mirar una captura no basta para afirmar que nada se solapa. */
   let siglas = [];
   function sonda(){
@@ -489,17 +506,23 @@
         const a = siglas[i], b = siglas[k];
         if (a.x < b.x+b.w && a.x+a.w > b.x && a.y < b.y+b.h && a.y+a.h > b.y) cruces++;
       }
-    const h = huellaMundo(), c = cajaLibre();
-    const x0 = vista.ox + vista.esc*h.a, x1 = vista.ox + vista.esc*h.b;
-    const y0 = vista.oy + vista.esc*h.c, y1 = vista.oy + vista.esc*h.d;
-    const cortado = (x0 < c.x0-1) || (x1 > c.x1+1) || (y0 < c.y0-1) || (y1 > c.y1+1);
+    /* El plano sangra a propósito, así que medir si él cabe ya no dice nada. Lo que sí tiene que
+       cumplirse es que los 16 convenios —punto y sigla— queden en el hueco entre los costados. */
+    const c = cajaLibre();
+    let fuera = 0;
+    CONV.forEach(function(o){
+      if (o._px === undefined) return;
+      if (o._px < c.x0 || o._px > c.x1 || o._py < c.y0 || o._py > c.y1) fuera++;
+    });
+    siglas.forEach(function(r){
+      if (r.x < c.x0 || r.x+r.w > c.x1 || r.y < c.y0 || r.y+r.h > c.y1) fuera++;
+    });
     const ri = document.getElementById('railIz'), rd = document.getElementById('railDe');
     document.body.dataset.sonda = JSON.stringify({
-      siglas: siglas.length, cruces: cruces, cortado: cortado,
+      siglas: siglas.length, cruces: cruces, fuera: fuera,
       izqCabe: ri.scrollHeight <= ri.clientHeight + 1,
       derCabe: rd.scrollHeight <= rd.clientHeight + 1,
-      mapa: [Math.round(x0), Math.round(y0), Math.round(x1), Math.round(y1)],
-      caja: [c.x0, c.y0, Math.round(c.x1), Math.round(c.y1)]
+      caja: [Math.round(c.x0), c.y0, Math.round(c.x1), Math.round(c.y1)]
     });
   }
 
@@ -680,7 +703,7 @@
         + (ps.length
             ? '<span>' + ps.length + (ps.length === 1 ? ' proyecto vinculado: ' : ' proyectos vinculados: ')
               + ps.map(function(x){ return x.t; }).join(' · ') + '</span>'
-            : '<span style="opacity:.6">Sin proyecto registrado aún</span>')
+            : '<span style="opacity:.75">Vínculo con el medio · sin trabajo registrado en la constelación</span>')
         + (o.d ? '<em>' + o.d + (o.pr === 'calle' ? ' · ubicación con precisión de calle' : '') + '</em>' : '');
       ficha.classList.add('vis');
     }
@@ -691,21 +714,26 @@
 
   /* ---------- Columnas ---------- */
   function construirListas(){
-    const iz = document.getElementById('railIz'), de = document.getElementById('railDe');
+    const railIz = document.getElementById('railIz'), railDe = document.getElementById('railDe');
     const h1 = document.createElement('h5'); h1.textContent = 'Convenios';
-    const h2 = document.createElement('h5');
-    h2.textContent = 'Proyectos vinculados';
-    iz.append(h1); de.append(h2);
+    const h2 = document.createElement('h5'); h2.textContent = 'Proyectos vinculados';
+    /* el título y el cuerpo son dos cajas hermanas, no una sola: el título queda sólido y la
+       lista traslúcida, y entre ambas hay aire por donde se ve el plano */
+    const iz = document.createElement('div'); iz.className = 'lst';
+    const de = document.createElement('div'); de.className = 'lst';
+    railIz.append(h1, iz); railDe.append(h2, de);
 
     CONV.forEach(function(o){
       const f = document.createElement('div');
-      f.className = 'fila' + (o.proy.length ? '' : ' vacia');
+      f.className = 'fila';
       const b = document.createElement('b'); b.textContent = o.s;
       const sp = document.createElement('span'); sp.textContent = o.n;
       const em = document.createElement('em');
+      /* Un convenio sin proyecto en la constelación no es una carencia: el convenio mismo ya es
+         vínculo con el medio. Lo que falta es un trabajo registrado, no el vínculo. */
       em.textContent = o.proy.length
-        ? o.proy.map(function(p){ return p.id; }).join(' · ')
-        : 'sin proyecto';
+        ? 'Proyectos ' + o.proy.map(function(p){ return p.id; }).join(' · ')
+        : 'Vínculo con el medio';
       sp.append(em);
       f.append(b, sp); f.title = o.d || '';
       f.addEventListener('click', function(){ elegir('conv', o.s); });
@@ -722,7 +750,7 @@
         catActual = p.k;
         const h = document.createElement('div'); h.className = 'cat';
         const n = PROY.filter(function(x){ return x.k === p.k; }).length;
-        h.innerHTML = '<i>' + p.k + '</i><u>' + n + '</u>';
+        h.innerHTML = '<i>' + p.k + '</i><s></s><u>' + n + '</u>';
         de.append(h); filaCat[p.k] = h;
       }
       const f = document.createElement('div');
@@ -757,7 +785,7 @@
   const conProy = CONV.filter(function(o){ return o.proy.length; }).length;
   document.getElementById('pista').textContent =
     CONV.length + ' convenios · ' + PROY.length + ' proyectos · '
-    + conProy + ' convenios con proyecto vinculado';
+    + conProy + ' convenios con trabajos · ' + (CONV.length - conProy) + ' de vínculo con el medio';
   requestAnimationFrame(cuadro);
 })();
 </script>
