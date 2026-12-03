@@ -43,15 +43,11 @@ es además la **fuente para la migración a WordPress** que hará la agencia.
 | Diagrama 01 · celular | [ver](https://emiguerra.github.io/diseno-web-udp/cursos/diagrama-01-organigrama-mobile.html) | [cursos/diagrama-01-organigrama-mobile.html](cursos/diagrama-01-organigrama-mobile.html) |
 | Diagrama 02 · Proyecto Académico | [ver](https://emiguerra.github.io/diseno-web-udp/cursos/diagrama-02-proyecto-academico.html) | [cursos/diagrama-02-proyecto-academico.html](cursos/diagrama-02-proyecto-academico.html) |
 | Diagrama 03 · Equipo → organigrama → ecosistema (scrollytelling) | [ver](https://emiguerra.github.io/diseno-web-udp/cursos/diagrama-03-equipo.html) | [cursos/diagrama-03-equipo.html](cursos/diagrama-03-equipo.html) |
-| Malla Curricular · interactiva por mención y categoría | *aún no publicada* | [cursos/malla-interactiva.html](cursos/malla-interactiva.html) |
-| Mapa interactivo de convenios (callejero SVG) | *aún no publicado* | [cursos/mapa-convenios.html](cursos/mapa-convenios.html) |
-| Convenios · vista en volumen (3D orbitable) | *aún no publicada* | [cursos/convenios-3d.html](cursos/convenios-3d.html) |
+| Malla Curricular · interactiva por mención y categoría | [ver](https://emiguerra.github.io/diseno-web-udp/cursos/malla-interactiva.html) | [cursos/malla-interactiva.html](cursos/malla-interactiva.html) |
+| Mapa interactivo de convenios (callejero SVG) | [ver](https://emiguerra.github.io/diseno-web-udp/cursos/mapa-convenios.html) | [cursos/mapa-convenios.html](cursos/mapa-convenios.html) |
+| Convenios · vista en volumen (isometría) | [ver](https://emiguerra.github.io/diseno-web-udp/cursos/convenios-3d.html) | [cursos/convenios-3d.html](cursos/convenios-3d.html) |
 | Formulario oportunidad laboral | [ver](https://emiguerra.github.io/diseno-web-udp/formularios/oportunidad-laboral.html) | [formularios/oportunidad-laboral.html](formularios/oportunidad-laboral.html) |
 | Formulario visita FAAD | [ver](https://emiguerra.github.io/diseno-web-udp/formularios/visita.html) | [formularios/visita.html](formularios/visita.html) |
-
-> Las páginas marcadas *aún no publicada* existen en el repositorio pero
-> todavía no están en `main`, así que GitHub Pages responde 404 para ellas.
-> Se publicarán cuando su contenido esté completo.
 
 ### Documentación interna
 
@@ -98,7 +94,7 @@ es además la **fuente para la migración a WordPress** que hará la agencia.
 │   ├── diagrama-02-proyecto-academico.html  diagrama del proyecto académico (scrollytelling)
 │   ├── diagrama-03-equipo.html    equipo → organigrama → ecosistema (scrollytelling)
 │   ├── mapa-convenios.html        convenios sobre callejero SVG
-│   ├── convenios-3d.html          convenios en volumen, cámara orbitable
+│   ├── convenios-3d.html          convenios en volumen, isometría
 │   ├── datos_catalogo/            cursos.json, cursos.csv e imagenes/
 │   └── scraper_catalogo.py        regenera cursos.json desde el catálogo
 │
@@ -238,8 +234,10 @@ Los datos del equipo, los ramos y las menciones están **dentro del archivo**
 ## 8. Convenios · vista en volumen
 
 [`cursos/convenios-3d.html`](cursos/convenios-3d.html) muestra los 16
-convenios de la Escuela sobre el territorio donde efectivamente están, con
-una cámara que se gira arrastrando y se acerca con la rueda. Es una página
+convenios de la Escuela sobre el territorio donde efectivamente están, en
+isometría: se desplaza arrastrando y se acerca con la rueda, pero nunca
+gira. Al hacer clic en un convenio o un proyecto, el par titila una vez; el
+hover solo marca, sin destellos. Es una página
 autocontenida; los datos vienen de
 [`assets/data/convenios.json`](assets/data/convenios.json), que es la fuente
 a editar (el HTML lleva una copia embebida para poder abrirse con doble clic,
@@ -259,16 +257,20 @@ Cómo leerlo, y qué no leerle de más:
 - **La planta es proporcional; la pantalla no.** La proyección es un plano
   tangente local con los radios del elipsoide WGS84 en la latitud del
   encuadre: el peor par (MIM–Recoleta, 13 km) se desvía **31 m**, bajo un
-  píxel a esta escala. Lo que se ve en pantalla, en cambio, está en
-  perspectiva, así que lo lejano se dibuja más chico a propósito.
+  píxel a esta escala. La pantalla también es proporcional: es una isometría
+  estricta, sin punto de fuga, así que dos tramos de igual largo miden igual
+  estén donde estén.
 - **Los mástiles no tienen escala.** Su altura es un recurso de lectura, no
-  una medida, y no dice nada de la altura del edificio. Se levantan rectos
-  en pantalla en vez de fugar al punto de fuga, que es la convención de los
-  mapas con marcadores; cuando dos convenios comparten portal, al segundo se
-  le da un mástil más alto para que las dos siglas se lean.
+  una medida, y no dice nada de la altura del edificio. Cuando dos convenios
+  comparten portal, al segundo se le da un mástil más alto para que las dos
+  siglas se lean.
 - **El suelo son contornos de comuna**, simplificados a ~7 m, solo de las 12
-  comunas donde cae algún convenio. No hay calles ni huellas de edificios
-  todavía, así que el acierto de cada punto no se puede verificar mirando.
+  comunas donde cae algún convenio.
+- **Las avenidas son solo líneas, sin nombres.** Son las vías principales de
+  OpenStreetMap (autopistas, troncales y avenidas principales), simplificadas
+  a ~5 m y recortadas al contorno de esas 12 comunas: lo que queda fuera no
+  se dibuja, ni tampoco los restos de menos de 200 m. No hay huellas de
+  edificios.
 
 ---
 
