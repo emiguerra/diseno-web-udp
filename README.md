@@ -44,7 +44,6 @@ es además la **fuente para la migración a WordPress** que hará la agencia.
 | Diagrama 02 · Proyecto Académico | [ver](https://emiguerra.github.io/diseno-web-udp/cursos/diagrama-02-proyecto-academico.html) | [cursos/diagrama-02-proyecto-academico.html](cursos/diagrama-02-proyecto-academico.html) |
 | Diagrama 03 · Equipo → organigrama → ecosistema (scrollytelling) | [ver](https://emiguerra.github.io/diseno-web-udp/cursos/diagrama-03-equipo.html) | [cursos/diagrama-03-equipo.html](cursos/diagrama-03-equipo.html) |
 | Malla Curricular · interactiva por mención y categoría | [ver](https://emiguerra.github.io/diseno-web-udp/cursos/malla-interactiva.html) | [cursos/malla-interactiva.html](cursos/malla-interactiva.html) |
-| Mapa interactivo de convenios (callejero SVG) | [ver](https://emiguerra.github.io/diseno-web-udp/cursos/mapa-convenios.html) | [cursos/mapa-convenios.html](cursos/mapa-convenios.html) |
 | Convenios · vista en volumen (isometría) | [ver](https://emiguerra.github.io/diseno-web-udp/cursos/convenios-3d.html) | [cursos/convenios-3d.html](cursos/convenios-3d.html) |
 | Formulario oportunidad laboral | [ver](https://emiguerra.github.io/diseno-web-udp/formularios/oportunidad-laboral.html) | [formularios/oportunidad-laboral.html](formularios/oportunidad-laboral.html) |
 | Formulario visita FAAD | [ver](https://emiguerra.github.io/diseno-web-udp/formularios/visita.html) | [formularios/visita.html](formularios/visita.html) |
@@ -93,7 +92,6 @@ es además la **fuente para la migración a WordPress** que hará la agencia.
 │   ├── diagrama-01-organigrama-mobile.html  ídem, versión celular
 │   ├── diagrama-02-proyecto-academico.html  diagrama del proyecto académico (scrollytelling)
 │   ├── diagrama-03-equipo.html    equipo → organigrama → ecosistema (scrollytelling)
-│   ├── mapa-convenios.html        convenios sobre callejero SVG
 │   ├── convenios-3d.html          convenios en volumen, isometría
 │   ├── datos_catalogo/            cursos.json, cursos.csv e imagenes/
 │   └── scraper_catalogo.py        regenera cursos.json desde el catálogo

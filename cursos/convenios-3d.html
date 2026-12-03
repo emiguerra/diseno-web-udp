@@ -118,8 +118,6 @@
     <div class="ctrl">
       <div class="botonera">
         <button class="btn" id="bReset" type="button">Encuadre completo</button>
-        <button class="btn" id="bVias" type="button" aria-pressed="true">Avenidas</button>
-        <button class="btn" id="bComunas" type="button" aria-pressed="true">Comunas</button>
       </div>
       <span class="pista" id="pista"></span>
     </div>
@@ -266,7 +264,6 @@
   }
 
   /* ---------- Dibujo ---------- */
-  let verComunas = true, verVias = true;
   /* Lo encendido es un par de conjuntos, no un solo elemento: un proyecto enciende varios
      convenios y un convenio varios proyectos. `sel` es lo fijado con un clic y `hov` lo que está
      bajo el cursor; el dibujo y las dos columnas leen la unión de ambos. */
@@ -300,7 +297,6 @@
   }
 
   function comunas(){
-    if (!verComunas) return;
     ctx.lineJoin = 'round';
     COMUNAS.forEach(function(c){
       ctx.beginPath();
@@ -315,7 +311,6 @@
   }
 
   function vias(){
-    if (!verVias) return;
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     /* Solo las líneas, sin nombres. Cada jerarquía va en UN trazo de gris sólido: con
        transparencia, cada cruce y cada calzada doble sumaba opacidad y el plano se manchaba.
@@ -653,14 +648,6 @@
   /* ---------- Controles ---------- */
   document.getElementById('bReset').addEventListener('click', function(){
     limpiar(); encuadrar();
-  });
-  const bVias = document.getElementById('bVias');
-  bVias.addEventListener('click', function(){
-    verVias = !verVias; bVias.setAttribute('aria-pressed', verVias ? 'true' : 'false');
-  });
-  const bCom = document.getElementById('bComunas');
-  bCom.addEventListener('click', function(){
-    verComunas = !verComunas; bCom.setAttribute('aria-pressed', verComunas ? 'true' : 'false');
   });
   addEventListener('keydown', function(e){ if (e.key === 'Escape') limpiar(); });
 
