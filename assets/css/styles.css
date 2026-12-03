@@ -1629,6 +1629,14 @@
         .mi-tipo-especial { background: #111; color: var(--bg); }      /* negro = FAAD lab */
         .mi-tipo-especial:hover { background: #2a2a2a; color: var(--bg); }
         .mi-tipo-ingles   { background: #eeeeed; color: #111; }
+        /* Talleres Facultad (Lab FAAD y Taller Internacional): un mismo gris liso los vincula entre sí
+           y los separa de los talleres de la carrera */
+        .malla-interactiva .mi-faad, .mi-legend-box.mi-faad { background: #c9c9c7; color: #111; border-color: #b5b5b3; }
+        .malla-interactiva .mi-faad:hover { background: #bdbdbb; color: #111; }
+        .malla-interactiva .mi-faad .mi-cell-name { color: #111; }
+        /* Prácticas (Servicio y Profesional): color de curso regular, conservan su tipo */
+        .malla-interactiva .mi-color-regular { background: var(--bg); color: #111; }
+        .malla-interactiva .mi-color-regular:hover { background: #e8e8e6; color: #111; }
         /* Camino de mención activo */
         .malla-interactiva .mi-camino { transition: background 0.2s, color 0.2s; }
         .mi-h-grafico, .mi-h-industrial, .mi-h-interaccion, .mi-h-indumentaria {
