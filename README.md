@@ -44,7 +44,7 @@ es además la **fuente para la migración a WordPress** que hará la agencia.
 | Diagrama 02 · Proyecto Académico | [ver](https://emiguerra.github.io/diseno-web-udp/cursos/diagrama-02-proyecto-academico.html) | [cursos/diagrama-02-proyecto-academico.html](cursos/diagrama-02-proyecto-academico.html) |
 | Diagrama 03 · Equipo → organigrama → ecosistema (scrollytelling) | [ver](https://emiguerra.github.io/diseno-web-udp/cursos/diagrama-03-equipo.html) | [cursos/diagrama-03-equipo.html](cursos/diagrama-03-equipo.html) |
 | Malla Curricular · interactiva por mención y categoría | [ver](https://emiguerra.github.io/diseno-web-udp/cursos/malla-interactiva.html) | [cursos/malla-interactiva.html](cursos/malla-interactiva.html) |
-| Convenios · vista en volumen (isometría) | [ver](https://emiguerra.github.io/diseno-web-udp/cursos/convenios-3d.html) | [cursos/convenios-3d.html](cursos/convenios-3d.html) |
+| Convenios · vista de planta | [ver](https://emiguerra.github.io/diseno-web-udp/cursos/convenios-3d.html) | [cursos/convenios-3d.html](cursos/convenios-3d.html) |
 | Formulario oportunidad laboral | [ver](https://emiguerra.github.io/diseno-web-udp/formularios/oportunidad-laboral.html) | [formularios/oportunidad-laboral.html](formularios/oportunidad-laboral.html) |
 | Formulario visita FAAD | [ver](https://emiguerra.github.io/diseno-web-udp/formularios/visita.html) | [formularios/visita.html](formularios/visita.html) |
 
@@ -80,7 +80,8 @@ es además la **fuente para la migración a WordPress** que hará la agencia.
 │   ├── fonts/             WorkFaAAD, Work Sans, NectoMono
 │   ├── img/               imágenes (noticias/, programas/, convenios/,
 │   │                      faad/, red-udp/, provisorios/ = portadas temporales)
-│   ├── data/              convenios.json (coordenadas verificadas)
+│   ├── data/              convenios.json (coordenadas verificadas),
+│   │                      plano-santiago.json (plano base del mapa)
 │   ├── video/             videos de fondo (ver sección 6)
 │   ├── documentos/        PDF de la malla
 │   └── vendor/            librerías de terceros
@@ -92,7 +93,7 @@ es además la **fuente para la migración a WordPress** que hará la agencia.
 │   ├── diagrama-01-organigrama-mobile.html  ídem, versión celular
 │   ├── diagrama-02-proyecto-academico.html  diagrama del proyecto académico (scrollytelling)
 │   ├── diagrama-03-equipo.html    equipo → organigrama → ecosistema (scrollytelling)
-│   ├── convenios-3d.html          convenios en volumen, isometría
+│   ├── convenios-3d.html          convenios en vista de planta
 │   ├── datos_catalogo/            cursos.json, cursos.csv e imagenes/
 │   └── scraper_catalogo.py        regenera cursos.json desde el catálogo
 │
@@ -229,17 +230,23 @@ Los datos del equipo, los ramos y las menciones están **dentro del archivo**
 
 ---
 
-## 8. Convenios · vista en volumen
+## 8. Convenios · vista de planta
 
 [`cursos/convenios-3d.html`](cursos/convenios-3d.html) muestra los 16
 convenios de la Escuela sobre el territorio donde efectivamente están, en
-isometría: se desplaza arrastrando y se acerca con la rueda, pero nunca
-gira. Al hacer clic en un convenio o un proyecto, el par titila una vez; el
-hover solo marca, sin destellos. Es una página
+vista de planta (norte arriba): se desplaza arrastrando y se acerca con la
+rueda, pero nunca gira. El archivo conserva el nombre `convenios-3d` para no
+romper el link publicado. Al hacer clic en un convenio el mapa se acerca a
+él, pero deja a la vista al menos su vecino más cercano para no perder el
+contexto; el par convenio–proyecto titila una vez y el hover solo marca, sin
+destellos. "Encuadre completo" vuelve a mostrar todo. La Facultad (República
+180) se marca con un cuadrado negro: no es un convenio, es el origen de
+todos. Es una página
 autocontenida; los datos vienen de
 [`assets/data/convenios.json`](assets/data/convenios.json), que es la fuente
-a editar (el HTML lleva una copia embebida para poder abrirse con doble clic,
-sin servidor).
+a editar (el HTML lleva una copia embebida de los puntos). El plano base se carga
+aparte desde `assets/data/plano-santiago.json`, así que en local hay que
+abrirlo con servidor (con doble clic se ven los puntos, sin el plano).
 
 Cómo leerlo, y qué no leerle de más:
 
@@ -252,23 +259,24 @@ Cómo leerlo, y qué no leerle de más:
   tenemos la calle (Los Militares, Las Condes) pero no el número, así que
   queda en el 5885 —el mismo edificio de oficinas que MOBIL— hasta que la
   Escuela confirme su número.
-- **La planta es proporcional; la pantalla no.** La proyección es un plano
-  tangente local con los radios del elipsoide WGS84 en la latitud del
-  encuadre: el peor par (MIM–Recoleta, 13 km) se desvía **31 m**, bajo un
-  píxel a esta escala. La pantalla también es proporcional: es una isometría
-  estricta, sin punto de fuga, así que dos tramos de igual largo miden igual
-  estén donde estén.
-- **Los mástiles no tienen escala.** Su altura es un recurso de lectura, no
-  una medida, y no dice nada de la altura del edificio. Cuando dos convenios
-  comparten portal, al segundo se le da un mástil más alto para que las dos
-  siglas se lean.
-- **El suelo son contornos de comuna**, simplificados a ~7 m, solo de las 12
-  comunas donde cae algún convenio.
-- **Las avenidas son solo líneas, sin nombres.** Son las vías principales de
-  OpenStreetMap (autopistas, troncales y avenidas principales), simplificadas
-  a ~5 m y recortadas al contorno de esas 12 comunas: lo que queda fuera no
-  se dibuja, ni tampoco los restos de menos de 200 m. No hay huellas de
-  edificios.
+- **La planta es proporcional.** La proyección es un plano tangente local con
+  los radios del elipsoide WGS84 en la latitud del encuadre: el peor par
+  (MIM–Recoleta, 13 km) se desvía **31 m**, bajo un píxel a esta escala. Hay
+  una sola escala para todo el dibujo, así que se puede medir con una regla.
+- **Portal compartido.** Cuando dos convenios están en la misma dirección
+  (MOBIL y la AOA), el segundo punto se corre unos píxeles en pantalla y se
+  une con un hilo fino a la dirección real, que no se mueve.
+- **El suelo es el plano de la Escuela** (`santiago web.dwg`), exportado a
+  [`assets/data/plano-santiago.json`](assets/data/plano-santiago.json) con
+  sus cuatro capas: manzanas (en gris, la calle queda en blanco),
+  equipamiento (parques, plazas), río y límites comunales. Cubre 18 × 23 km
+  dentro de su marco y el encuadre completo es ese marco.
+- **Calce del plano:** el DWG viene en metros locales; sumándole `off`
+  (guardado en el JSON) da UTM 19S WGS84. Ese desplazamiento sale del bloque
+  insertado en el propio DWG, más un ajuste de −60 m / −30 m contra los
+  límites comunales de OpenStreetMap (error típico ~14 m). Las líneas se
+  simplificaron a ~1 m. Para actualizar el plano: exportar el DWG a DXF y
+  repetir la conversión (capas `Manzanas`, `Equipamiento`, `Rio`, `Lim_Com`).
 
 ---
 
@@ -291,8 +299,7 @@ restaurarla (*revert*). El sitio se vuelve a publicar solo.
 4. **Videos:** subir `Facultad.mp4` o pasar los videos a Vimeo/YouTube.
 5. **Convenios:** confirmar el número de la AOA en Los Militares (hoy está
    en el 5885, con precisión de calle); 14 de los 16 convenios siguen sin
-   proyecto asociado; evaluar sumar huellas de edificios de OpenStreetMap
-   para que cada punto se pueda verificar contra su edificio; queda un
+   proyecto asociado; queda un
    geojson de comunas duplicado (`assets/img/mapas_comunas.geojson` y
    `assets/data/comunas-santiago.geojson`, idénticos).
 6. **Repositorio:** transferirlo a la organización GitHub `disenoUDP`.

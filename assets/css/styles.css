@@ -1052,8 +1052,7 @@
             font-family: 'NectoMono', monospace;
             font-size: 0.65rem;
             letter-spacing: 0.14em;
-            opacity: 0.35;
-        }
+            opacity: 0.35; text-transform:uppercase;}
 
         /* Video — abre la sección, a todo el ancho */
         .escuela-video-bloque { margin: 40px 0 0; }
@@ -1106,8 +1105,7 @@
             font-family: 'NectoMono', monospace;
             font-size: 0.7rem;
             letter-spacing: 0.12em;
-            opacity: 0.4;
-        }
+            opacity: 0.4; text-transform:uppercase;}
         .escuela-historia p, .escuela-vision p {
             font-size: 1.05rem;
             line-height: 1.5;
@@ -1716,7 +1714,7 @@
 
         .nav-subs-tag {
             font-size: 0.55rem; font-family: 'NectoMono', monospace;
-            letter-spacing: 0.08em; text-transform: lowercase;
+            letter-spacing: 0.08em; text-transform:uppercase;
             background: var(--fg); color: var(--bg);
             padding: 1px 5px; border-radius: 2px;
             vertical-align: middle; position: relative; top: -1px;
@@ -2178,8 +2176,7 @@
             background: none; border: none; color: rgba(255,255,255,0.35);
             font-family: 'NectoMono', monospace; font-size: 0.5rem;
             letter-spacing: 0.1em; cursor: pointer; z-index: 20;
-            padding: 8px; transition: color 0.2s;
-        }
+            padding: 8px; transition: color 0.2s; text-transform:uppercase;}
         .pp-close:hover { color: #fff; }
 
         .pp-scene {
@@ -2239,8 +2236,7 @@
         .pp-num {
             font-family: 'NectoMono', monospace;
             font-size: 0.38rem; letter-spacing: 0.2em;
-            color: #c0bfba; margin-bottom: 20px; display: block;
-        }
+            color: #c0bfba; margin-bottom: 20px; display: block; text-transform:uppercase;}
         .pp-tags-row { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 18px; }
         .pp-tag {
             display: inline-block;
@@ -2505,7 +2501,7 @@
             font-family: 'NectoMono', monospace; font-size: 0.46rem; letter-spacing: 0.07em;
             text-transform: uppercase; color: #999; line-height: 1.5;
         }
-        .mc-course-meta-sep { font-family: 'NectoMono', monospace; font-size: 0.46rem; color: #d8d8d8; margin: 0 10px; }
+        .mc-course-meta-sep { font-family: 'NectoMono', monospace; font-size: 0.46rem; color: #d8d8d8; margin: 0 10px; text-transform:uppercase;}
         .mc-course-desc { font-family: 'WorkSans', sans-serif; font-size: 0.82rem; line-height: 1.75; color: #444; }
         .mc-course-code {
             font-family: 'NectoMono', monospace; font-size: 0.4rem; letter-spacing: 0.18em;
@@ -2548,8 +2544,7 @@
             font-family: 'NectoMono', monospace;
             font-size: 0.58rem;
             letter-spacing: 0.14em;
-            color: rgba(255,255,255,0.18);
-        }
+            color: rgba(255,255,255,0.18); text-transform:uppercase;}
         .cons-body-grid {
             display: grid;
             grid-template-columns: 3fr 2fr;

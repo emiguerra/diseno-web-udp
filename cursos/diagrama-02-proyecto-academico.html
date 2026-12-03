@@ -63,7 +63,7 @@
   /* El contador va como ítem flex, no con ::before absoluto: así nunca se monta sobre texto que envuelve a varias líneas. */
   .railstep li button{all:unset; box-sizing:border-box; display:flex; align-items:flex-start; gap:10px; width:100%; cursor:pointer; font-family:'WorkSans',sans-serif; font-size:clamp(16px,1.2vw,18px); line-height:1.3; color:var(--dim); padding:7px 10px; border-radius:8px; transition:color .2s, background .2s;}
   .railstep li button span{flex:1 1 auto; min-width:0;}
-  .railstep li button::before{content:counter(it,decimal-leading-zero); flex:none; font-family:'NectoMono',monospace; font-size:14px; line-height:1.3; color:var(--ink);}
+  .railstep li button::before{content:counter(it,decimal-leading-zero); flex:none; font-family:'NectoMono',monospace; font-size:14px; line-height:1.3; color:var(--ink); text-transform:uppercase;}
   .rail-left li button{flex-direction:row-reverse;}
   .rail-left li button span{text-align:right;}
   .railstep li button:hover,.railstep li button:focus-visible,.railstep li.is-hot button{color:var(--ink); background:var(--hover);}
@@ -89,7 +89,7 @@
 
   .sello circle.dot{fill:none; stroke:var(--faint); stroke-width:1.2;}
   .sello circle.dot{pointer-events:all; transition:fill .2s, stroke .2s;}
-  .sello .num{font-family:'NectoMono',monospace; font-size:26px; fill:var(--ink); text-anchor:middle; dominant-baseline:central; letter-spacing:.04em;}
+  .sello .num{font-family:'NectoMono',monospace; font-size:26px; fill:var(--ink); text-anchor:middle; dominant-baseline:central; letter-spacing:.04em; text-transform:uppercase;}
 
   .modelo-ring,.sello-ring,.eje-ring{fill:none; stroke:var(--faint); stroke-width:1; stroke-dasharray:2 8;}
 
@@ -99,7 +99,7 @@
   .stage-root[data-stage="2"] .ol-modelo,.stage-root[data-stage="5"] .ol-modelo{fill:var(--ink);}
   .stage-root[data-stage="3"] .ol-eje,.stage-root[data-stage="4"] .ol-eje,.stage-root[data-stage="5"] .ol-eje{fill:var(--ink);}
   .modelo .dotc{fill:none; pointer-events:all; stroke:var(--faint); stroke-width:1.2; transition:fill .2s, stroke .2s;}
-  .modelo .mnum{font-family:'NectoMono',monospace; font-size:16px; fill:var(--ink); text-anchor:middle; dominant-baseline:central; pointer-events:none; transition:fill .2s;}
+  .modelo .mnum{font-family:'NectoMono',monospace; font-size:16px; fill:var(--ink); text-anchor:middle; dominant-baseline:central; pointer-events:none; transition:fill .2s; text-transform:uppercase;}
   .modelo{cursor:pointer;}
   /* Mientras dure la acción (cursor encima, foco, ítem de la lista o panel abierto) el círculo se rellena con la tinta */
   .modelo:hover .dotc,.modelo:focus-visible .dotc,.modelo.is-hot .dotc,.modelo.is-active .dotc{fill:var(--ink); stroke:var(--ink);}
@@ -113,7 +113,7 @@
 
   .eje circle.halo{fill:none; stroke:var(--line); stroke-width:1;}
   .eje circle.core{fill:none; pointer-events:all; stroke:var(--ink); stroke-width:1.6;}
-  .eje .ini{font-family:'NectoMono',monospace; font-size:32px; letter-spacing:.04em; text-anchor:middle; dominant-baseline:central; fill:var(--ink); pointer-events:none;}
+  .eje .ini{font-family:'NectoMono',monospace; font-size:32px; letter-spacing:.04em; text-anchor:middle; dominant-baseline:central; fill:var(--ink); pointer-events:none; text-transform:uppercase;}
 
   /* estados por etapa */
   .stage-root[data-stage="0"] .l-hub{opacity:1;}

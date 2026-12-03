@@ -65,14 +65,14 @@
   .cgrid{position:absolute; inset:0; z-index:40; display:none; cursor:crosshair;}
   body.coord .cgrid{display:block;}
   .cgrid i{position:absolute; font-family:'NectoMono',monospace; font-size:8px; letter-spacing:.04em;
-    color:rgba(17,17,17,.42); transform:translate(-50%,-50%); pointer-events:none; font-style:normal;}
+    color:rgba(17,17,17,.42); transform:translate(-50%,-50%); pointer-events:none; font-style:normal; text-transform:uppercase;}
   .cgrid i.hot{color:var(--ink); font-size:9.5px;}
   .cgrid .xh{position:absolute; background:rgba(17,17,17,.22); pointer-events:none;}
   .cgrid .mk{position:absolute; width:13px; height:13px; margin:-7px 0 0 -7px; border:1.4px solid var(--ink);
     border-radius:50%; pointer-events:none;}
   .cpanel{position:fixed; left:14px; bottom:14px; z-index:60; width:232px; background:var(--paper);
     border:1px solid var(--ink); padding:10px 11px; display:none;
-    font-family:'NectoMono',monospace; font-size:10px; line-height:1.55;}
+    font-family:'NectoMono',monospace; font-size:10px; line-height:1.55; text-transform:uppercase;}
   body.coord .cpanel{display:block;}
   .cpanel h6{font-size:9px; letter-spacing:.18em; text-transform:uppercase; margin-bottom:6px;}
   .cpanel .now{font-size:13px; letter-spacing:.06em; margin-bottom:7px;}
@@ -112,8 +112,7 @@
     position:absolute; inset:0; overflow:hidden;
     background:rgba(17,17,17,.06); color:var(--ink);
     display:flex; align-items:center; justify-content:center;
-    font-family:'NectoMono',monospace; letter-spacing:.06em;
-  }
+    font-family:'NectoMono',monospace; letter-spacing:.06em; text-transform:uppercase;}
   /* Encuadre del rostro: --fx/--fy centro de la cara (0–1) · --w ancho de la foto respecto del recuadro · --ar alto/ancho de la foto */
   .ph img{
     position:absolute; max-width:none; display:block;
@@ -228,7 +227,7 @@
   .rail.dimmed i{color:rgba(17,17,17,.3);}
   .rail.dimmed i.on{color:var(--ink);}
   .rail i b{font-family:'NectoMono',monospace; font-weight:400; font-size:min(.92vh,10.1px); letter-spacing:.03em;
-    display:inline-block; min-width:5.9em; flex:none;}
+    display:inline-block; min-width:5.9em; flex:none; text-transform:uppercase;}
   .rail.iz i{display:flex; gap:.8em; font-size:min(.95vh,10.5px); line-height:1.34;}
   /* encabezado de bloque curricular: nombre a la izquierda, recuento a la derecha, regla al medio */
   .rail .bl{display:flex; align-items:baseline; gap:8px; margin:.62vh 0 .22vh;}
@@ -267,7 +266,7 @@
   .legend2 h4{font-family:'NectoMono',monospace; font-weight:400; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--dim); margin-bottom:12px;}
   .legend2 ul{list-style:none; display:grid; gap:7px;}
   .legend2 li{display:flex; align-items:baseline; gap:12px; font-size:.8rem; line-height:1.35;}
-  .legend2 li b{flex:none; min-width:52px; font-family:'NectoMono',monospace; font-weight:400; letter-spacing:.08em;}
+  .legend2 li b{flex:none; min-width:52px; font-family:'NectoMono',monospace; font-weight:400; letter-spacing:.08em; text-transform:uppercase;}
   .legend2 .sym-dot{display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--ink);}
   .legend2 .sym-cnv{display:inline-block; width:11px; height:11px; border-radius:50%; border:1.2px solid var(--ink);}
   .legend2 .sym-rel{display:inline-block; width:26px; border-top:1.2px dashed var(--ink); vertical-align:middle;}
