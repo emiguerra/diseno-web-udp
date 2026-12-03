@@ -60,13 +60,14 @@
   .railstep p{font-family:'WorkSans',sans-serif; font-size:clamp(18px,1.35vw,21px); line-height:1.5; color:var(--dim);}
   .railstep ol,.railstep ul{list-style:none; margin-top:18px; display:grid; gap:8px; counter-reset:it;}
   .railstep li{counter-increment:it;}
+  #modeloList li button::before{content:counter(it,upper-alpha);}
   /* El contador va como ítem flex, no con ::before absoluto: así nunca se monta sobre texto que envuelve a varias líneas. */
   .railstep li button{all:unset; box-sizing:border-box; display:flex; align-items:flex-start; gap:10px; width:100%; cursor:pointer; font-family:'WorkSans',sans-serif; font-size:clamp(16px,1.2vw,18px); line-height:1.3; color:var(--dim); padding:7px 10px; border-radius:8px; transition:color .2s, background .2s;}
   .railstep li button span{flex:1 1 auto; min-width:0;}
   .railstep li button::before{content:counter(it,decimal-leading-zero); flex:none; font-family:'NectoMono',monospace; font-size:14px; line-height:1.3; color:var(--ink); text-transform:uppercase;}
   .rail-left li button{flex-direction:row-reverse;}
   .rail-left li button span{text-align:right;}
-  .railstep li button:hover,.railstep li button:focus-visible,.railstep li.is-hot button{color:var(--ink); background:var(--hover);}
+  .railstep li button:hover,.railstep li button:focus-visible,.railstep li.is-hot button,.railstep li.is-chain button{color:var(--ink); background:var(--hover);}
   .railstep li button:focus-visible{outline:1px solid var(--ink);}
 
   /* Diagrama (protagonista) */
@@ -87,19 +88,20 @@
   .hub circle{fill:none; stroke:var(--ink); stroke-width:1.6;}
   .hub text{font-family:'NectoMono',monospace; font-size:22px; dominant-baseline:central; fill:var(--ink); text-anchor:middle; letter-spacing:.1em; text-transform:uppercase;}
 
-  .sello circle.dot{fill:none; stroke:var(--faint); stroke-width:1.2;}
+  .sello circle.dot{fill:var(--paper); stroke:var(--faint); stroke-width:1.2;}
   .sello circle.dot{pointer-events:all; transition:fill .2s, stroke .2s;}
   .sello .num{font-family:'NectoMono',monospace; font-size:26px; fill:var(--ink); text-anchor:middle; dominant-baseline:central; letter-spacing:.04em; text-transform:uppercase;}
 
   .modelo-ring,.sello-ring,.eje-ring{fill:none; stroke:var(--faint); stroke-width:1; stroke-dasharray:2 8;}
 
   /* ---------- Nombres de las 3 órbitas (se "encienden" en su etapa) ---------- */
-  .orbit-label{font-family:'NectoMono',monospace; font-size:13px; letter-spacing:.16em; text-transform:uppercase; text-anchor:middle; dominant-baseline:central; fill:var(--faint); pointer-events:none; transition:fill .4s ease;}
+  .orbit-label{font-family:'NectoMono',monospace; font-size:13px; letter-spacing:.16em; text-transform:uppercase; text-anchor:middle; dominant-baseline:central; fill:var(--faint); pointer-events:none; transition:fill .4s ease; paint-order:stroke; stroke:var(--paper); stroke-width:7px; stroke-linejoin:round;}
   .stage-root[data-stage="1"] .ol-sello,.stage-root[data-stage="2"] .ol-sello,.stage-root[data-stage="5"] .ol-sello{fill:var(--ink);}
   .stage-root[data-stage="2"] .ol-modelo,.stage-root[data-stage="5"] .ol-modelo{fill:var(--ink);}
   .stage-root[data-stage="3"] .ol-eje,.stage-root[data-stage="4"] .ol-eje,.stage-root[data-stage="5"] .ol-eje{fill:var(--ink);}
-  .modelo .dotc{fill:none; pointer-events:all; stroke:var(--faint); stroke-width:1.2; transition:fill .2s, stroke .2s;}
-  .modelo .mnum{font-family:'NectoMono',monospace; font-size:16px; fill:var(--ink); text-anchor:middle; dominant-baseline:central; pointer-events:none; transition:fill .2s; text-transform:uppercase;}
+  /* los círculos del modelo quedan siempre en gris (el tono que antes solo aparecía al pasar encima); al pasar, tinta plena */
+  .modelo .dotc{fill:var(--faint); pointer-events:all; stroke:none; transition:fill .2s, stroke .2s;}
+  .modelo .mnum{font-family:'NectoMono',monospace; font-size:26px; fill:var(--paper); text-anchor:middle; dominant-baseline:central; pointer-events:none; transition:fill .2s; text-transform:uppercase;}
   .modelo{cursor:pointer;}
   /* Mientras dure la acción (cursor encima, foco, ítem de la lista o panel abierto) el círculo se rellena con la tinta */
   .modelo:hover .dotc,.modelo:focus-visible .dotc,.modelo.is-hot .dotc,.modelo.is-active .dotc{fill:var(--ink); stroke:var(--ink);}
@@ -109,11 +111,24 @@
   .eje:hover circle.core,.eje:focus-visible circle.core,.eje.is-hot circle.core,.eje.is-active circle.core{fill:var(--ink);}
   .eje:hover .ini,.eje:focus-visible .ini,.eje.is-hot .ini,.eje.is-active .ini{fill:var(--paper);}
   .eje circle.core,.eje .ini,.modelo .mnum,.sello .num{transition:fill .2s, stroke .2s;}
+  /* Cadena: al pasar sobre un círculo se encienden los que pertenecen a su misma línea de trabajo
+     y el resto del sistema se apaga, como en el organigrama del Diagrama 03 */
+  .node{transition:opacity .25s ease;}
+  /* lo que no está en el vínculo desaparece mientras dura la interacción: el cable nunca pasa sobre un número ajeno */
+  .stage-root.dim .node:not(.is-hot):not(.is-chain):not(.is-active){opacity:0; pointer-events:none;}
+  /* Los círculos de la cadena no se rellenan: la "energía" corre por las líneas. Un radio sale del
+     núcleo hasta la línea de trabajo y desde él las órbitas conducen hasta cada sello y principio. */
+  .radar{pointer-events:none;}
+  .radar .base{fill:none; stroke:var(--ink); stroke-width:1.4; stroke-opacity:.22;}
+  .radar .cable{fill:none; stroke:var(--ink); stroke-width:1.8; stroke-linecap:round;
+    stroke-dasharray:3 9; animation:flujo .8s linear infinite;}
+  @keyframes flujo{to{stroke-dashoffset:-12;}}
+  body.no-motion .radar .cable{animation:none; stroke-dasharray:none;}
   .sello.is-hot .ring,.modelo.is-hot .ring,.sello.is-active .ring,.modelo.is-active .ring,.eje.is-active .ring{opacity:1;}
 
   .eje circle.halo{fill:none; stroke:var(--line); stroke-width:1;}
-  .eje circle.core{fill:none; pointer-events:all; stroke:var(--ink); stroke-width:1.6;}
-  .eje .ini{font-family:'NectoMono',monospace; font-size:32px; letter-spacing:.04em; text-anchor:middle; dominant-baseline:central; fill:var(--ink); pointer-events:none; text-transform:uppercase;}
+  .eje circle.core{fill:var(--paper); pointer-events:all; stroke:var(--ink); stroke-width:1.6;}
+  .eje .ini{font-family:'NectoMono',monospace; font-size:16px; letter-spacing:.08em; text-anchor:middle; dominant-baseline:central; fill:var(--ink); pointer-events:none; text-transform:uppercase;}
 
   /* estados por etapa */
   .stage-root[data-stage="0"] .l-hub{opacity:1;}
@@ -125,11 +140,11 @@
   .stage-root[data-stage="4"] .layer{opacity:1;}
   .stage-root[data-stage="4"] .l-sellos,.stage-root[data-stage="4"] .l-modelo{opacity:.5;}
   .stage-root[data-stage="5"] .layer{opacity:1;}
-  .stage-root[data-stage="5"] .l-modelo{opacity:.85;}
+  /* estado final: todo a tono pleno, el gris del modelo y su órbita no se lavan */
 
 
   /* ---------- Panel de detalle ---------- */
-  .panel{position:fixed; top:0; left:0; z-index:60; width:min(400px,calc(100vw - 32px)); background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:18px; box-shadow:0 18px 50px var(--shadow); padding:26px 28px 20px; opacity:0; visibility:hidden; pointer-events:none; transform:translateY(8px); transition:opacity .25s ease, transform .25s ease, visibility 0s .25s;}
+  .panel{position:fixed; top:0; left:0; z-index:60; width:min(400px,calc(100vw - 32px)); background:var(--paper); color:var(--ink); border:1px solid var(--line); border-radius:0; box-shadow:0 18px 50px var(--shadow); padding:26px 28px 20px; opacity:0; visibility:hidden; pointer-events:none; transform:translateY(8px); transition:opacity .25s ease, transform .25s ease, visibility 0s .25s;}
   .panel.open{opacity:1; visibility:visible; pointer-events:auto; transform:none; transition:opacity .25s ease, transform .25s ease;}
   .panel:focus{outline:none;}
   .panel .ptag{font-family:'NectoMono',monospace; font-size:13px; letter-spacing:.18em; text-transform:uppercase; color:var(--dim); margin:0 40px 12px 0;}
@@ -205,6 +220,7 @@
              preserveAspectRatio="xMidYMid meet" role="img"
              aria-label="Diagrama del proyecto académico: un núcleo central conecta seis sellos formativos, un anillo con los principios del Modelo Educativo UDP y tres líneas de trabajo.">
           <g id="gEdges"></g>
+          <g id="gRadar" class="radar"></g>
           <g id="gModelo" class="layer l-modelo"></g>
           <g id="gSellos" class="layer l-sellos"></g>
           <g id="gEjes"   class="layer l-ejes"></g>
@@ -293,16 +309,35 @@
     {t:"Formación para el aprendizaje permanente",d:"La UDP entiende la formación como un proceso que continúa a lo largo de la vida. Por eso promueve trayectorias flexibles que conectan el pregrado, el posgrado y la educación continua. Esa articulación permite reconocer qué se necesita aprender en cada etapa, actualizar conocimientos, profundizar en un área o reorientar el rumbo profesional."}
   ];
   const EJES=[
-    {t:"Interdisciplina y prácticas colaborativas",ini:"IPC",sub:"Trabajo conjunto con otras disciplinas",d:"La interdisciplina se desarrolla progresivamente a lo largo de la carrera. A medida que avanzan en su formación, quienes estudian Diseño aprenden a trabajar con otras disciplinas desde la formulación de las preguntas hasta la toma de decisiones. Esa colaboración amplía lo que un proyecto puede abordar y transforma la manera de plantearlo."},
-    {t:"Prácticas situadas y diseño latinoamericano",ini:"PSD",sub:"Diseñar desde el contexto propio",d:"Diseñar desde América Latina implica partir de las historias, los recursos y las formas de organización de los lugares donde trabajamos. Esas condiciones orientan las decisiones de cada proyecto y son una fuente de conocimiento. Lo que aprendemos al diseñar en la región nos da herramientas para intervenir en otros contextos, atendiendo a las condiciones de cada lugar."},
-    {t:"Emergencias tecnológicas",ini:"ET",sub:"Criterio propio frente a nuevas herramientas",d:"Aprender a trabajar con la tecnología implica comprender cómo funciona, examinar las decisiones que le dieron forma y reconocer qué podemos modificar. La formación en diseño desarrolla ese criterio al experimentar con herramientas y procesos, adaptarlos a las preguntas de un proyecto y proponer otros modos de usarlos o construirlos."}
+    {t:"Interdisciplina y prácticas colaborativas",ini:"IPC",pal:"Interdisciplina",sub:"Trabajo conjunto con otras disciplinas",d:"La interdisciplina se desarrolla progresivamente a lo largo de la carrera. A medida que avanzan en su formación, quienes estudian Diseño aprenden a trabajar con otras disciplinas desde la formulación de las preguntas hasta la toma de decisiones. Esa colaboración amplía lo que un proyecto puede abordar y transforma la manera de plantearlo."},
+    {t:"Prácticas situadas y diseño latinoamericano",ini:"PSD",pal:"Prácticas",sub:"Diseñar desde el contexto propio",d:"Diseñar desde América Latina implica partir de las historias, los recursos y las formas de organización de los lugares donde trabajamos. Esas condiciones orientan las decisiones de cada proyecto y son una fuente de conocimiento. Lo que aprendemos al diseñar en la región nos da herramientas para intervenir en otros contextos, atendiendo a las condiciones de cada lugar."},
+    {t:"Emergencias tecnológicas",ini:"ET",pal:"Emergencias",sub:"Criterio propio frente a nuevas herramientas",d:"Aprender a trabajar con la tecnología implica comprender cómo funciona, examinar las decisiones que le dieron forma y reconocer qué podemos modificar. La formación en diseño desarrolla ese criterio al experimentar con herramientas y procesos, adaptarlos a las preguntas de un proyecto y proponer otros modos de usarlos o construirlos."}
+  ];
+
+  /* Cadenas: qué sellos y qué principios del modelo pertenecen a cada línea de trabajo (índices desde 0:
+     sellos 0–5 = 1–6, modelo 0–4 = A–E). PROPUESTA A REVISAR por la Escuela, deducida de los nombres:
+       Interdisciplina → sellos 3 Flexibilidad curricular, 4 Interdisciplina y problemas complejos;
+                         modelo A Calidad centrada en el estudiantado, C Investigación, innovación y creación
+       Prácticas       → sellos 1 Diversidad y pluralismo, 2 Pensamiento crítico y prácticas situadas,
+                         6 Ejercicio profesional y esfera pública; modelo B Integral y comprometida con el
+                         entorno, D Internacional e intercultural
+       Emergencias     → sello 5 Tecnología y experimentación; modelo C Investigación, innovación y creación,
+                         E Aprendizaje permanente */
+  const CADENAS=[
+    {eje:0, sello:[2,3],   modelo:[0,2]},
+    {eje:1, sello:[0,1,5], modelo:[1,3]},
+    {eje:2, sello:[4],     modelo:[2,4]}
   ];
 
   const NS="http://www.w3.org/2000/svg";
   const CX=700,CY=700;
   /* Ejes en 0°, 135° y 225°: simétricos respecto del eje vertical; cada uno queda entre dos sellos. */
   const EJE_DEG=[0,135,225];
-  const R_SELLO=275, R_MODELO=445, R_EJE=565, rEje=84;
+  /* Órbitas equidistantes: núcleo → sellos → modelo → líneas de trabajo con el mismo paso radial */
+  const R_HUB=108, R_EJE=565, PASO=(R_EJE-R_HUB)/3;
+  const R_SELLO=R_HUB+PASO, R_MODELO=R_HUB+2*PASO, rEje=84;
+  /* Dos jerarquías de círculo: la de los sellos (también la usa el modelo) y la de las líneas de trabajo */
+  const R_NODO=40;
   const el=(t,a={})=>{const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);return n;};
   const pt=(deg,r)=>{const a=(deg-90)*Math.PI/180;return [CX+r*Math.cos(a),CY+r*Math.sin(a)];};
   const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -390,7 +425,6 @@
         gModelo=document.getElementById('gModelo'),gEjes=document.getElementById('gEjes'),
         gEdges=document.getElementById('gEdges');
 
-  const R_HUB=108;
   /* Arco entre dos puntos de un mismo anillo (mismo radio r): usado por las 3 órbitas
      — líneas de trabajo, sellos formativos, Modelo Educativo UDP — en vez de líneas rectas. */
   function arcD(r,p0,p1){return `M${p0[0].toFixed(2)} ${p0[1].toFixed(2)}A${r} ${r} 0 0 1 ${p1[0].toFixed(2)} ${p1[1].toFixed(2)}`;}
@@ -403,21 +437,23 @@
   /* Sellos — número dentro del círculo; nombre va en el riel y en <title> */
   const selloAngles=[];
   const SELLO_STEP=360/SELLOS.length;
+  /* el 1 parte arriba a la izquierda y sigue en sentido horario */
+  const SELLO_0=SELLO_STEP/2-SELLO_STEP;
   SELLOS.forEach((s,i)=>{
-    const deg=SELLO_STEP/2+i*SELLO_STEP; selloAngles.push(deg);
+    const deg=SELLO_0+i*SELLO_STEP; selloAngles.push(deg);
     const [x,y]=pt(deg,R_SELLO);
     const g=el('g',{class:'node sello',tabindex:0,role:'button','aria-label':`Sello ${s.n}: ${s.t}`});
     g.dataset.kind='sello'; g.dataset.i=i;
     const title=el('title'); title.textContent=`${s.n}. ${s.t}`; g.append(title);
-    g.append(el('circle',{class:'dot',cx:x,cy:y,r:40}), el('circle',{class:'ring',cx:x,cy:y,r:50}));
+    g.append(el('circle',{class:'dot',cx:x,cy:y,r:R_NODO}), el('circle',{class:'ring',cx:x,cy:y,r:R_NODO+10}));
     const num=el('text',{class:'num',x:x+.5,y:y}); num.textContent=s.n; g.append(num);
     mSello[i]=floaty(g,i+1,11);
     gSellos.append(g);
   });
   /* Órbita de sellos formativos: arco segmentado que se detiene en el borde de cada círculo. */
-  const R_SELLO_DOT=50,SELLO_DELTA=2*Math.asin(R_SELLO_DOT/(2*R_SELLO))*180/Math.PI;
+  const R_SELLO_DOT=R_NODO+10,SELLO_DELTA=2*Math.asin(R_SELLO_DOT/(2*R_SELLO))*180/Math.PI;
   SELLOS.forEach((s,i)=>{
-    const p0=pt(SELLO_STEP/2+i*SELLO_STEP+SELLO_DELTA,R_SELLO),p1=pt(SELLO_STEP/2+(i+1)*SELLO_STEP-SELLO_DELTA,R_SELLO);
+    const p0=pt(SELLO_0+i*SELLO_STEP+SELLO_DELTA,R_SELLO),p1=pt(SELLO_0+(i+1)*SELLO_STEP-SELLO_DELTA,R_SELLO);
     const path=el('path',{class:'sello-ring',d:arcD(R_SELLO,p0,p1)});
     gSellos.prepend(path); arcs.push({path,p0,p1,m0:mSello[i],m1:mSello[(i+1)%SELLOS.length]});
   });
@@ -428,18 +464,18 @@
   const MODELO_STEP=360/MODELO.length;
   MODELO.forEach((m,i)=>{
     const [x,y]=pt(i*MODELO_STEP+MODELO_STEP/2,R_MODELO);
-    const g=el('g',{class:'node modelo',tabindex:0,role:'button','aria-label':`Modelo Educativo UDP ${i+1}: ${m.t}`});
+    const g=el('g',{class:'node modelo',tabindex:0,role:'button','aria-label':`Modelo Educativo UDP ${String.fromCharCode(65+i)}: ${m.t}`});
     g.dataset.kind='modelo'; g.dataset.i=i;
-    const tt=el('title'); tt.textContent=`${i+1}. ${m.t}`; g.append(tt);
-    g.append(el('circle',{class:'dotc',cx:x,cy:y,r:21}), el('circle',{class:'ring',cx:x,cy:y,r:29}));
-    const mn=el('text',{class:'mnum',x:x+.4,y:y+.7}); mn.textContent=String(i+1).padStart(2,'0'); g.append(mn);
+    const tt=el('title'); tt.textContent=`${String.fromCharCode(65+i)}. ${m.t}`; g.append(tt);
+    g.append(el('circle',{class:'dotc',cx:x,cy:y,r:R_NODO}), el('circle',{class:'ring',cx:x,cy:y,r:R_NODO+10}));
+    const mn=el('text',{class:'mnum',x:x+.4,y:y+.7}); mn.textContent=String.fromCharCode(65+i);  /* el modelo va con letras (A–E), los sellos con números */ g.append(mn);
     mDot[i]=floaty(g,i+11,8);
     gModelo.append(g);
   });
   /* Órbita del Modelo Educativo UDP: un arco por principio, que se detiene en el borde de cada
      punto y continúa en el siguiente, sin atravesar los números. Sus extremos siguen la
      flotación de los puntos. */
-  const R_DOT=21,DELTA=2*Math.asin(R_DOT/(2*R_MODELO))*180/Math.PI;
+  const R_DOT=R_NODO+10,DELTA=2*Math.asin(R_DOT/(2*R_MODELO))*180/Math.PI;
   MODELO.forEach((m,i)=>{
     const p0=pt(i*MODELO_STEP+MODELO_STEP/2+DELTA,R_MODELO),p1=pt((i+1)*MODELO_STEP+MODELO_STEP/2-DELTA,R_MODELO);
     const path=el('path',{class:'modelo-ring',d:arcD(R_MODELO,p0,p1)});
@@ -455,9 +491,18 @@
     g.append(el('circle',{class:'halo',cx:x,cy:y,r:rEje+13}),
              el('circle',{class:'core',cx:x,cy:y,r:rEje}),
              el('circle',{class:'ring',cx:x,cy:y,r:rEje+22}));
-    const ini=el('text',{class:'ini',x:x+.5,y:y}); ini.textContent=e.ini; g.append(ini);
+    const ini=el('text',{class:'ini',x:x+.5,y:y}); ini.textContent=e.pal;  /* la palabra clave en vez de la sigla */ g.append(ini);
     mEje[i]=floaty(g,i+21,11);
     gEjes.append(g);
+  });
+  /* Las tres palabras van al mismo tamaño: el que deja caber la más larga dentro del círculo */
+  requestAnimationFrame(()=>{
+    const tx=[...gEjes.querySelectorAll('.ini')];
+    const largo=Math.max(...tx.map(n=>n.getComputedTextLength()));
+    if(largo>0){
+      const fs=Math.min(22,16*(2*rEje-34)/largo);
+      tx.forEach(n=>n.style.fontSize=fs.toFixed(2)+'px');
+    }
   });
   /* Órbita de líneas de trabajo: mismo tratamiento, arco segmentado al radio de los ejes
      (ángulos no equiespaciados: cada arco cubre el hueco real hasta el siguiente eje). */
@@ -495,9 +540,43 @@
     b.addEventListener('click',()=>open(kind,i));
   }
   const nodes={sello:[...gSellos.querySelectorAll('.sello')],modelo:[...gModelo.querySelectorAll('.modelo')],eje:[...gEjes.querySelectorAll('.eje')]};
+  /* Cables: radio desde el núcleo hasta cada línea de trabajo de la cadena y, desde ese radio, tramos
+     de órbita hasta cada miembro. Los trazos se dibujan en el sentido de la corriente (de adentro
+     hacia afuera y del radio hacia el círculo), así el punteado animado avanza hacia el destino. */
+  const gRadar=document.getElementById('gRadar');
+  const ORB={
+    sello:{r:R_SELLO, ang:j=>selloAngles[j], rn:R_NODO+10},
+    modelo:{r:R_MODELO, ang:j=>j*MODELO_STEP+MODELO_STEP/2, rn:R_NODO+10}
+  };
+  function arco(r,a0,a1){            /* tramo de órbita de a0 a a1 por el camino corto */
+    let d=((a1-a0)%360+540)%360-180;
+    const p0=pt(a0,r),p1=pt(a0+d,r);
+    return `M${p0[0].toFixed(2)} ${p0[1].toFixed(2)}A${r} ${r} 0 0 ${d>0?1:0} ${p1[0].toFixed(2)} ${p1[1].toFixed(2)}`;
+  }
+  function cable(d){ gRadar.append(el('path',{class:'base',d})); gRadar.append(el('path',{class:'cable',d})); }
+  function radar(cadenas){
+    gRadar.textContent='';
+    cadenas.forEach(c=>{
+      const A=EJE_DEG[c.eje];
+      const [x0,y0]=pt(A,R_HUB),[x1,y1]=pt(A,R_EJE-rEje-13);
+      cable(`M${x0.toFixed(2)} ${y0.toFixed(2)}L${x1.toFixed(2)} ${y1.toFixed(2)}`);
+      [['sello',c.sello],['modelo',c.modelo]].forEach(([k,lst])=>lst.forEach(j=>{
+        const o=ORB[k],a=o.ang(j),dl=2*Math.asin(o.rn/(2*o.r))*180/Math.PI;
+        const s=Math.sign(((a-A)%360+540)%360-180)||1;
+        cable(arco(o.r,A,a-s*dl));
+      }));
+    });
+  }
   function hot(kind,i,on){
     nodes[kind][i].classList.toggle('is-hot',on);
     lis[kind][i].classList.toggle('is-hot',on);
+    /* la cadena: todas las líneas de trabajo a las que pertenece, con sus sellos y principios */
+    const mias=CADENAS.filter(c=>kind==='eje'?c.eje===i:c[kind].includes(i));
+    const marca=(k,j)=>{ if(k===kind&&j===i) return; nodes[k][j].classList.toggle('is-chain',on); lis[k][j].classList.toggle('is-chain',on); };
+    mias.forEach(c=>{ marca('eje',c.eje); c.sello.forEach(j=>marca('sello',j)); c.modelo.forEach(j=>marca('modelo',j)); });
+    if(!on) document.querySelectorAll('.is-chain').forEach(n=>n.classList.remove('is-chain'));
+    radar(on?mias:[]);
+    document.getElementById('stageRoot').classList.toggle('dim',on&&mias.length>0);
   }
   SELLOS.forEach((s,i)=>listItem('sello',i,s.t,ol));
   const ul=document.getElementById('modeloList');
@@ -551,7 +630,7 @@
         pSub=document.getElementById('pSub'),pBody=document.getElementById('pBody'),pNote=document.getElementById('pNote');
   let lastFocus=null;
   function openSello(i){const s=SELLOS[i];pTag.textContent=`Sello formativo · 0${s.n}`;pTitle.textContent=s.t;pSub.hidden=true;pBody.textContent=s.d;pNote.textContent='';show();}
-  function openModelo(i){const m=MODELO[i];pTag.textContent=`Modelo Educativo UDP · ${String(i+1).padStart(2,'0')}`;pTitle.textContent=m.t;pSub.hidden=true;pBody.textContent=m.d;pNote.textContent='';show();}
+  function openModelo(i){const m=MODELO[i];pTag.textContent=`Modelo Educativo UDP · ${String.fromCharCode(65+i)}`;pTitle.textContent=m.t;pSub.hidden=true;pBody.textContent=m.d;pNote.textContent='';show();}
   let openedVia=null;
   function nodeFor(k,i){return k==='eje'?gEjes.querySelectorAll('.eje')[i]:nodes[k][i];}
   /* La tarjeta flota junto al círculo elegido (a su derecha o izquierda según el espacio) */
@@ -560,8 +639,18 @@
     let left,top;
     if(W<=820){left=(W-pw)/2; top=H-ph-14;}
     else{
+      /* la ficha va FUERA del dibujo, del lado del círculo elegido, para no tapar la visualización;
+         si ese lado no tiene espacio, al otro; si ninguno, junto al círculo como antes */
       const c=n.querySelector('.dot,.dotc,.core').getBoundingClientRect(),gap=28;
-      left=(c.right+gap+pw<=W-16)?c.right+gap:c.left-gap-pw;
+      const D=gEjes.getBoundingClientRect(),cx=D.left+D.width/2;
+      const izq=D.left-gap-pw,der=D.right+gap;
+      const cabeIzq=izq>=16,cabeDer=der+pw<=W-16;
+      const ladoIzq=(c.left+c.width/2)<cx;
+      if(ladoIzq&&cabeIzq)left=izq;
+      else if(!ladoIzq&&cabeDer)left=der;
+      else if(cabeIzq)left=izq;
+      else if(cabeDer)left=der;
+      else left=(c.right+gap+pw<=W-16)?c.right+gap:c.left-gap-pw;
       top=c.top+c.height/2-ph/2;
     }
     panel.style.left=Math.max(16,Math.min(left,W-pw-16))+'px';
