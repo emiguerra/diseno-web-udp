@@ -38,9 +38,10 @@
     background-size:48px 48px;}
 
   .top{position:absolute; top:0; left:0; right:0; z-index:30; padding:16px 20px; display:flex; justify-content:space-between; align-items:flex-start; gap:24px; pointer-events:none;}
-  .step{max-width:min(520px, 38vw); text-align:right;}
-  .step b{display:block; font-family:'NectoMono',monospace; font-weight:400; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink);}
-  .step span{display:block; font-size:.78rem; line-height:1.5; color:var(--dim); margin-top:8px;}
+  /* el cuadro se alinea con la columna de la derecha (.rail.de): mismo borde izquierdo y mismo ancho que la lista de abajo */
+  .step{position:absolute; top:16px; left:74.44%; width:24.44%; text-align:left;}
+  .step b{display:block; font-family:'NectoMono',monospace; font-weight:400; font-size:min(1.33vh,12px); letter-spacing:.2em; text-transform:uppercase; color:var(--ink);}
+  .step span{display:block; font-size:min(1.3vh,11.6px); line-height:1.42; color:var(--dim); margin-top:6px;}   /* en la columna de la derecha el texto es más angosto: cuerpo algo menor para no pisar la lista */
   .tag{font-family:'NectoMono',monospace; font-size:14px; letter-spacing:.22em; text-transform:uppercase;}
   .tag small{display:block; opacity:.6; margin-top:3px; letter-spacing:.16em;}
 
@@ -776,10 +777,8 @@
 
   /* ---------- Medidas del contenido de cada celda, según el ancho del recuadro ---------- */
   nodes.forEach(o=>{o.cnt={proj:items.filter(it=>it.par===o&&it.x.kind==='proj').length,cnv:items.filter(it=>it.par===o&&it.x.kind==='cnv').length,doc:dots.filter(d=>d.par===o).length};});
-  const NTR=[0,0,0,0];            // pistas de líneas sobre cada nivel
-  {const seen=new Set();edges.forEach(e=>{const a=e.a,b=e.b;
-    if(b.row===a.row+1){const k=b.row+'|'+a.id;if(!seen.has(k)){seen.add(k);NTR[b.row]++;}}
-    else{NTR[a.row+1]++;NTR[b.row]++;}});}
+  const NTR=[0,0,0,0];            // pistas de líneas sobre cada nivel: una sola por nivel (un bus compartido)
+  edges.forEach(e=>{const a=e.a,b=e.b;NTR[b.row]=1;if(b.row>a.row+1)NTR[a.row+1]=1;});
   const nameF=bw=>Math.min(15,Math.max(10.5,bw*.145)),nmH=bw=>nameF(bw)*1.18*2+bw*.12;
   const met=bw=>{const arm=clamp(bw*.075,3,6),per=clamp(Math.floor(bw/5),5,11);
     return {R:bw*.42,arm,TS:clamp(bw*.065,4,5.2),DROP:arm+5,pad:clamp(bw*.06,3,5),sep:clamp(bw*.04,2,3),
@@ -1149,33 +1148,36 @@
        corren sobre el nivel siguiente y entran a cada círculo por arriba */
     const gut=o=>o.cell.x-GAPX/2,parents=new Set(edges.map(e=>e.a));
     const bands=[[],[],[],[]],busOf=new Map();
-    /* Un único bus (puente) por banda: todas las ramas de ese nivel comparten la misma línea horizontal.
-       Para los edges que saltan niveles ('via') conservamos un bus separado para que no se confundan con las ramas directas. */
-    const bus=(row,key,stemX)=>{const direct=!key||key[0]!=='v'&&key[0]!=='w',k=row+'|'+(direct?'main':key);
-      if(!busOf.has(k)){const b={stemX,xs:[]};busOf.set(k,b);bands[row].push(b);}return busOf.get(k);};
-    const viaUse={};
+    /* UN SOLO bus (puente) por nivel: todas las ramas que llegan a ese nivel comparten la misma línea
+       horizontal, vengan del nivel de arriba o de un salto. Cuando los saltos tenían bus propio, corría
+       pegado al principal (4 px) y se leía como una línea duplicada, que en un organigrama no existe. */
+    const bus=(row,stemX)=>{const k=''+row;
+      if(!busOf.has(k)){busOf.set(k,{stemX,xs:[]});bands[row].push(busOf.get(k));}
+      const b=busOf.get(k);b.stemX=Math.min(b.stemX,stemX);return b;};
+    const viaUse={},viaTaken={};
     edges.forEach(e=>{
       const a=e.a,b=e.b;
-      if(b.row===a.row+1){e.b1=bus(b.row,a.id,gut(a));e.b1.xs.push(b.cx);e.b2=null;}
+      if(b.row===a.row+1){e.b1=bus(b.row,gut(a));e.b1.xs.push(b.cx);e.b2=null;}
       else{
-        /* salta un nivel: baja por un canal libre del nivel intermedio */
+        /* salta un nivel: baja por un canal libre del nivel intermedio. Un canal ya ocupado por otro
+           salto se penaliza fuerte, para que cada bajada tenga su propio canal y no corran en paralelo. */
         const mid=rows[a.row+1],cand=[];
         for(let i=0;i<=mid.length;i++){
           if(i<mid.length&&parents.has(mid[i]))continue;
           const x=i===0?gut(mid[0]):i===mid.length?mid[i-1].cell.x+bw+GAPX/2:(mid[i-1].cell.x+bw+mid[i].cell.x)/2;
-          cand.push({x,w:i&&i<mid.length?mid[i].cell.x-mid[i-1].cell.x-bw:GAPX,c:Math.abs(x-gut(a))+Math.abs(x-b.cx)});
+          const w=i&&i<mid.length?mid[i].cell.x-mid[i-1].cell.x-bw:GAPX;
+          cand.push({x,w,c:Math.abs(x-gut(a))+Math.abs(x-b.cx)+(viaTaken[x.toFixed(0)]||0)*900});
         }
         cand.sort((p,q)=>(p.c-q.c)||(q.w-p.w));
-        const g=cand[0],key=g.x.toFixed(0);viaUse[key]=(viaUse[key]||0)+1;
+        const g=cand[0],key=g.x.toFixed(0);
+        viaUse[key]=(viaUse[key]||0)+1;viaTaken[key]=viaUse[key];
         e.via=g;e.viaK=viaUse[key]-1;e.viaKey=key;
       }
     });
     edges.filter(e=>e.via).forEach(e=>{
       const n=viaUse[e.viaKey],sp=Math.min(7,e.via.w/(n+1)),x=e.via.x+(e.viaK-(n-1)/2)*sp;
-      /* el bus del salto se comparte por padre y fila de destino (no por pareja): si no, dos hijos del mismo
-         padre abrían dos pistas casi pegadas y el tramo padre→bus se dibujaba dos veces (líneas dobles) */
-      e.vx=x;e.b1=bus(e.a.row+1,'v'+e.a.id+'@'+e.b.row,gut(e.a));e.b1.xs.push(x);
-      e.b2=bus(e.b.row,'w'+e.a.id+'@'+e.b.row,x);e.b2.xs.push(e.b.cx);
+      e.vx=x;e.b1=bus(e.a.row+1,gut(e.a));e.b1.xs.push(x);
+      e.b2=bus(e.b.row,x);e.b2.xs.push(e.b.cx);
     });
     /* orden de las pistas de cada franja: el que menos cruces produce */
     bands.forEach(list=>{
