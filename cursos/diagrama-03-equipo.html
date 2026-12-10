@@ -32,10 +32,7 @@
   html.standalone,html.standalone body{background:var(--paper);}
   html.embedded .top{display:none;}
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-  /* la trama de + cubre toda la página, no solo el escenario */
-  body{color:var(--ink); font-family:'WorkSans',system-ui,sans-serif; -webkit-font-smoothing:antialiased;
-    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48'><g stroke='%23111' stroke-width='.8' stroke-opacity='.17' stroke-linecap='square' fill='none'><path d='M24 20v8M20 24h8'/></g></svg>");
-    background-size:48px 48px;}
+  body{color:var(--ink); font-family:'WorkSans',system-ui,sans-serif; -webkit-font-smoothing:antialiased;}
 
   .top{position:absolute; top:0; left:0; right:0; z-index:30; padding:16px 20px; display:flex; justify-content:space-between; align-items:flex-start; gap:24px; pointer-events:none;}
   /* el cuadro se alinea con la columna de la derecha (.rail.de): mismo borde izquierdo y mismo ancho que la lista de abajo */
@@ -49,49 +46,10 @@
   .morph{position:relative; height:800vh;}   /* tres momentos con holds: equipo · organigrama ortogonal · ecosistema orbital */   /* altura extendida: equipo, transición larga, ortho leíble, orbital final */
   .stage{position:sticky; top:0; height:100vh; overflow:hidden; isolation:isolate;}
   .stage svg{overflow:visible;}   /* las órbitas grandes de D3 pueden extenderse fuera del viewBox sin cortarse */
-  /* cuadrante de + sobre todo el panel (misma tipografía de signos del referente de Pedro). Opacidad baja; los textos y recuadros llevan fondo paper para no superponerse. */
-  .stage::before{content:''; position:absolute; inset:0; z-index:0; pointer-events:none;
-    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48'><g stroke='%23111' stroke-width='.8' stroke-opacity='.17' stroke-linecap='square' fill='none'><path d='M24 20v8M20 24h8'/></g></svg>");
-    background-size:48px 48px; background-position:0 0;}
-  /* textos sobre fondo paper para que los + no los atraviesen */
   .lvl b, .lvl span, .cap, .name, .top .tag, .step b, .step span, .hint{background:var(--paper);}
-  /* Las listas y la leyenda despejan su caja entera, no fila por fila: por fila, la cruz que caía en el
-     borde se comía la primera letra del código y cruzaba las reglas de los bloques. El diagrama vive en
-     su propio bloque y nunca entra acá, así que la caja puede quedar limpia. */
+  /* las listas y la leyenda despejan su caja entera: el dibujo nunca entra acá */
   .rail, .legend-st{background:var(--paper); box-shadow:0 0 0 7px var(--paper);}
 
-  /* ---------- Modo coordenadas (herramienta de autor, tecla C) ----------
-     Convierte el cuadrante de + del fondo en una grilla direccionable: cada cruce es una celda
-     tipo F12. Al hacer clic se registra la celda para poder dictar dónde va cada cosa. */
-  .cgrid{position:absolute; inset:0; z-index:40; display:none; cursor:crosshair;}
-  body.coord .cgrid{display:block;}
-  .cgrid i{position:absolute; font-family:'NectoMono',monospace; font-size:8px; letter-spacing:.04em;
-    color:rgba(17,17,17,.42); transform:translate(-50%,-50%); pointer-events:none; font-style:normal; text-transform:uppercase;}
-  .cgrid i.hot{color:var(--ink); font-size:9.5px;}
-  .cgrid .xh{position:absolute; background:rgba(17,17,17,.22); pointer-events:none;}
-  .cgrid .mk{position:absolute; width:13px; height:13px; margin:-7px 0 0 -7px; border:1.4px solid var(--ink);
-    border-radius:50%; pointer-events:none;}
-  .cpanel{position:fixed; left:14px; bottom:14px; z-index:60; width:232px; background:var(--paper);
-    border:1px solid var(--ink); padding:10px 11px; display:none;
-    font-family:'NectoMono',monospace; font-size:10px; line-height:1.55; text-transform:uppercase;}
-  body.coord .cpanel{display:block;}
-  .cpanel h6{font-size:9px; letter-spacing:.18em; text-transform:uppercase; margin-bottom:6px;}
-  .cpanel .now{font-size:13px; letter-spacing:.06em; margin-bottom:7px;}
-  .cpanel ol{list-style:none; max-height:168px; overflow:auto; margin-bottom:8px;}
-  .cpanel li{display:flex; gap:7px; border-top:1px solid rgba(17,17,17,.14); padding:3px 0;}
-  .cpanel li b{font-weight:400; min-width:40px;}
-  .cpanel li span{color:var(--dim); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
-  .cpanel .btns{display:flex; gap:6px;}
-  .cpanel button{flex:1; font-family:inherit; font-size:9px; letter-spacing:.1em; text-transform:uppercase;
-    padding:5px 0; background:var(--paper); color:var(--ink); border:1px solid var(--ink); cursor:pointer;}
-  .cpanel button:hover{background:var(--ink); color:var(--paper);}
-  .cpanel .hint2{color:var(--dim); font-size:9px; margin-top:7px;}
-  /* botón siempre visible para entrar al modo coordenadas sin depender del teclado */
-  .cbtn{position:fixed; left:14px; bottom:14px; z-index:59; font-family:'NectoMono',monospace;
-    font-size:9px; letter-spacing:.14em; text-transform:uppercase; padding:6px 10px;
-    background:var(--paper); color:var(--dim); border:1px solid rgba(17,17,17,.3); cursor:pointer;}
-  .cbtn:hover{color:var(--ink); border-color:var(--ink);}
-  body.coord .cbtn{display:none;}
   .lvl b, .step b, .hint{padding:1px 6px 1px 0;}
   .lvl span, .step span{padding:1px 6px 1px 0; display:inline-block;}
   .cap{padding:0 3px; box-sizing:content-box;}
@@ -103,14 +61,15 @@
 
   /* ---------- Recuadro ---------- */
   .card{position:absolute; left:0; top:0; text-align:left; will-change:transform;}
-  .frame{position:relative;}
+  /* el recuadro se posiciona solo: así puede encogerse y redondearse hasta ser el círculo sin mover el nombre */
+  .frame{position:absolute; left:0; top:0;}
   /* rectángulo limpio: el borde cierra justo en el canto de la foto, sin prolongarse ni cruzarse */
   .frame::after{
     content:''; position:absolute; inset:0; pointer-events:none; opacity:var(--cm,1);
-    border:1px solid var(--ink);
+    border:1px solid var(--ink); border-radius:inherit;
   }
   .ph{
-    position:absolute; inset:0; overflow:hidden;
+    position:absolute; inset:0; overflow:hidden; border-radius:inherit;
     background:rgba(17,17,17,.06); color:var(--ink);
     display:flex; align-items:center; justify-content:center;
     font-family:'NectoMono',monospace; letter-spacing:.06em; text-transform:uppercase;}
@@ -126,7 +85,7 @@
   .card.vacante .frame::after{opacity:calc(var(--cm,1) * .4);}
   .card.vacante .name{color:var(--faint);}
   .frame{cursor:pointer; outline:none;}
-  .name{font-family:'WorkFaAAD','WorkSans',sans-serif; line-height:1.18; margin-top:.9em;}
+  .name{position:absolute; left:0; top:0; font-family:'WorkFaAAD','WorkSans',sans-serif; line-height:1.18;}
 
   /* ---------- Pop-up con la info de la persona ---------- */
   .pop{
@@ -322,43 +281,43 @@
      foto: archivo en assets/img/equipo/ · f: centro del rostro en la foto [x,y] (0–1) */
   const PEOPLE={
     dir:[
-      {id:'pedro',n:'Pedro Silva Mardones',c:'Director',foto:'pedro-silva',f:[.47,.31],w:2.3,ar:.687},
-      {id:'claudio',n:'Claudio Fredes',c:'Secretario Académico',foto:'claudio-fredes',f:[.52,.37],w:2.4,ar:.652},
-      {id:'laura',n:'Laura González',c:'Secretaria de Estudios'},
+      {id:'pedro',n:'Pedro Silva Mardones',c:'Director',foto:'pedro-silva',f:[0.469,0.442],w:2.18,ar:0.687},
+      {id:'claudio',n:'Claudio Fredes',c:'Secretario Académico',foto:'claudio-fredes',f:[0.498,0.503],w:2.3,ar:0.652},
+      {id:'laura',n:'Laura González',c:'Secretaria de Estudios',foto:'laura-gonzalez',f:[0.503,0.239],w:1.95,ar:1.0},
     ],
     sec:[
-      {id:'patricia',n:'Patricia Reyes',c:'Secretaria Dirección'},
-      {id:'sandra',n:'Sandra Orellana',c:'Secretaria de Estudios'},
+      {id:'patricia',n:'Patricia Reyes',c:'Secretaria Dirección',foto:'patricia-reyes',f:[0.479,0.326],w:1.12,ar:1.333},
+      {id:'sandra',n:'Sandra Orellana',c:'Secretaria de Estudios',foto:'sandra-orellana',f:[0.488,0.363],w:1.09,ar:1.37},
     ],
     coord:[
-      {id:'jorge',n:'Jorge Morales',c:'Ciclo Inicial',foto:'jorge-morales',f:[.5,.35],w:1.6,ar:1},
-      {id:'dominique',n:'Dominique Tetzner',c:'Mejora Continua · Ciclo Licenciatura',foto:'dominique-tetzner',f:[.49,.33],w:2.2,ar:.72},
-      {id:'bejares',n:'Joaquín Bejares',c:'Ciclo Profesional · Titulación y LINC',foto:'joaquin-bejares',f:[.52,.29]},
-      {id:'helga',n:'Helga Peralta',c:'Apoyo al Aprendizaje',foto:'helga-peralta',f:[.42,.42]},
-      {id:'zerene',n:'Joaquín Zerené',c:'Teoría',foto:'joaquin-zerene',f:[.51,.26]},
-      {id:'antonieta',n:'Antonieta López',c:'Centro Editorial',foto:'antonieta-lopez',f:[.53,.38]},
-      {id:'paz',n:'Ma. de la Paz Faúndez',c:'Vinculación con el Medio',foto:'paz-faundez',f:[.5,.34],w:1.6,ar:1},
+      {id:'jorge',n:'Jorge Morales',c:'Ciclo Inicial',foto:'jorge-morales',f:[0.52,0.434],w:1.5,ar:1.0},
+      {id:'dominique',n:'Dominique Tetzner',c:'Mejora Continua · Ciclo Licenciatura',foto:'dominique-tetzner',f:[0.471,0.393],w:2.08,ar:0.72},
+      {id:'bejares',n:'Joaquín Bejares',c:'Ciclo Profesional · Titulación y LINC',foto:'joaquin-bejares',f:[0.492,0.306],w:1.55,ar:1.5},
+      {id:'helga',n:'Helga Peralta',c:'Apoyo al Aprendizaje',foto:'helga-peralta',f:[0.417,0.427],w:1.66,ar:1.5},
+      {id:'zerene',n:'Joaquín Zerené',c:'Teoría',foto:'joaquin-zerene',f:[0.515,0.262],w:1.53,ar:1.5},
+      {id:'antonieta',n:'Antonieta López',c:'Centro Editorial',foto:'antonieta-lopez',f:[0.534,0.407],w:1.63,ar:1.5},
+      {id:'paz',n:'Ma. de la Paz Faúndez',c:'Vinculación con el Medio',foto:'paz-faundez',f:[0.525,0.371],w:1.5,ar:1.0},
     ],
     mencion:[
-      {id:'guisela',n:'Guisela Mendoza',c:'Diseño Gráfico',foto:'guisela-mendoza',f:[.60,.36]},
-      {id:'sebastian',n:'Sebastián Rodríguez',c:'Diseño Industrial',foto:'sebastian-rodriguez',f:[.47,.31]},
-      {id:'paulina',n:'Paulina Romero',c:'Textil e Indumentaria',foto:'paulina-romero',f:[.45,.28]},
-      {id:'jgonzalez',n:'Joaquín González',c:'Interacción Digital'},
+      {id:'guisela',n:'Guisela Mendoza',c:'Diseño Gráfico',foto:'guisela-mendoza',f:[0.601,0.357],w:1.62,ar:1.5},
+      {id:'sebastian',n:'Sebastián Rodríguez',c:'Diseño Industrial',foto:'sebastian-rodriguez',f:[0.465,0.332],w:1.64,ar:1.5},
+      {id:'paulina',n:'Paulina Romero',c:'Textil e Indumentaria',foto:'paulina-romero',f:[0.457,0.288],w:1.62,ar:1.5},
+      {id:'jgonzalez',n:'Joaquín González',c:'Interacción Digital',foto:'joaquin-gonzalez',f:[0.511,0.352],w:1.37,ar:1.78},
     ],
     vcm:[
-      {id:'simon',n:'Simón Gallardo',c:'Comunicaciones',foto:'simon-gallardo',f:[.52,.31]},
-      {id:'angelo',n:'Angelo García',c:'Admisión',foto:'angelo-garcia',f:[.51,.37],w:1.6,ar:1},
-      {id:'felipe',n:'Felipe Sepúlveda',c:'Internacionalización',foto:'felipe-sepulveda',f:[.54,.32]},
+      {id:'simon',n:'Simón Gallardo',c:'Comunicaciones',foto:'simon-gallardo',f:[0.536,0.33],w:1.57,ar:1.5},
+      {id:'angelo',n:'Angelo García',c:'Admisión',foto:'angelo-garcia',f:[0.491,0.467],w:1.5,ar:1.0},
+      {id:'felipe',n:'Felipe Sepúlveda',c:'Internacionalización',foto:'felipe-sepulveda',f:[0.53,0.338],w:1.48,ar:1.5},
       /* Extensión depende directo de VCM, sin encargado: no aparece en la grilla del equipo. En el organigrama se dibuja como círculo bajo VCM. */
     ],
     nucleo:[
-      {id:'lid',n:'Aarón Montoya',c:'LID · Lab Interacción Digital',foto:'aaron-montoya',f:[.50,.29],w:1.6,ar:1.064},
-      {id:'otf',n:'Guisela Mendoza',c:'OTF',foto:'guisela-mendoza',f:[.60,.36]},
-      {id:'ce',n:'Antonieta López',c:'CE · Centro Editorial',foto:'antonieta-lopez',f:[.53,.38]},
-      {id:'linc',n:'Joaquín Bejares',c:'LINC',foto:'joaquin-bejares',f:[.52,.29]},
-      {id:'labtex',n:'Paulina Pavez',c:'Lab Textil'},
-      {id:'lab360',n:'Angelo García',c:'LAB 360',foto:'angelo-garcia',f:[.51,.37],w:1.6,ar:1},
-      {id:'bio',n:'Sebastián Rodríguez',c:'Biomateriales',foto:'sebastian-rodriguez',f:[.47,.31]},
+      {id:'lid',n:'Aarón Montoya',c:'LID · Lab Interacción Digital',foto:'aaron-montoya',f:[0.503,0.282],w:1.74,ar:1.062},
+      {id:'otf',n:'Guisela Mendoza',c:'OTF',foto:'guisela-mendoza',f:[0.601,0.357],w:1.62,ar:1.5},
+      {id:'ce',n:'Antonieta López',c:'CE · Centro Editorial',foto:'antonieta-lopez',f:[0.534,0.407],w:1.63,ar:1.5},
+      {id:'linc',n:'Joaquín Bejares',c:'LINC',foto:'joaquin-bejares',f:[0.492,0.306],w:1.55,ar:1.5},
+      {id:'labtex',n:'Paulina Pavez',c:'Lab Textil',foto:'paulina-pavez',f:[0.529,0.361],w:1.81,ar:1.501},
+      {id:'lab360',n:'Angelo García',c:'LAB 360',foto:'angelo-garcia',f:[0.491,0.467],w:1.5,ar:1.0},
+      {id:'bio',n:'Sebastián Rodríguez',c:'Biomateriales',foto:'sebastian-rodriguez',f:[0.465,0.332],w:1.64,ar:1.5},
     ],
   };
 
@@ -542,7 +501,10 @@
   const AREA2NODE={dir:'dir',ci:'ci',cl:'cl',cp:'cp',aa:'aa',grafico:'gr',industrial:'in',textil:'tx',interaccion:'id'};
   /* Unidad a la que se asocia cada proyecto (por validar con la Escuela) */
   const PROJ_OWNER={'01':'lab360','02':'ce','03':'ce','04':'id','05':'tx','06':'dir','07':'vcm','08':'vcm','09':'cl','10':'gr','11':'int','12':'gr','13':'id','14':'in','15':'id','16':'gr','17':'id','18':'in'};
-  const DOCS=ECO.docs.map((d,i)=>({...d,i,node:AREA2NODE[d.a]}));
+  /* Quien coordina un área orbita ESA área, aunque el dato de la escuela la liste en otra:
+     Ma. de la Paz Faúndez figura en Ciclo Profesional y coordina Vinculación con el Medio. */
+  const DOCNODE={'Ma. de la Paz Faúndez':'vcm'};
+  const DOCS=ECO.docs.map((d,i)=>({...d,i,node:DOCNODE[d.n]||AREA2NODE[d.a]}));
   const DOCCOUNT={};DOCS.forEach(d=>{if(d.a!=='dir')DOCCOUNT[d.node]=(DOCCOUNT[d.node]||0)+1;});
   const CNVMAP=Object.fromEntries(ECO.cnv.map(c=>[c.a,c]));
   const EXTRA=[],EXTRA_LINKS=[];
@@ -886,7 +848,8 @@
     }
     A0=MOVE?.17:.07;
     const bw1=CARDS[0].a.bw;
-    CARDS.forEach(c=>{c.name.style.fontSize=nameF(bw1).toFixed(1)+'px';c.name.style.width=bw1+'px';c.name.style.display=names?'':'none';});
+    CARDS.forEach(c=>{c.name.style.fontSize=nameF(bw1).toFixed(1)+'px';c.name.style.width=bw1+'px';c.name.style.display=names?'':'none';
+      c.name.style.top=(1.5*bw1+.9*nameF(bw1)).toFixed(1)+'px';});
     layout();
     frame(performance.now(),true);
   }
@@ -938,7 +901,7 @@
       });
       if(o.cap){o.cap.style.display=showCap?'':'none';o.cap.style.width=bw+'px';o.cap.style.fontSize=capF.toFixed(1)+'px';
         o.cap.style.transform=`translate(${c.x.toFixed(1)}px,${(c.y+1.5*bw+.9*capF).toFixed(1)}px)`;}
-      o.delay=o.row*.035+o.col*.006;
+      o.delay=o.row*.018+o.col*.003;   /* el desfase por nivel/columna existe, pero no alarga el paso */
     });
 
     /* ---------- Instancia 03 · Ecosistema: disposición radial donde cada área se acopla a la órbita a la que pertenece.
@@ -1196,7 +1159,7 @@
       best.forEach((b,k)=>b.k=k);
     });
     const ty=(row,b)=>cellY[row]-DROP-b.k*TS,rad=clamp(bw*.07,3,5.5);
-    const bandT=[0,.38,.44,.50];   /* edges de jerarquía escalonados: bus 1 arranca cuando los círculos ya aparecieron */
+    const bandT=[0,.15,.20,.25];   /* edges de jerarquía escalonados: bus 1 arranca cuando los círculos ya aparecieron */
     /* Jerarquía ortogonal con dedupe de caminos: cada tramo padre→bus se dibuja UNA sola vez (compartido entre hermanos); solo cambian las ramas bus→hijo. */
     const stems=new Set();
     edges.forEach(e=>{
@@ -1287,11 +1250,11 @@
     cur=(REDUCED||force)?tg:cur+(tg-cur)*.16;if(Math.abs(tg-cur)<.0005)cur=tg;
     const t=cur;
     const mv=MOVE?ease(clamp((t-.03)/.13)):0;                    // solo en celular: el equipo deja paso a la grilla del organigrama
-    const ls=MOVE?mv:ease(clamp((t-A0-.1)/.3));
+    const ls=MOVE?mv:ease(clamp((t-A0-.06)/.16));
     hint.style.opacity=t<.03?'1':'0';
     /* 3 momentos con holds claros: 01 equipo · 02 organigrama ortogonal (se queda quieto para leerlo) · 03 ecosistema.
        El paso 02→03 es escalonado: primero se van las líneas, después los círculos migran a su posición orbital, al final se dibujan las órbitas. */
-    const T3S=.80,step=t<A0+.36?0:(t<T3S?1:2);if(step!==stepNow){stepNow=step;stepK.textContent=STEPS[step][0];stepT.textContent=STEPS[step][1];}
+    const T3S=.70,step=t<A0+.19?0:(t<T3S?1:2);if(step!==stepNow){stepNow=step;stepK.textContent=STEPS[step][0];stepT.textContent=STEPS[step][1];}
     const p3  =ease(clamp((t-T3S)/.14));          /* progreso global del tercer momento */
     const pOut=ease(clamp((t-T3S)/.045));         /* 1) se retiran líneas, cruces y puntos */
     const pMov=ease(clamp((t-T3S-.035)/.075));    /* 2) los círculos migran al layout de órbitas */
@@ -1300,16 +1263,16 @@
     spd+=(spdTg-spd)*.09;clk+=dt*spd;
     const TS_=clk;                              /* reloj para la flotación orbital (con freno al hover) */
     /* los nombres de nivel entran con el organigrama (fase 2) y se desvanecen al pasar al orbital (fase 3) */
-    lvlsEl.style.opacity=(ease(clamp((t-A0-.1)/.3))*(1-p3)).toFixed(3);
+    lvlsEl.style.opacity=(ease(clamp((t-A0-.06)/.16))*(1-p3)).toFixed(3);
     /* la leyenda entra con el organigrama y se queda: explica líneas en la fase 02 y órbitas en la 03 */
-    legendStEl.style.opacity=ease(clamp((t-A0-.1)/.3)).toFixed(3);
+    legendStEl.style.opacity=ease(clamp((t-A0-.06)/.16)).toFixed(3);
     lv.forEach(L=>{L.el.style.transform=`translate(${lerp(L.a.x,L.b.x,ls).toFixed(1)}px,${lerp(L.a.y,L.b.y,ls).toFixed(1)}px)${PORT?'':' translateY(-50%)'}`;});
 
     nodes.forEach(o=>{
       let pA,pB,sc=1;
-      if(o.card){pA=ease(clamp((t-A0-o.delay)/.22));pB=ease(clamp((t-A0-.24-o.delay)/.18));}   // 1) se dibuja el círculo · 2) la foto da paso a la sigla (ambas más lentas)
+      if(o.card){pA=ease(clamp((t-A0-o.delay)/.11));pB=ease(clamp((t-A0-.12-o.delay)/.10));}   // 1) el recuadro se vuelve círculo · 2) la foto da paso a la sigla, enseguida
       else{pA=1;pB=sc=ease(clamp((t-o.t0)/.07));}
-      o.pB=pB;
+      o.pA=pA;o.pB=pB;
       /* Instancia 03: el círculo MIGRA a su posición orbital y queda FLOTANDO: vaivén lento sobre el anillo
          (ángulo) más una respiración radial, cada módulo con su propia fase y periodo. */
       let tx=o.eX,ty=o.eY;
@@ -1332,12 +1295,21 @@
       o.crz.style.opacity=(.55*pB*(1-pOut)).toFixed(3);
     });
     CARDS.forEach(c=>{
-      /* escritorio: el recuadro no se mueve, se desvanece bajo su círculo · celular: el equipo se desvanece y el organigrama se dibuja en su propia grilla */
-      const a=c.a,bw=a.bw,pB=c.node.pB,op=(1-pB)*(1-mv);
+      /* El círculo NACE DEL PROPIO RECUADRO: la foto se encoge hasta el cuadrado del círculo y redondea
+         sus cantos al mismo tiempo que se dibuja el trazo; recién cuando ya es círculo la foto da paso
+         a la sigla. En celular el equipo y el organigrama ocupan grillas distintas, así que allí el
+         recuadro simplemente se desvanece. */
+      const a=c.a,bw=a.bw,o=c.node,pA=o.pA,pB=o.pB;
+      const mo=MOVE?0:pA,r=o.r;
+      const w=lerp(bw,2*r,mo),h=lerp(1.5*bw,2*r,mo),dx=lerp(0,bw/2-r,mo),dy=lerp(0,bw/2-r,mo);
+      const op=(MOVE?(1-pB):(1-clamp((pA-.76)/.24)))*(1-mv);
       c.card.style.transform=`translate(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px)`;
-      c.frame.style.width=bw.toFixed(1)+'px';c.frame.style.height=(1.5*bw).toFixed(1)+'px';c.ph.style.fontSize=(bw*.2).toFixed(1)+'px';
+      c.frame.style.width=w.toFixed(1)+'px';c.frame.style.height=h.toFixed(1)+'px';
+      c.frame.style.transform=`translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px)`;
+      c.frame.style.borderRadius=(50*mo).toFixed(1)+'%';
+      c.ph.style.fontSize=(bw*.2).toFixed(1)+'px';
       c.frame.style.opacity=op.toFixed(3);
-      c.name.style.opacity=((1-clamp(pB*2))*(1-mv)).toFixed(3);
+      c.name.style.opacity=((1-clamp((MOVE?pB:pA)*1.8))*(1-mv)).toFixed(3);
       c.card.style.visibility=op<.001?'hidden':'';
       c.card.style.pointerEvents=t<Math.min(A0,.05)?'auto':'none';
     });
@@ -1398,124 +1370,6 @@
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
 })();
 
-</script>
-<script>
-/* =====================================================================
-   MODO COORDENADAS · herramienta de autor (no afecta la vista normal)
-   Tecla C para activar. El cuadrante de + del fondo pasa a ser una grilla
-   direccionable: columnas A, B, C… y filas 1, 2, 3…, con el origen en la
-   primera cruz. Al hacer clic se registra la celda y qué elemento hay bajo
-   el cursor, para poder dictar "DIR va en F9".
-   ===================================================================== */
-(function(){
-  "use strict";
-  const STEP=48, OFF=24;                 /* mismo paso y origen que el fondo de cruces */
-  const stage=document.getElementById('stage');
-  if(!stage) return;
-
-  const grid=document.createElement('div');grid.className='cgrid';
-  const vx=document.createElement('div');vx.className='xh';
-  const hy=document.createElement('div');hy.className='xh';
-  const mk=document.createElement('div');mk.className='mk';
-  grid.append(vx,hy,mk);stage.append(grid);
-
-  const panel=document.createElement('div');panel.className='cpanel';
-  panel.innerHTML='<h6>Coordenadas</h6><div class="now">—</div><ol></ol>'
-    +'<div class="btns"><button data-a="copy">Copiar</button>'
-    +'<button data-a="undo">Borrar última</button>'
-    +'<button data-a="clear">Vaciar</button></div>'
-    +'<div class="hint2">C para salir · clic para marcar</div>';
-  document.body.append(panel);
-  const now=panel.querySelector('.now'), list=panel.querySelector('ol');
-
-  const colName=i=>{let s='';i++;while(i>0){const r=(i-1)%26;s=String.fromCharCode(65+r)+s;i=(i-r-1)/26;}return s;};
-  let labels=[], marks=[];
-
-  function build(){
-    labels.forEach(e=>e.remove());labels=[];
-    const w=stage.clientWidth,h=stage.clientHeight;
-    for(let i=0;OFF+i*STEP<w;i++)for(let j=0;OFF+j*STEP<h;j++){
-      const e=document.createElement('i');
-      e.textContent=colName(i)+(j+1);
-      e.style.left=(OFF+i*STEP)+'px';e.style.top=(OFF+j*STEP)+'px';
-      e.dataset.c=colName(i)+(j+1);
-      grid.append(e);labels.push(e);
-    }
-  }
-  const cellAt=(x,y)=>{
-    const i=Math.max(0,Math.round((x-OFF)/STEP)), j=Math.max(0,Math.round((y-OFF)/STEP));
-    return {i,j,x:OFF+i*STEP,y:OFF+j*STEP,name:colName(i)+(j+1)};
-  };
-  /* qué hay bajo el cursor, para que la anotación diga de qué elemento habla */
-  function what(ev){
-    /* la grilla está encima y se devolvería a sí misma: se aparta un instante del hit-testing */
-    const prev=grid.style.pointerEvents;grid.style.pointerEvents='none';
-    const el=document.elementFromPoint(ev.clientX,ev.clientY);
-    grid.style.pointerEvents=prev;
-    if(!el) return '';
-    const n=el.closest('.node,.doc,.rail i,.lvl,.step,.legend2 .lg,.card');
-    if(!n) return '';
-    if(n.classList.contains('rail')||n.matches('.rail i')) return 'lista: '+n.textContent.trim().slice(0,28);
-    const al=n.getAttribute('aria-label');
-    if(al) return al.slice(0,34);
-    return (n.textContent||'').trim().slice(0,28);
-  }
-
-  let on=false, hot=null;
-  function paint(ev){
-    const r=stage.getBoundingClientRect();
-    const x=ev.clientX-r.left, y=ev.clientY-r.top;
-    const c=cellAt(x,y);
-    vx.style.cssText='left:'+c.x+'px;top:0;width:1px;height:100%';
-    hy.style.cssText='left:0;top:'+c.y+'px;width:100%;height:1px';
-    mk.style.cssText='left:'+c.x+'px;top:'+c.y+'px';
-    if(hot)hot.classList.remove('hot');
-    hot=labels.find(e=>e.dataset.c===c.name);
-    if(hot)hot.classList.add('hot');
-    now.textContent=c.name+'   ('+Math.round(x)+', '+Math.round(y)+')';
-  }
-  function click(ev){
-    const r=stage.getBoundingClientRect();
-    const c=cellAt(ev.clientX-r.left, ev.clientY-r.top);
-    const q=what(ev);
-    marks.push({n:c.name,x:c.x,y:c.y,q});
-    const li=document.createElement('li');
-    li.innerHTML='<b>'+c.name+'</b><span>'+(q||'—')+'</span>';
-    list.append(li);list.scrollTop=list.scrollHeight;
-  }
-  const texto=()=>marks.map((m,k)=>(k+1)+'. '+m.n+'  ('+m.x+', '+m.y+')'+(m.q?'  — '+m.q:'')).join('\n');
-
-  panel.addEventListener('click',e=>{
-    const a=e.target.dataset&&e.target.dataset.a;if(!a)return;
-    if(a==='copy'){
-      const t=texto();
-      if(navigator.clipboard&&t) navigator.clipboard.writeText(t).then(()=>{
-        e.target.textContent='Copiado';setTimeout(()=>e.target.textContent='Copiar',1100);});
-    }
-    if(a==='undo'){marks.pop();if(list.lastChild)list.lastChild.remove();}
-    if(a==='clear'){marks=[];list.textContent='';}
-  });
-
-  function toggle(v){
-    on=v;document.body.classList.toggle('coord',on);
-    if(on){build();grid.addEventListener('mousemove',paint);grid.addEventListener('click',click);}
-    else{grid.removeEventListener('mousemove',paint);grid.removeEventListener('click',click);}
-  }
-  addEventListener('keydown',e=>{
-    if(e.key!=='c'&&e.key!=='C')return;
-    if(/^(INPUT|TEXTAREA)$/.test((e.target.tagName||''))) return;
-    toggle(!on);
-  });
-  addEventListener('resize',()=>{if(on)build();});
-
-  /* tres formas de entrar, para no depender de que la página tenga el foco:
-     el botón de la esquina, la tecla C, o ?coord=1 en la URL */
-  const btn=document.createElement('button');
-  btn.className='cbtn';btn.textContent='+ Coordenadas';
-  btn.addEventListener('click',()=>toggle(true));
-  document.body.append(btn);
-  if(/[?&]coord=1/.test(location.search)) toggle(true);
-})();
 </script>
 </body>
 </html>
