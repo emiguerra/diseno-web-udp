@@ -741,7 +741,21 @@
   nodes.forEach(o=>{o.cnt={proj:items.filter(it=>it.par===o&&it.x.kind==='proj').length,cnv:items.filter(it=>it.par===o&&it.x.kind==='cnv').length,doc:dots.filter(d=>d.par===o).length};});
   const NTR=[0,0,0,0];            // pistas de líneas sobre cada nivel: una sola por nivel (un bus compartido)
   edges.forEach(e=>{const a=e.a,b=e.b;NTR[b.row]=1;if(b.row>a.row+1)NTR[a.row+1]=1;});
-  const nameF=bw=>Math.min(15,Math.max(10.5,bw*.145)),nmH=bw=>nameF(bw)*1.18*2+bw*.12;
+  /* el piso del cuerpo baja en recuadros chicos: con 10.5 px fijos, en una pantalla baja el nombre
+     ocupa tres líneas y se come el alto que necesita la foto */
+  const nameF=bw=>Math.min(15,Math.max(bw<62?9.2:10.5,bw*.145)),gapN=bw=>Math.max(bw*.12,.9*nameF(bw));
+  /* Alto REAL del nombre al ancho del recuadro: en pantallas bajas el recuadro se achica y un nombre
+     largo pasa de dos a tres líneas. Si se da por supuesto que son dos, el nombre cae sobre la fila
+     siguiente. Se mide el más largo de verdad, con la misma tipografía, y se cachea por ancho. */
+  const medidor=document.createElement('p');medidor.className='name';
+  medidor.style.cssText='position:absolute;visibility:hidden;left:-9999px;top:0;';
+  capsEl.append(medidor);
+  const LARGOS=CARDS.map(c=>c.name.textContent).sort((a,b)=>b.length-a.length).slice(0,5);
+  const nmCache={};
+  const nmH=bw=>{const k=Math.round(bw);if(nmCache[k]!=null)return nmCache[k];
+    medidor.style.fontSize=nameF(bw).toFixed(1)+'px';medidor.style.width=(bw*1.18).toFixed(1)+'px';
+    let h=0;LARGOS.forEach(t=>{medidor.textContent=t;h=Math.max(h,medidor.offsetHeight);});
+    return nmCache[k]=h+gapN(bw);};
   const met=bw=>{const arm=clamp(bw*.075,3,6),per=clamp(Math.floor(bw/5),5,11);
     return {R:bw*.42,arm,TS:clamp(bw*.065,4,5.2),DROP:arm+5,pad:clamp(bw*.06,3,5),sep:clamp(bw*.04,2,3),
       rp:clamp(bw*.115,6.2,10),gp:Math.min(2,bw*.03),rc:clamp(bw*.055,2.8,4.6),gc:1.3,per,dp:bw/per,rd:Math.min(2.4,bw/per*.34)};};
@@ -791,7 +805,14 @@
   function place(){
     /* el alto del encabezado se mide con el texto más largo, para que la grilla no cambie de lugar entre pasos */
     const keep=stepT.textContent;stepT.textContent=STEPS[1][1];
-    const W=stage.clientWidth,H=stage.clientHeight,top0=(topEl.offsetParent?topEl.offsetHeight:0)+14;
+    const W=stage.clientWidth,H=stage.clientHeight;
+    /* Cabecera y leyenda son bloques fijos del escenario. El contenido arranca bajo el más bajo de
+       los dos: si no, en pantallas de poca altura (un MacBook) la grilla sube y la leyenda cae encima
+       de la primera fila. Medimos su alto real, no el del recuadro, porque el texto puede desbordarlo. */
+    const hdrH=(topEl.offsetParent?topEl.offsetHeight:0);
+    legendStEl.style.top=Math.max(H*.0714,hdrH+12).toFixed(0)+'px';   /* nunca sobre el título */
+    const legB=legendStEl.offsetTop+Math.max(legendStEl.offsetHeight,legendStEl.scrollHeight);
+    const top0=Math.max(hdrH,legB)+14;
     stepT.textContent=keep;
     PORT=W<760;stage.classList.toggle('port',PORT);
     const groups=LEVELS.map(L=>L.g.map(k=>CARDS.filter(c=>c.key===k)));
@@ -800,13 +821,15 @@
     let names=true;
     if(!PORT){
       /* el recuadro más grande (máx. 100 px) que deja ver los cuatro niveles en una pantalla */
-      const side=32,availW=W-2*side,availH=H-top0-30,lblW=170;
+      /* el relato y la lista de la derecha viven del 74.44% para allá: el dibujo no entra ahí */
+      const colD=W*.7444,side=32,availW=Math.max(380,colD-side-10),availH=H-top0-30,lblW=170;
       const rowW=(li,bw,gap)=>{const n=count(li);return n*bw+(n-1)*gap+(groups[li].length-1)*gap*2;};
       const hOf=bw=>4*(1.5*bw+nmH(bw))+gapAfter(0,bw)+gapAfter(1,bw)+gapAfter(2,bw);
       let bw=100;
       for(;bw>40;bw-=1){const gap=bw*.22;if(Math.max(...LEVELS.map((_,li)=>rowW(li,bw,gap)))+28+lblW<=availW&&hOf(bw)<=availH)break;}
       const gap=bw*.22;
-      const widest=Math.max(...LEVELS.map((_,li)=>rowW(li,bw,gap))),x0=Math.max(side,(W-(widest+28+lblW))/2);
+      const widest=Math.max(...LEVELS.map((_,li)=>rowW(li,bw,gap))),blockW=widest+28+lblW;
+      const x0=side+Math.max(0,(availW-blockW)/2);   /* centrado en la banda útil, no bajo la columna del relato */
       let y=top0+Math.max(0,(availH-hOf(bw))/2);
       groups.forEach((gs,li)=>{
         let x=x0;
@@ -848,8 +871,11 @@
     }
     A0=MOVE?.17:.07;
     const bw1=CARDS[0].a.bw;
-    CARDS.forEach(c=>{c.name.style.fontSize=nameF(bw1).toFixed(1)+'px';c.name.style.width=bw1+'px';c.name.style.display=names?'':'none';
-      c.name.style.top=(1.5*bw1+.9*nameF(bw1)).toFixed(1)+'px';});
+    /* el nombre puede ser más ancho que el recuadro (cabe en el paso de columna): si se recorta al
+       ancho del recuadro, en pantallas chicas una palabra larga se sale y pisa a la vecina */
+    const nmW=bw1+(PORT?0:bw1*.18);
+    CARDS.forEach(c=>{c.name.style.fontSize=nameF(bw1).toFixed(1)+'px';c.name.style.width=nmW.toFixed(1)+'px';c.name.style.display=names?'':'none';
+      c.name.style.top=(1.5*bw1+gapN(bw1)).toFixed(1)+'px';});
     layout();
     frame(performance.now(),true);
   }
