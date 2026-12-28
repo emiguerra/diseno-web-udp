@@ -1,6 +1,6 @@
 # Cursos del organigrama — Escuela de Diseño UDP
 
-Lista de los 49 cursos que aparecen en el organigrama del sitio (`cursos/constelacion.html`), agrupados como allí, con su descripción.
+Lista de los 49 cursos que aparecen en el organigrama del sitio (`cursos/archivo/constelacion.html`), agrupados como allí, con su descripción.
 
 **Fuentes de las descripciones**
 

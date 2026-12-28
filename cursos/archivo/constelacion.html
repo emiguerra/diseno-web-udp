@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Constelación UDP — mobile</title>
+<title>Constelación UDP — v3</title>
 <style>
   @font-face {
     font-family: 'NectoMono';
-    src: url('../assets/fonts/NectoMono-Regular.otf') format('opentype');
+    src: url('../../assets/fonts/NectoMono-Regular.otf') format('opentype');
     font-weight: 400; font-style: normal;
   }
   @font-face {
     font-family: 'WorkSans';
-    src: url('../assets/fonts/WorkSans-Regular.ttf') format('truetype');
+    src: url('../../assets/fonts/WorkSans-Regular.ttf') format('truetype');
     font-weight: 400; font-style: normal;
   }
   @font-face {
     font-family: 'WorkSans';
-    src: url('../assets/fonts/WorkSans-Regular.ttf') format('truetype');
+    src: url('../../assets/fonts/WorkSans-Regular.ttf') format('truetype');
     font-weight: 600; font-style: normal;
   }
 
@@ -310,83 +310,8 @@
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  /* MOBILE · el diagrama ocupa el ancho y la página se recorre en vertical */
-  html, body { width: 100%; background: #000; overflow-x: hidden; }
-  svg { width: 100%; max-width: 560px; height: auto; display: block; margin: 0 auto; }
-  #coord-tip, #coord-marker { display: none; }
-
-
-  /* ── MOBILE · panel inferior (bottom sheet) con la ficha del docente ──
-     Reemplaza la viñeta on-hover: en touch no hay hover, así que tocar
-     un punto abre este panel con tipografía a tamaño legible. */
-  #dc-sheet {
-    position: fixed;
-    left: 0; right: 0; bottom: 0;
-    z-index: 100;
-    max-width: 560px;
-    margin: 0 auto;
-    max-height: 62vh;
-    overflow-y: auto;
-    background: #000;
-    border-top: 1px solid #ffffff;
-    border-radius: 16px 16px 0 0;
-    padding: 10px 20px calc(22px + env(safe-area-inset-bottom)) 20px;
-    color: rgba(255,255,255,0.85);
-    font-family: 'WorkSans', sans-serif;
-    transform: translateY(105%);
-    transition: transform .28s cubic-bezier(.2,.8,.2,1);
-    box-shadow: 0 -10px 40px rgba(0,0,0,0.7);
-  }
-  #dc-sheet.open { transform: translateY(0); }
-  .dcs-handle {
-    width: 40px; height: 4px; border-radius: 2px;
-    background: rgba(255,255,255,0.35);
-    margin: 0 auto 14px;
-  }
-  .dcs-close {
-    position: absolute; top: 12px; right: 12px;
-    width: 36px; height: 36px;
-    background: transparent; border: 1px dashed rgba(255,255,255,0.4);
-    border-radius: 8px; color: #fff; font-size: 16px; line-height: 1;
-    cursor: pointer;
-  }
-  .dcs-area {
-    display: inline-block;
-    border: 1px dashed rgba(255,255,255,0.4);
-    border-radius: 6px;
-    padding: 5px 9px;
-    font-family: 'NectoMono', 'Courier New', monospace;
-    font-size: 9px; font-weight: 700;
-    letter-spacing: .14em; text-transform: uppercase;
-    color: #fff;
-    margin-bottom: 12px;
-  }
-  .dcs-name {
-    font-family: 'NectoMono', 'Courier New', monospace;
-    font-size: 17px; font-weight: 700;
-    color: #ffffff;
-    letter-spacing: .1em; text-transform: uppercase;
-    line-height: 1.25;
-    padding-right: 44px;
-  }
-  .dcs-cargo {
-    font-family: 'NectoMono', 'Courier New', monospace;
-    font-size: 10px;
-    color: rgba(255,255,255,0.55);
-    letter-spacing: .16em; text-transform: uppercase;
-    margin-top: 6px;
-  }
-  .dcs-divider { height: 1px; background: rgba(255,255,255,0.3); margin: 14px 0 12px; }
-  .dcs-section { margin-bottom: 12px; }
-  .dcs-section:last-child { margin-bottom: 0; }
-  .dcs-label {
-    font-family: 'NectoMono', 'Courier New', monospace;
-    font-size: 9px; font-weight: 700;
-    color: rgba(255,255,255,0.5);
-    letter-spacing: .22em; text-transform: uppercase;
-    margin-bottom: 4px;
-  }
-  .dcs-value { font-size: 14px; line-height: 1.45; letter-spacing: .01em; }
+  html, body { width: 100%; height: 100%; background: #000; overflow: hidden; }
+  svg { width: 100%; height: 100%; display: block; }
 
   /* Tooltip de coordenadas */
   #coord-tip {
@@ -685,152 +610,10 @@
     line-height: 1.35;
   }
 
-  /* ── Lista de cursos dinámica (panel derecho) ── */
-  .crs-fo-wrap {
-    width: 300px;
-    height: 720px;
-    overflow: hidden;
-    box-sizing: border-box;
-  }
-  .crs-fo-scroll {
-    width: 100%;
-    height: 100%;
-    overflow-y: auto;
-    padding: 0 10px 12px 0;
-    box-sizing: border-box;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(255,255,255,0.25) transparent;
-  }
-  .crs-fo-scroll::-webkit-scrollbar { width: 3px; }
-  .crs-fo-scroll::-webkit-scrollbar-track { background: transparent; }
-  .crs-fo-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.25); border-radius: 2px; }
-  .crs-cat-block { margin-bottom: 4px; }
-  .crs-cat-divider {
-    border: none;
-    border-top: 0.5px solid rgba(255,255,255,0.35);
-    margin: 0 0 2px 0;
-  }
-  .crs-cat-header-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 4px;
-    padding-top: 2px;
-  }
-  .crs-cat-title {
-    font-family: 'NectoMono', 'Courier New', monospace;
-    font-size: 9px;
-    font-weight: 700;
-    color: rgba(255,255,255,0.88);
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-  }
-  .crs-cat-count {
-    font-family: 'NectoMono', 'Courier New', monospace;
-    font-size: 7.5px;
-    color: rgba(255,255,255,0.5);
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-  .crs-row {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-    padding: 1.5px 4px;
-    cursor: pointer;
-    border-radius: 2px;
-    transition: background 0.15s;
-    margin-bottom: 1px;
-  }
-  .crs-row:hover { background: rgba(255,255,255,0.08); }
-  .crs-row-code {
-    font-family: 'WorkSans', sans-serif;
-    font-size: 9px;
-    font-weight: 600;
-    color: #ffffff;
-    letter-spacing: 0.04em;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-  .crs-row-name {
-    font-family: 'WorkSans', sans-serif;
-    font-size: 9px;
-    color: rgba(255,255,255,0.78);
-    letter-spacing: 0.01em;
-    line-height: 1.3;
-  }
-
-  /* ── Popup de detalle de curso ── */
-  .crs-popup {
-    background: #000;
-    border: 1px solid #ffffff;
-    padding: 14px 14px 12px 14px;
-    box-sizing: border-box;
-    width: 300px;
-    font-family: 'WorkSans', sans-serif;
-    color: rgba(255,255,255,0.85);
-  }
-  .crs-popup-img {
-    width: 100%;
-    height: 120px;
-    object-fit: cover;
-    display: block;
-    margin-bottom: 10px;
-  }
-  .crs-popup-taller {
-    font-family: 'NectoMono', 'Courier New', monospace;
-    font-size: 11px;
-    font-weight: 700;
-    color: #ffffff;
-    letter-spacing: 0.10em;
-    text-transform: uppercase;
-    line-height: 1.3;
-    margin-bottom: 4px;
-  }
-  .crs-popup-curso {
-    font-family: 'NectoMono', 'Courier New', monospace;
-    font-size: 6.5px;
-    color: rgba(255,255,255,0.5);
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    margin-bottom: 8px;
-  }
-  .crs-popup-divider {
-    height: 1px;
-    background: rgba(255,255,255,0.25);
-    margin: 8px 0;
-  }
-  .crs-popup-section { margin-bottom: 7px; }
-  .crs-popup-section:last-child { margin-bottom: 0; }
-  .crs-popup-label {
-    font-family: 'NectoMono', 'Courier New', monospace;
-    font-size: 6px;
-    font-weight: 700;
-    color: rgba(255,255,255,0.45);
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    margin-bottom: 2px;
-  }
-  .crs-popup-value {
-    font-family: 'WorkSans', sans-serif;
-    font-size: 8px;
-    color: rgba(255,255,255,0.85);
-    letter-spacing: 0.015em;
-    line-height: 1.4;
-  }
-  .crs-popup-desc {
-    font-family: 'WorkSans', sans-serif;
-    font-size: 7.5px;
-    color: rgba(255,255,255,0.7);
-    letter-spacing: 0.01em;
-    line-height: 1.5;
-  }
-
 </style>
 </head>
 <body>
-<!-- MOBILE · layout vertical 380 × 1070 (original desktop: 0 0 1920 1080) -->
-<svg viewBox="0 0 380 1070" preserveAspectRatio="xMidYMin meet" xmlns="http://www.w3.org/2000/svg">
+<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <!-- Punto intermedio entre + adyacentes (paso 30 px).
          Cada tile aporta 2 puntos (centro del borde superior y del
@@ -900,41 +683,44 @@
     <mask id="grid-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080">
       <rect x="0" y="0" width="1920" height="1080" fill="#fff"/>
       <g fill="#000">
-        <!-- ▼ MOBILE · comentado: máscara de la grilla para los paneles de texto
-             (para restaurar: quitar este comentario y volver a convertir los comentarios internos con ~~ en comentarios HTML normales)
-        <!~~ Polígonos de info (4) ~~>
-        <rect x="412"  y="52"   width="976"  height="106"/>  <!~~ Top convenios ~~>
-        <rect x="22"   y="52"   width="376"  height="976"/>  <!~~ Left projects ~~>
-        <rect x="1582" y="292"  width="316"  height="736"/>  <!~~ Right courses (rect cerrado 1590-1890, 300-1020) ~~>
-        <rect x="1732" y="52"   width="166"  height="226"/>  <!~~ Leyenda (1740-1890, 60-270) ~~>
-        <rect x="412"  y="862"  width="1156" height="190"/>  <!~~ Bottom menciones ~~>
-        ▲ MOBILE · fin máscara de la grilla para los paneles de texto -->
+        <!-- Polígonos de info (4) -->
+        <rect x="412"  y="52"   width="976"  height="106"/>  <!-- Top convenios -->
+        <rect x="22"   y="52"   width="376"  height="976"/>  <!-- Left projects -->
+        <rect x="1582" y="292"  width="316"  height="736"/>  <!-- Right courses (rect cerrado 1590-1890, 300-1020) -->
+        <rect x="1732" y="52"   width="166"  height="226"/>  <!-- Leyenda (1740-1890, 60-270) -->
+        <rect x="412"  y="862"  width="1156" height="190"/>  <!-- Bottom menciones -->
 
-        <!-- MOBILE · nodos en layout vertical (bounds + 8 px de padding) -->
-        <rect x="72"  y="782" width="236" height="112"/>   <!-- DIR -->
-        <rect x="17"  y="708" width="146" height="44"/>    <!-- CI -->
-        <rect x="117" y="658" width="146" height="44"/>    <!-- CL -->
-        <rect x="217" y="608" width="146" height="44"/>    <!-- CP -->
-        <rect x="27"  y="988" width="146" height="44"/>    <!-- MC -->
-        <rect x="175" y="988" width="190" height="44"/>    <!-- AA -->
-        <rect x="242" y="913" width="116" height="44"/>    <!-- TE -->
-        <rect x="207" y="546" width="166" height="48"/>    <!-- CE -->
-        <rect x="82"  y="62"  width="216" height="44"/>    <!-- VCM -->
-        <rect x="17"  y="276" width="166" height="48"/>    <!-- GRÁFICO -->
-        <rect x="197" y="276" width="166" height="48"/>    <!-- INDUSTRIAL -->
-        <rect x="17"  y="446" width="166" height="48"/>    <!-- TEXTIL -->
-        <rect x="197" y="446" width="166" height="48"/>    <!-- INTERACCIÓN -->
-        <rect x="12"  y="213" width="66"  height="34"/>    <!-- LAB360 -->
-        <rect x="122" y="213" width="66"  height="34"/>    <!-- OTF -->
-        <rect x="192" y="213" width="66"  height="34"/>    <!-- LAMP -->
-        <rect x="302" y="213" width="66"  height="34"/>    <!-- PD -->
-        <rect x="67"  y="415" width="66"  height="34"/>    <!-- LT -->
-        <rect x="247" y="415" width="66"  height="34"/>    <!-- LID -->
-        <rect x="67"  y="14"  width="66"  height="34"/>    <!-- COM -->
-        <rect x="247" y="14"  width="66"  height="34"/>    <!-- ADM -->
-        <rect x="67"  y="114" width="66"  height="34"/>    <!-- LINC -->
-        <rect x="247" y="114" width="66"  height="34"/>    <!-- INT -->
-        <rect x="157" y="152" width="66"  height="34"/>    <!-- EXT -->
+        <!-- Cápsulas n-filled (DIR · CI · CL · CP · MC · AA · TE · VCM) -->
+        <rect x="1055" y="607"  width="236" height="112"/>   <!-- DIR -->
+        <rect x="644"  y="581"  width="146" height="44"/>    <!-- CI -->
+        <rect x="918"  y="527"  width="146" height="44"/>    <!-- CL -->
+        <rect x="1190" y="475"  width="146" height="44"/>    <!-- CP -->
+        <rect x="467"  y="518"  width="146" height="44"/>    <!-- MC -->
+        <rect x="612"  y="758"  width="190" height="44"/>    <!-- AA -->
+        <rect x="1382" y="655"  width="116" height="44"/>    <!-- TE -->
+        <rect x="1237" y="396"  width="166" height="48"/>    <!-- CE (n-open · 150×32) -->
+        <rect x="1452" y="158"  width="216" height="44"/>    <!-- VCM -->
+
+        <!-- 4 menciones (n-open) -->
+        <rect x="517"  y="296"  width="166" height="48"/>    <!-- GRÁFICO -->
+        <rect x="717"  y="268"  width="166" height="48"/>    <!-- INDUSTRIAL -->
+        <rect x="917"  y="240"  width="166" height="48"/>    <!-- TEXTIL -->
+        <rect x="1117" y="212"  width="166" height="48"/>    <!-- INTERACCIÓN -->
+
+        <!-- 6 laboratorios (n-open) -->
+        <rect x="507"  y="233"  width="66"  height="34"/>    <!-- LAB360 -->
+        <rect x="627"  y="233"  width="66"  height="34"/>    <!-- OTF -->
+        <rect x="707"  y="205"  width="66"  height="34"/>    <!-- LAMP -->
+        <rect x="827"  y="205"  width="66"  height="34"/>    <!-- PD -->
+        <rect x="967"  y="209"  width="66"  height="34"/>    <!-- LT -->
+        <rect x="1167" y="183"  width="66"  height="34"/>    <!-- LID -->
+
+        <!-- 5 satélites VCM (COM · ADM · LINC · INT · EXT) -->
+        <rect x="1430" y="83"   width="66"  height="34"/>    <!-- COM -->
+        <rect x="1624" y="83"   width="66"  height="34"/>    <!-- ADM -->
+        <rect x="1414" y="223"  width="66"  height="34"/>    <!-- LINC -->
+        <rect x="1640" y="223"  width="66"  height="34"/>    <!-- INT -->
+        <rect x="1500" y="280"  width="66"  height="34"/>    <!-- EXT -->
       </g>
     </mask>
   </defs>
@@ -951,25 +737,20 @@
     <rect x="0" y="0" width="1920" height="1080" fill="url(#grid-major)"/>
   </g>
 
-  <!-- ▼ MOBILE · comentado: fondos de los paneles de texto izquierdo y derecho
-       (para restaurar: quitar este comentario y volver a convertir los comentarios internos con ~~ en comentarios HTML normales)
-  <!~~ Área reservada para texto · rectángulo cerrado (sin muesca):
-       (30,60) → (390,60) → (390,1020) → (30,1020) ~~>
+  <!-- Área reservada para texto · rectángulo cerrado (sin muesca):
+       (30,60) → (390,60) → (390,1020) → (30,1020) -->
   <polygon points="30,60 390,60 390,1020 30,1020"
            fill="#000"/>
 
-  <!~~ Polígono de texto derecho · rectángulo cerrado:
-       (1590,300) → (1890,300) → (1890,1020) → (1590,1020) ~~>
+  <!-- Polígono de texto derecho · rectángulo cerrado:
+       (1590,300) → (1890,300) → (1890,1020) → (1590,1020) -->
   <polygon points="1590,300 1890,300 1890,1020 1590,1020"
            fill="#000"/>
-  ▲ MOBILE · fin fondos de los paneles de texto izquierdo y derecho -->
 
-  <!-- ▼ MOBILE · comentado: leyenda
-       (para restaurar: quitar este comentario y volver a convertir los comentarios internos con ~~ en comentarios HTML normales)
-  <!~~ ════════════════════════════════════════════
+  <!-- ════════════════════════════════════════════
        Leyenda · cuadrante (1740, 60)–(1890, 270)
        Orden: Nodos → Vínculos → Docente → Grilla → Zona
-       ════════════════════════════════════════════ ~~>
+       ════════════════════════════════════════════ -->
   <polygon points="1740,60 1890,60 1890,270 1740,270" fill="#000"/>
   <polygon points="1740,60 1890,60 1890,270 1740,270"
            fill="none"
@@ -980,53 +761,50 @@
            stroke-linecap="square"
            pointer-events="none"/>
 
-  <!~~ Header LEYENDA y divider · padding superior 14 px ~~>
+  <!-- Header LEYENDA y divider · padding superior 14 px -->
   <text class="lgnd-title" x="1815" y="88">LEYENDA</text>
   <line class="lgnd-divider" x1="1758" y1="100" x2="1872" y2="100"/>
 
-  <!~~ 5 filas · espaciado 32 px · iconos centrados en x=1769, texto en x=1791
+  <!-- 5 filas · espaciado 32 px · iconos centrados en x=1769, texto en x=1791
        · padding lateral: 16 px izq · 14 px der min · labels acortados para
-       no tocar el borde derecho ~~>
-  <!~~ Row 1 · Coordinación (cápsula filled) ~~>
+       no tocar el borde derecho -->
+  <!-- Row 1 · Coordinación (cápsula filled) -->
   <rect x="1756" y="114" width="26" height="12" rx="2" ry="2" fill="#ffffff"/>
   <text class="lgnd-label" x="1791" y="124">Coordinación</text>
 
-  <!~~ Row 2 · Mención · Lab (cápsula stroke) ~~>
+  <!-- Row 2 · Mención · Lab (cápsula stroke) -->
   <rect x="1756" y="146" width="26" height="12" rx="2" ry="2"
         fill="none" stroke="#ffffff" stroke-width="1"/>
   <text class="lgnd-label" x="1791" y="156">Mención · Lab</text>
 
-  <!~~ Row 3 · Vínculo principal (línea gruesa) ~~>
+  <!-- Row 3 · Vínculo principal (línea gruesa) -->
   <line x1="1756" y1="184" x2="1782" y2="184"
         stroke="#ffffff" stroke-opacity="0.65" stroke-width="1"/>
   <text class="lgnd-label" x="1791" y="188">Vínculo principal</text>
 
-  <!~~ Row 4 · Vínculo lab (línea fina) ~~>
+  <!-- Row 4 · Vínculo lab (línea fina) -->
   <line x1="1756" y1="216" x2="1782" y2="216"
         stroke="#ffffff" stroke-opacity="0.5" stroke-width="0.8"/>
   <text class="lgnd-label" x="1791" y="220">Vínculo lab</text>
 
-  <!~~ Row 5 · Docente (punto) ~~>
+  <!-- Row 5 · Docente (punto) -->
   <circle cx="1769" cy="248" r="4" fill="#ffffff" fill-opacity="0.85"/>
   <text class="lgnd-label" x="1791" y="252">Docente · hover</text>
-  ▲ MOBILE · fin leyenda -->
 
-  <!-- ▼ MOBILE · comentado: bloque de menciones (descripciones)
-       (para restaurar: quitar este comentario y volver a convertir los comentarios internos con ~~ en comentarios HTML normales)
-  <!~~ ════════════════════════════════════════════
+  <!-- ════════════════════════════════════════════
        Bloque horizontal de menciones (420,870 → 1560,1020)
        1140 × 150 · 4 columnas de 285 px lado a lado
        Sin subtítulo · título NectoMono 10 · body WorkSans 6 line-height 10
-       ════════════════════════════════════════════ ~~>
+       ════════════════════════════════════════════ -->
   <polygon points="420,870 1560,870 1560,1020 420,1020"
            fill="#000"/>
 
-  <!~~ 3 dividers verticales entre las 4 columnas ~~>
+  <!-- 3 dividers verticales entre las 4 columnas -->
   <line class="menv-divider" x1="697.5"  y1="880" x2="697.5"  y2="1044"/>
   <line class="menv-divider" x1="991"    y1="880" x2="991"    y2="1044"/>
   <line class="menv-divider" x1="1284.5" y1="880" x2="1284.5" y2="1044"/>
 
-  <!~~ Col 1 · GRÁFICO · texto inicia en x=418 (fO_x=404 + padding 14) · y=886 (fO_y=872 + padding 14) ~~>
+  <!-- Col 1 · GRÁFICO · texto inicia en x=418 (fO_x=404 + padding 14) · y=886 (fO_y=872 + padding 14) -->
   <foreignObject x="404" y="872" width="293.5" height="180" style="overflow: visible;">
     <div xmlns="http://www.w3.org/1999/xhtml" class="menv-col">
       <div class="menv-col-title mention-trigger" data-mention="grafico">Diseño Gráfico</div>
@@ -1034,7 +812,7 @@
     </div>
   </foreignObject>
 
-  <!~~ Col 2 · INDUSTRIAL ~~>
+  <!-- Col 2 · INDUSTRIAL -->
   <foreignObject x="697.5" y="872" width="293.5" height="180" style="overflow: visible;">
     <div xmlns="http://www.w3.org/1999/xhtml" class="menv-col">
       <div class="menv-col-title mention-trigger" data-mention="industrial">Diseño Industrial</div>
@@ -1042,7 +820,7 @@
     </div>
   </foreignObject>
 
-  <!~~ Col 3 · TEXTIL ~~>
+  <!-- Col 3 · TEXTIL -->
   <foreignObject x="991" y="872" width="293.5" height="180" style="overflow: visible;">
     <div xmlns="http://www.w3.org/1999/xhtml" class="menv-col">
       <div class="menv-col-title mention-trigger" data-mention="textil">Textil e Indumentaria</div>
@@ -1050,36 +828,100 @@
     </div>
   </foreignObject>
 
-  <!~~ Col 4 · INTERACCIÓN · texto termina en x=1564 (fO_x+width=1578 - padding 14) ~~>
+  <!-- Col 4 · INTERACCIÓN · texto termina en x=1564 (fO_x+width=1578 - padding 14) -->
   <foreignObject x="1284.5" y="872" width="293.5" height="180" style="overflow: visible;">
     <div xmlns="http://www.w3.org/1999/xhtml" class="menv-col">
       <div class="menv-col-title mention-trigger" data-mention="interaccion">Interacción Digital</div>
       <div class="menv-col-body">Forma profesionales que comprenden y desarrollan las múltiples interacciones con el entorno digital en la vida cotidiana. Abarca el diseño de interfaces físicas y digitales, experiencia de usuario, visualización de datos, realidad aumentada y virtual, hasta la creación de productos, espacios y sistemas interactivos centrados en el usuario.</div>
     </div>
   </foreignObject>
-  ▲ MOBILE · fin bloque de menciones (descripciones) -->
 
 
-  <!-- ▼ MOBILE · comentado: lista de cursos
-       (para restaurar: quitar este comentario y volver a convertir los comentarios internos con ~~ en comentarios HTML normales)
-  <!~~ ════════════════════════════════════════════
+  <!-- ════════════════════════════════════════════
        Lista de cursos · 49 cursos agrupados por categoría
        confinados al rectángulo (1590,300) → (1890,1020).
        Títulos de categoría en NectoMono, sin amarillo.
-       ════════════════════════════════════════════ ~~>
+       ════════════════════════════════════════════ -->
 
-  <!~~ Lista de cursos dinámica · poblada desde cursos.json por JS ~~>
-  <foreignObject x="1590" y="300" width="300" height="720" style="overflow: visible;">
-    <div xmlns="http://www.w3.org/1999/xhtml" class="crs-fo-wrap">
-      <div id="crs-list" class="crs-fo-scroll"></div>
-    </div>
-  </foreignObject>
-  ▲ MOBILE · fin lista de cursos -->
+  <!-- Listado de cursos agrupado por categoría · code @ x=1610, name @ x=1670
+       Line-height 12 · Cada sección: divider + header + 12 px + cursos. -->
 
-  <!-- ▼ MOBILE · comentado: header de convenios
-       (para restaurar: quitar este comentario y volver a convertir los comentarios internos con ~~ en comentarios HTML normales)
-  <!~~ Polígono de texto superior (header): barra horizontal.
-       Vértices: (420,60) → (1380,60) → (1380,150) → (420,150). ~~>
+  <!-- ── CICLO INICIAL · DIS09XX (10 cursos) ── -->
+  <line class="crs-divider" x1="1610" y1="312" x2="1870" y2="312"/>
+  <text class="crs-section" x="1610" y="318">Ciclo Inicial</text>
+  <text class="crs-section-count" x="1870" y="318" text-anchor="end">10 cursos</text>
+  <text class="crs-code" x="1610" y="332">DIS09111</text><text class="crs-name" x="1670" y="332">Taller I: Exploración Creativa</text>
+  <text class="crs-code" x="1610" y="345">DIS09112</text><text class="crs-name" x="1670" y="345">Visualidad y Cultura</text>
+  <text class="crs-code" x="1610" y="358">DIS09113</text><text class="crs-name" x="1670" y="358">Comunicación Visual</text>
+  <text class="crs-code" x="1610" y="371">DIS09114</text><text class="crs-name" x="1670" y="371">Dibujo y Observación</text>
+  <text class="crs-code" x="1610" y="384">DIS09115</text><text class="crs-name" x="1670" y="384">Experimentación Material</text>
+  <text class="crs-code" x="1610" y="397">DIS09211</text><text class="crs-name" x="1670" y="397">Taller III: Problema y Concepto</text>
+  <text class="crs-code" x="1610" y="410">DIS09212</text><text class="crs-name" x="1670" y="410">Análisis Crítico del Diseño</text>
+  <text class="crs-code" x="1610" y="423">DIS09213</text><text class="crs-name" x="1670" y="423">Tipografía y Diagramación</text>
+  <text class="crs-code" x="1610" y="436">DIS09214</text><text class="crs-name" x="1670" y="436">Pensamiento Computacional</text>
+  <text class="crs-code" x="1610" y="449">DIS09215</text><text class="crs-name" x="1670" y="449">Fabricación Digital</text>
+
+  <!-- ── CURSOS DE GESTIÓN · DIS80XX (3 cursos) ── -->
+  <line class="crs-divider" x1="1610" y1="458" x2="1870" y2="458"/>
+  <text class="crs-section" x="1610" y="464">Cursos de Gestión</text>
+  <text class="crs-section-count" x="1870" y="464" text-anchor="end">3 cursos</text>
+  <text class="crs-code" x="1610" y="478">DIS8010</text><text class="crs-name" x="1670" y="478">Estrategia Corporativa</text>
+  <text class="crs-code" x="1610" y="491">DIS8012</text><text class="crs-name" x="1670" y="491">Administración Financiera</text>
+  <text class="crs-code" x="1610" y="504">DIS8014</text><text class="crs-name" x="1670" y="504">Práctica Profesional</text>
+
+  <!-- ── TALLERES VERTICALES · DIS86XX + FAD1018 (12 cursos) ── -->
+  <line class="crs-divider" x1="1610" y1="513" x2="1870" y2="513"/>
+  <text class="crs-section" x="1610" y="519">Talleres Verticales</text>
+  <text class="crs-section-count" x="1870" y="519" text-anchor="end">12 cursos</text>
+  <text class="crs-code" x="1610" y="533">DIS8620</text><text class="crs-name" x="1670" y="533">Taller Local: Diseño de Objetos</text>
+  <text class="crs-code" x="1610" y="546">DIS8622</text><text class="crs-name" x="1670" y="546">Taller Editorial Publicaciones</text>
+  <text class="crs-code" x="1610" y="559">DIS8626</text><text class="crs-name" x="1670" y="559">Taller Productos Sostenibles</text>
+  <text class="crs-code" x="1610" y="572">DIS8628</text><text class="crs-name" x="1670" y="572">Taller Objetos y Espacios Museo.</text>
+  <text class="crs-code" x="1610" y="585">DIS8630</text><text class="crs-name" x="1670" y="585">Taller de Indumentaria</text>
+  <text class="crs-code" x="1610" y="598">DIS8634</text><text class="crs-name" x="1670" y="598">Taller Branding · Productos</text>
+  <text class="crs-code" x="1610" y="611">DIS8640</text><text class="crs-name" x="1670" y="611">Taller Invitado 1</text>
+  <text class="crs-code" x="1610" y="624">DIS8643</text><text class="crs-name" x="1670" y="624">Taller Investigación Material</text>
+  <text class="crs-code" x="1610" y="637">DIS8644</text><text class="crs-name" x="1670" y="637">Taller Máq. Electrónicas</text>
+  <text class="crs-code" x="1610" y="650">DIS8651</text><text class="crs-name" x="1670" y="650">Taller Interdis. · Aplicado</text>
+  <text class="crs-code" x="1610" y="663">DIS8652</text><text class="crs-name" x="1670" y="663">Taller Vis. Exp. de Datos</text>
+  <text class="crs-code" x="1610" y="676">FAD1018</text><text class="crs-name" x="1670" y="676">Taller Internacional Europa</text>
+
+  <!-- ── PROFUNDIZACIÓN · DIS90XX + FAD9100 + PRI0001 (15 cursos) ── -->
+  <line class="crs-divider" x1="1610" y1="685" x2="1870" y2="685"/>
+  <text class="crs-section" x="1610" y="691">Profundización</text>
+  <text class="crs-section-count" x="1870" y="691" text-anchor="end">15 cursos</text>
+  <text class="crs-code" x="1610" y="705">DIS9025</text><text class="crs-name" x="1670" y="705">Diseño Escénico</text>
+  <text class="crs-code" x="1610" y="718">DIS9032</text><text class="crs-name" x="1670" y="718">Intro. a la Ciencia Biomaterial</text>
+  <text class="crs-code" x="1610" y="731">DIS9033</text><text class="crs-name" x="1670" y="731">Narrativas Visuales e IA</text>
+  <text class="crs-code" x="1610" y="744">DIS9037</text><text class="crs-name" x="1670" y="744">Animación Digital Experimental</text>
+  <text class="crs-code" x="1610" y="757">DIS9039</text><text class="crs-name" x="1670" y="757">Fabricación Digital Avanzada</text>
+  <text class="crs-code" x="1610" y="770">DIS9040</text><text class="crs-name" x="1670" y="770">Color · Aplicación en Diseño</text>
+  <text class="crs-code" x="1610" y="783">DIS9044</text><text class="crs-name" x="1670" y="783">Publicación Editorial · Libro Artista</text>
+  <text class="crs-code" x="1610" y="796">DIS9052</text><text class="crs-name" x="1670" y="796">Diseño de Información</text>
+  <text class="crs-code" x="1610" y="809">DIS9075</text><text class="crs-name" x="1670" y="809">Experimentación · Industria Nac.</text>
+  <text class="crs-code" x="1610" y="822">DIS9078</text><text class="crs-name" x="1670" y="822">Patrones · Transformación y Exp.</text>
+  <text class="crs-code" x="1610" y="835">DIS9079</text><text class="crs-name" x="1670" y="835">Interacciones Inalámbricas</text>
+  <text class="crs-code" x="1610" y="848">DIS9080</text><text class="crs-name" x="1670" y="848">Cerámica Experimental</text>
+  <text class="crs-code" x="1610" y="861">DIS9081</text><text class="crs-name" x="1670" y="861">Diseño Textil de Punto</text>
+  <text class="crs-code" x="1610" y="874">FAD9100</text><text class="crs-name" x="1670" y="874">Práctica Electiva</text>
+  <text class="crs-code" x="1610" y="887">PRI0001</text><text class="crs-name" x="1670" y="887">Práctica Electiva · LID</text>
+
+  <!-- ── ESPECIALIZACIÓN · DIS89XX (9 cursos) ── -->
+  <line class="crs-divider" x1="1610" y1="896" x2="1870" y2="896"/>
+  <text class="crs-section" x="1610" y="902">Especialización</text>
+  <text class="crs-section-count" x="1870" y="902" text-anchor="end">9 cursos</text>
+  <text class="crs-code" x="1610" y="916">DIS8900</text><text class="crs-name" x="1670" y="916">Visualización de Datos</text>
+  <text class="crs-code" x="1610" y="929">DIS8910</text><text class="crs-name" x="1670" y="929">Escenarios Futuros · Innovación</text>
+  <text class="crs-code" x="1610" y="942">DIS8925</text><text class="crs-name" x="1670" y="942">Formulación de Proyectos</text>
+  <text class="crs-code" x="1610" y="955">DIS8940</text><text class="crs-name" x="1670" y="955">Pedagogías y Diseño</text>
+  <text class="crs-code" x="1610" y="968">DIS8946</text><text class="crs-name" x="1670" y="968">Textil como Sistema Discursivo</text>
+  <text class="crs-code" x="1610" y="981">DIS8947</text><text class="crs-name" x="1670" y="981">Narrativas · Sist. Editoriales</text>
+  <text class="crs-code" x="1610" y="994">DIS8948</text><text class="crs-name" x="1670" y="994">Interacciones Digitales</text>
+  <text class="crs-code" x="1610" y="1007">DIS8949</text><text class="crs-name" x="1670" y="1007">Intro. al Diseño de Servicios</text>
+  <text class="crs-code" x="1610" y="1020">DIS8970</text><text class="crs-name" x="1670" y="1020">Diseño y Neurociencia Humana</text>
+
+  <!-- Polígono de texto superior (header): barra horizontal.
+       Vértices: (420,60) → (1380,60) → (1380,150) → (420,150). -->
   <polygon points="420,60 1380,60 1380,150 420,150"
            fill="#000"/>
   <polygon points="420,60 1380,60 1380,150 420,150"
@@ -1091,13 +933,13 @@
            stroke-linecap="square"
            pointer-events="none"/>
 
-  <!~~ ════════════════════════════════════════════
+  <!-- ════════════════════════════════════════════
        Header de convenios · 8 columnas × 2 filas (16 convenios)
        Polígono 960 × 90 · columna 120 px · fila 45 px
        Acrónimo NectoMono 10px · institución WorkSans 6px
-       ════════════════════════════════════════════ ~~>
+       ════════════════════════════════════════════ -->
 
-  <!~~ 7 dividers verticales entre las 8 columnas ~~>
+  <!-- 7 dividers verticales entre las 8 columnas -->
   <line class="men-divider" x1="540"  y1="68" x2="540"  y2="142"/>
   <line class="men-divider" x1="660"  y1="68" x2="660"  y2="142"/>
   <line class="men-divider" x1="780"  y1="68" x2="780"  y2="142"/>
@@ -1106,10 +948,10 @@
   <line class="men-divider" x1="1140" y1="68" x2="1140" y2="142"/>
   <line class="men-divider" x1="1260" y1="68" x2="1260" y2="142"/>
 
-  <!~~ Divider horizontal entre fila superior e inferior ~~>
+  <!-- Divider horizontal entre fila superior e inferior -->
   <line class="men-divider" x1="428" y1="105" x2="1372" y2="105"/>
 
-  <!~~ Fila superior · convenios 1–8 (acro y=80 · name y=92) ~~>
+  <!-- Fila superior · convenios 1–8 (acro y=80 · name y=92) -->
   <text class="cnvh-acro" x="480"  y="80">MSSA</text>
   <text class="cnvh-name" x="480"  y="92">Museo Solidaridad S. Allende</text>
 
@@ -1134,7 +976,7 @@
   <text class="cnvh-acro" x="1320" y="80">ATQN</text>
   <text class="cnvh-name" x="1320" y="92">Museo Artequin</text>
 
-  <!~~ Fila inferior · convenios 9–16 (acro y=125 · name y=137) ~~>
+  <!-- Fila inferior · convenios 9–16 (acro y=125 · name y=137) -->
   <text class="cnvh-acro" x="480"  y="125">EFE</text>
   <text class="cnvh-name" x="480"  y="137">Ferrocarriles del Estado</text>
 
@@ -1158,25 +1000,22 @@
 
   <text class="cnvh-acro" x="1320" y="125">CROX</text>
   <text class="cnvh-name" x="1320" y="137">Galería Isabel Croxatto</text>
-  ▲ MOBILE · fin header de convenios -->
 
 
 
-  <!-- ▼ MOBILE · comentado: lista de proyectos
-       (para restaurar: quitar este comentario y volver a convertir los comentarios internos con ~~ en comentarios HTML normales)
-  <!~~ ════════════════════════════════════════════
+  <!-- ════════════════════════════════════════════
        Lista de proyectos (polígono 360×960 rectangular) con secciones
        18 entradas en 3 categorías: Editorial · Exhibición · Taller
        Slot 2-líneas: 55 px · slot 1-línea: 38 px · dy=16
        Buffer 12 px arriba y ~10 px abajo para no tocar bordes
-       ════════════════════════════════════════════ ~~>
+       ════════════════════════════════════════════ -->
 
-  <!~~ ── EDITORIAL · PUBLICACIÓN (3 proyectos) ── ~~>
+  <!-- ── EDITORIAL · PUBLICACIÓN (3 proyectos) ── -->
   <line class="proj-divider" x1="50" y1="72" x2="370" y2="72"/>
   <text class="proj-section" x="50" y="80">Editorial · Publicación</text>
   <text class="proj-section-count" x="370" y="80" text-anchor="end">3 proyectos</text>
 
-  <!~~ 01 ~~>
+  <!-- 01 -->
   <text class="proj-num" x="50" y="94">01</text>
   <text class="proj-name" x="50" y="110">
     <tspan x="50" dy="0">HDGCH · Historia del Diseño</tspan>
@@ -1184,7 +1023,7 @@
   </text>
   <text class="proj-info" x="50" y="138">Publicación · Evento — 2025</text>
 
-  <!~~ 02 ~~>
+  <!-- 02 -->
   <text class="proj-num" x="50" y="149">02</text>
   <text class="proj-name" x="50" y="165">
     <tspan x="50" dy="0">Revista 180 N°56 –</tspan>
@@ -1192,22 +1031,22 @@
   </text>
   <text class="proj-info" x="50" y="193">Publicación académica — 2026</text>
 
-  <!~~ 03 ~~>
+  <!-- 03 -->
   <text class="proj-num" x="50" y="204">03</text>
   <text class="proj-name" x="50" y="220">Revista zer081</text>
   <text class="proj-info" x="50" y="232">Publicación · Editorial — 2025</text>
 
-  <!~~ ── EXHIBICIÓN · MUESTRA (5 proyectos) ── ~~>
+  <!-- ── EXHIBICIÓN · MUESTRA (5 proyectos) ── -->
   <line class="proj-divider" x1="50" y1="238" x2="370" y2="238"/>
   <text class="proj-section" x="50" y="246">Exhibición · Muestra</text>
   <text class="proj-section-count" x="370" y="246" text-anchor="end">5 proyectos</text>
 
-  <!~~ 04 ~~>
+  <!-- 04 -->
   <text class="proj-num" x="50" y="260">04</text>
   <text class="proj-name" x="50" y="276">Museo Futuro – Congreso Futuro</text>
   <text class="proj-info" x="50" y="288">Diseño Interacción · Exhibición — 2026</text>
 
-  <!~~ 05 ~~>
+  <!-- 05 -->
   <text class="proj-num" x="50" y="298">05</text>
   <text class="proj-name" x="50" y="314">
     <tspan x="50" dy="0">Muestra Final Talleres de</tspan>
@@ -1215,7 +1054,7 @@
   </text>
   <text class="proj-info" x="50" y="342">Diseño Textil · Muestra — 2025</text>
 
-  <!~~ 06 ~~>
+  <!-- 06 -->
   <text class="proj-num" x="50" y="353">06</text>
   <text class="proj-name" x="50" y="369">
     <tspan x="50" dy="0">Discusiones Contemporáneas del Diseño –</tspan>
@@ -1223,7 +1062,7 @@
   </text>
   <text class="proj-info" x="50" y="397">Exhibición · 30 aniversario — 2025</text>
 
-  <!~~ 07 ~~>
+  <!-- 07 -->
   <text class="proj-num" x="50" y="408">07</text>
   <text class="proj-name" x="50" y="424">
     <tspan x="50" dy="0">Multiplicar las Voces – Museo</tspan>
@@ -1231,17 +1070,17 @@
   </text>
   <text class="proj-info" x="50" y="452">Diseño · Exhibición pública — 2025</text>
 
-  <!~~ 08 ~~>
+  <!-- 08 -->
   <text class="proj-num" x="50" y="463">08</text>
   <text class="proj-name" x="50" y="479">Derechos en Juego</text>
   <text class="proj-info" x="50" y="491">Diseño · Intervención pública — 2025</text>
 
-  <!~~ ── TALLER · WORKSHOP · ENCARGO (10 proyectos) ── ~~>
+  <!-- ── TALLER · WORKSHOP · ENCARGO (10 proyectos) ── -->
   <line class="proj-divider" x1="50" y1="497" x2="370" y2="497"/>
   <text class="proj-section" x="50" y="505">Taller · Workshop · Encargo</text>
   <text class="proj-section-count" x="370" y="505" text-anchor="end">10 proyectos</text>
 
-  <!~~ 09 ~~>
+  <!-- 09 -->
   <text class="proj-num" x="50" y="519">09</text>
   <text class="proj-name" x="50" y="535">
     <tspan x="50" dy="0">Laboratorio FaAAD – Santiago</tspan>
@@ -1249,7 +1088,7 @@
   </text>
   <text class="proj-info" x="50" y="563">Taller · Investigación urbana — 2025</text>
 
-  <!~~ 10 ~~>
+  <!-- 10 -->
   <text class="proj-num" x="50" y="574">10</text>
   <text class="proj-name" x="50" y="590">
     <tspan x="50" dy="0">Sala de Literatura Infantil</tspan>
@@ -1257,7 +1096,7 @@
   </text>
   <text class="proj-info" x="50" y="618">Diseño Gráfico · Encargo institucional — 2025</text>
 
-  <!~~ 11 ~~>
+  <!-- 11 -->
   <text class="proj-num" x="50" y="629">11</text>
   <text class="proj-name" x="50" y="645">
     <tspan x="50" dy="0">Taller Internacional FAAD –</tspan>
@@ -1265,12 +1104,12 @@
   </text>
   <text class="proj-info" x="50" y="673">Taller Internacional — 2025</text>
 
-  <!~~ 12 ~~>
+  <!-- 12 -->
   <text class="proj-num" x="50" y="684">12</text>
   <text class="proj-name" x="50" y="700">Workshop Comic Sans Magazine</text>
   <text class="proj-info" x="50" y="712">Workshop · Diseño Gráfico — 2025</text>
 
-  <!~~ 13 ~~>
+  <!-- 13 -->
   <text class="proj-num" x="50" y="722">13</text>
   <text class="proj-name" x="50" y="738">
     <tspan x="50" dy="0">Taller Máquinas Electrónicas –</tspan>
@@ -1278,7 +1117,7 @@
   </text>
   <text class="proj-info" x="50" y="766">Taller técnico · Interacción — 2025-2026</text>
 
-  <!~~ 14 ~~>
+  <!-- 14 -->
   <text class="proj-num" x="50" y="777">14</text>
   <text class="proj-name" x="50" y="793">
     <tspan x="50" dy="0">Examen Taller Colectivo · Aves</tspan>
@@ -1286,12 +1125,12 @@
   </text>
   <text class="proj-info" x="50" y="821">Diseño Industrial · Encargo — 2025</text>
 
-  <!~~ 15 ~~>
+  <!-- 15 -->
   <text class="proj-num" x="50" y="832">15</text>
   <text class="proj-name" x="50" y="848">Processing Community Day 2026</text>
   <text class="proj-info" x="50" y="860">Convocatoria · Evento — 2026</text>
 
-  <!~~ 16 ~~>
+  <!-- 16 -->
   <text class="proj-num" x="50" y="870">16</text>
   <text class="proj-name" x="50" y="886">
     <tspan x="50" dy="0">Taller de Branding ·</tspan>
@@ -1299,7 +1138,7 @@
   </text>
   <text class="proj-info" x="50" y="914">Taller · Vínculo institucional — 2025</text>
 
-  <!~~ 17 ~~>
+  <!-- 17 -->
   <text class="proj-num" x="50" y="925">17</text>
   <text class="proj-name" x="50" y="941">
     <tspan x="50" dy="0">Máquinas Percutoras ·</tspan>
@@ -1307,197 +1146,282 @@
   </text>
   <text class="proj-info" x="50" y="969">Diseño · Performance — 2025</text>
 
-  <!~~ 18 ~~>
+  <!-- 18 -->
   <text class="proj-num" x="50" y="980">18</text>
   <text class="proj-name" x="50" y="996">Primera Entrega Taller Bancas</text>
   <text class="proj-info" x="50" y="1008">Taller · Diseño Industrial — 2025</text>
-  ▲ MOBILE · fin lista de proyectos -->
 
-  <!-- ════════════════════════════════════════════
-       MOBILE · layout vertical · viewBox 380 × 1070
-       Orden de arriba a abajo: VCM + satélites → 4 menciones (2×2)
-       con sus labs → ciclos (escalera) → Dirección → soporte.
-       ════════════════════════════════════════════ -->
-
-  <!-- Sección punteada exterior · encierra menciones, ciclos y soporte -->
-  <polygon points="8,208 372,208 372,1050 8,1050" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="3 3" stroke-linecap="square" pointer-events="none"/>
+  <!-- Sección punteada (rectángulo):
+       (420,180) → (1560,180) → (1560,840) → (420,840) -->
+  <polygon points="420,180 1560,180 1560,840 420,840"
+           fill="none"
+           stroke="#ffffff"
+           stroke-opacity="0.4"
+           stroke-width="1"
+           stroke-dasharray="3 3"
+           stroke-linecap="square"
+           pointer-events="none"/>
 
   <!-- Recuadro punteado que encierra DIR + CI + CL + CP + TE -->
-  <polygon points="15,600 365,600 365,965 15,965" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="3 3" stroke-linecap="square" pointer-events="none"/>
+  <polygon points="540,420 1440,420 1440,780 540,780"
+           fill="none"
+           stroke="#ffffff"
+           stroke-opacity="0.4"
+           stroke-width="1"
+           stroke-dasharray="3 3"
+           stroke-linecap="square"
+           pointer-events="none"/>
 
-  <!-- Polígono punteado escalonado · CI / CL / CP / TE -->
-  <polygon points="60,730 60,680 240,680 240,630 330,630 330,935 60,935" fill="none" stroke="#ffffff" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="3 3" stroke-linecap="square" pointer-events="none"/>
+  <!-- Polígono punteado escalonado · CI / CL / CP / TE (escalado linearmente) -->
+  <polygon points="704,600 704,549 987,546 1113,549 1113,497 1440,497 1440,677 704,677"
+           fill="none"
+           stroke="#ffffff"
+           stroke-opacity="0.4"
+           stroke-width="1"
+           stroke-dasharray="3 3"
+           stroke-linecap="square"
+           pointer-events="none"/>
 
-  <!-- ▼ MOBILE · comentado: indicador de dimensiones (esquinas)
-       (para restaurar: quitar este comentario y volver a convertir los comentarios internos con ~~ en comentarios HTML normales)
-  <!~~ Indicador de dimensiones (esquinas) ~~>
+
+  <!-- Indicador de dimensiones (esquinas) -->
   <g font-family="'Courier New', monospace" font-size="11" fill="#ffffff" fill-opacity="1">
     <text x="14" y="20">0,0</text>
     <text x="1856" y="20" text-anchor="end">1920,0</text>
     <text x="14" y="1070">0,1080</text>
     <text x="1856" y="1070" text-anchor="end">1920,1080</text>
   </g>
-  ▲ MOBILE · fin indicador de dimensiones (esquinas) -->
 
   <!-- ════════════════════════════════════════════
-       Nodo dirección — centrado en (190, 838)
+       Nodo dirección — centrado en (1173, 663)
        3 filas: DIRECCIÓN · SECRETARÍA ACADÉMICA · SECRETARÍA ESTUDIANTIL
        ════════════════════════════════════════════ -->
   <g id="node-dir">
-    <rect x="80" y="790" width="220" height="96" rx="10" ry="10"
+    <!-- Frame exterior · borde punteado igual a los cuadros delimitadores -->
+    <rect x="1063" y="615" width="220" height="96" rx="10" ry="10"
           fill="#000" stroke="#ffffff" stroke-opacity="0.4"
           stroke-width="1" stroke-dasharray="3 3" stroke-linecap="square"/>
-    <rect x="83" y="793" width="214" height="29" rx="8" ry="8" fill="#ffffff"/>
-    <text x="190" y="807.5"
+
+    <!-- Fila 1: DIRECCIÓN (fondo blanco, texto negro) -->
+    <rect x="1066" y="618" width="214" height="29" rx="8" ry="8"
+          fill="#ffffff"/>
+    <text x="1173" y="632.5"
           font-family="'NectoMono', 'Courier New', monospace"
-          font-size="13" font-weight="700" fill="#000" letter-spacing="2"
-          text-anchor="middle" dominant-baseline="central">DIRECCIÓN</text>
-    <text x="190" y="838"
+          font-size="13" font-weight="700"
+          fill="#000"
+          letter-spacing="2"
+          text-anchor="middle"
+          dominant-baseline="central">DIRECCIÓN</text>
+
+    <!-- Fila 2: SECRETARÍA ACADÉMICA -->
+    <text x="1173" y="663"
           font-family="'NectoMono', 'Courier New', monospace"
-          font-size="9.5" font-weight="400" fill="#ffffff" letter-spacing="1.5"
-          text-anchor="middle" dominant-baseline="central">SECRETARÍA ACADÉMICA</text>
-    <line x1="80" y1="854" x2="300" y2="854"
+          font-size="9.5" font-weight="400"
+          fill="#ffffff"
+          letter-spacing="1.5"
+          text-anchor="middle"
+          dominant-baseline="central">SECRETARÍA ACADÉMICA</text>
+
+    <!-- Divider entre SA y SE -->
+    <line x1="1063" y1="679" x2="1283" y2="679"
           stroke="#ffffff" stroke-opacity="0.4" stroke-width="0.6"/>
-    <text x="190" y="870"
+
+    <!-- Fila 3: SECRETARÍA ESTUDIANTIL -->
+    <text x="1173" y="695"
           font-family="'NectoMono', 'Courier New', monospace"
-          font-size="9.5" font-weight="400" fill="#ffffff" letter-spacing="1.5"
-          text-anchor="middle" dominant-baseline="central">SECRETARÍA ESTUDIANTIL</text>
+          font-size="9.5" font-weight="400"
+          fill="#ffffff"
+          letter-spacing="1.5"
+          text-anchor="middle"
+          dominant-baseline="central">SECRETARÍA ESTUDIANTIL</text>
   </g>
 
   <!-- ════════════════════════════════════════════
        Aristas CL → 4 menciones
-       Columna vertebral en x=190 (pasillo entre columnas) · ramas a
-       y=350 (fila superior) y y=520 (fila inferior) · esquinas r=12
+       Endpoints calculados como rect-exit en la dirección
+       centro→centro: nacen exactamente del borde de cada pill
+       (no del centro), evitando el "atravesar" la cápsula.
        ════════════════════════════════════════════ -->
-  <path class="edge-mention" data-mention="grafico"     d="M 190 666 L 190 362 Q 190 350 178 350 L 112 350 Q 100 350 100 338 L 100 316"/>
-  <path class="edge-mention" data-mention="industrial"  d="M 190 666 L 190 362 Q 190 350 202 350 L 268 350 Q 280 350 280 338 L 280 316"/>
-  <path class="edge-mention" data-mention="textil"      d="M 190 666 L 190 532 Q 190 520 178 520 L 112 520 Q 100 520 100 508 L 100 486"/>
-  <path class="edge-mention" data-mention="interaccion" d="M 190 666 L 190 532 Q 190 520 202 520 L 268 520 Q 280 520 280 508 L 280 486"/>
+  <!-- Routing ortogonal CL (991, 535) → menciones · trunk a y=390 entre (600,390) y (1200,390) (r=12) -->
+  <path class="edge-mention" data-mention="grafico"     d="M 991 535 L 991 402 Q 991 390 979 390 L 612 390 Q 600 390 600 378 L 600 336"/>
+  <path class="edge-mention" data-mention="industrial"  d="M 991 535 L 991 402 Q 991 390 979 390 L 812 390 Q 800 390 800 378 L 800 308"/>
+  <!-- TEXTIL casi vertical (CL_x=991 ≈ TEXTIL_x=1000): ruta directa con corner pequeño r=4 -->
+  <path class="edge-mention" data-mention="textil"      d="M 991 535 L 991 284 Q 991 280 995 280 L 1000 280"/>
+  <path class="edge-mention" data-mention="interaccion" d="M 991 535 L 991 402 Q 991 390 1003 390 L 1188 390 Q 1200 390 1200 378 L 1200 252"/>
 
   <!-- ════════════════════════════════════════════
-       4 menciones (n-open) · grilla 2×2
-       Centros: (100,300) · (280,300) · (100,470) · (280,470)
+       4 menciones — sólo stroke blanco (n-open)
+       Centros: (600,320) · (800,292) · (1000,264) · (1200,236)
+       Δy=28 (mantiene ascenso) · GRÁFICO bottom=336 → 24 px de
+       holgura al recuadro de ciclos · INTERACCIÓN top=220 →
+       40 px al bounding box exterior.
        ════════════════════════════════════════════ -->
   <g class="n-open mention-trigger" data-mention="grafico">
-    <rect x="25" y="284" width="150" height="32" rx="8" ry="8"/>
-    <text class="caps-name" x="100" y="300">GRÁFICO</text>
+    <rect x="525" y="304" width="150" height="32" rx="8" ry="8"/>
+    <text class="caps-name" x="600" y="320">GRÁFICO</text>
   </g>
   <g class="n-open mention-trigger" data-mention="industrial">
-    <rect x="205" y="284" width="150" height="32" rx="8" ry="8"/>
-    <text class="caps-name" x="280" y="300">INDUSTRIAL</text>
+    <rect x="725" y="276" width="150" height="32" rx="8" ry="8"/>
+    <text class="caps-name" x="800" y="292">INDUSTRIAL</text>
   </g>
   <g class="n-open mention-trigger" data-mention="textil">
-    <rect x="25" y="454" width="150" height="32" rx="8" ry="8"/>
-    <text class="caps-name" x="100" y="470">TEXTIL</text>
+    <rect x="925" y="248" width="150" height="32" rx="8" ry="8"/>
+    <text class="caps-name" x="1000" y="264">TEXTIL</text>
   </g>
   <g class="n-open mention-trigger" data-mention="interaccion">
-    <rect x="205" y="454" width="150" height="32" rx="8" ry="8"/>
-    <text class="caps-name" x="280" y="470">INTERACCIÓN</text>
+    <rect x="1125" y="220" width="150" height="32" rx="8" ry="8"/>
+    <text class="caps-name" x="1200" y="236">INTERACCIÓN</text>
   </g>
 
-  <!-- Aristas mención → laboratorios · L-shape r=8 (par mirror o vertical) -->
-  <path class="edge-lab" data-mention="grafico"     d="M 100 284 L 100 247 Q 100 239 92 239 L 45 239"/>
-  <path class="edge-lab" data-mention="grafico"     d="M 100 284 L 100 247 Q 100 239 108 239 L 155 239"/>
-  <path class="edge-lab" data-mention="industrial"  d="M 280 284 L 280 247 Q 280 239 272 239 L 225 239"/>
-  <path class="edge-lab" data-mention="industrial"  d="M 280 284 L 280 247 Q 280 239 288 239 L 335 239"/>
-  <path class="edge-lab" data-mention="textil"      d="M 100 454 L 100 441"/>
-  <path class="edge-lab" data-mention="interaccion" d="M 280 454 L 280 441"/>
+  <!-- ════════════════════════════════════════════
+       Aristas mención → laboratorios
+       Layout simétrico: cuando hay 2 labs, se ubican como
+       par mirror (uno a la izq, otro a la der, mismo ángulo).
+       Cuando hay 1 lab, sube vertical (alineación PD).
+       Offset standard: (±60, -70) → ángulo ≈ 40.6° del eje Y.
+       ════════════════════════════════════════════ -->
+  <!-- GR (600,320) → LAB360 ⬉ izq · OTF ⬈ der -->
+  <!-- GR (600, 304_top) → LAB360 (540, 259) y OTF (660, 259) — L-shape con r=8 -->
+  <path class="edge-lab" data-mention="grafico"     d="M 600 304 L 600 267 Q 600 259 592 259 L 540 259"/>
+  <path class="edge-lab" data-mention="grafico"     d="M 600 304 L 600 267 Q 600 259 608 259 L 660 259"/>
+  <!-- IN (800,292) → LAMP ⬉ izq · PD ⬈ der -->
+  <!-- IN (800, 276_top) → LAMP (740, 231) y PD (860, 231) — L-shape con r=8 -->
+  <path class="edge-lab" data-mention="industrial"  d="M 800 276 L 800 239 Q 800 231 792 231 L 740 231"/>
+  <path class="edge-lab" data-mention="industrial"  d="M 800 276 L 800 239 Q 800 231 808 231 L 860 231"/>
+  <!-- TX (1000,264) → LT ⬆ vertical -->
+  <path class="edge-lab" data-mention="textil"      d="M 1000 248 L 1000 235"/>
+  <!-- DI (1200,236) → LID ⬆ vertical -->
+  <path class="edge-lab" data-mention="interaccion" d="M 1200 220 L 1200 209"/>
 
-  <!-- Laboratorios — pills 50×18 -->
+  <!-- ════════════════════════════════════════════
+       Laboratorios — pills 50×18, distribución simétrica
+       sobre cada mención.
+       ════════════════════════════════════════════ -->
+  <!-- GR — LAB360 (izq) y OTF (der) -->
   <g class="n-open" data-mention="grafico">
-    <rect x="20" y="221" width="50" height="18" rx="4" ry="4"/>
-    <text class="caps-lab" x="45" y="230">LAB360</text>
+    <rect x="515" y="241" width="50" height="18" rx="4" ry="4"/>
+    <text class="caps-lab" x="540" y="250">LAB360</text>
   </g>
   <g class="n-open" data-mention="grafico">
-    <rect x="130" y="221" width="50" height="18" rx="4" ry="4"/>
-    <text class="caps-lab" x="155" y="230">OTF</text>
+    <rect x="635" y="241" width="50" height="18" rx="4" ry="4"/>
+    <text class="caps-lab" x="660" y="250">OTF</text>
+  </g>
+
+  <!-- IN — LAMP (izq) y PD (der) -->
+  <g class="n-open" data-mention="industrial">
+    <rect x="715" y="213" width="50" height="18" rx="4" ry="4"/>
+    <text class="caps-lab" x="740" y="222">LAMP</text>
   </g>
   <g class="n-open" data-mention="industrial">
-    <rect x="200" y="221" width="50" height="18" rx="4" ry="4"/>
-    <text class="caps-lab" x="225" y="230">LAMP</text>
+    <rect x="835" y="213" width="50" height="18" rx="4" ry="4"/>
+    <text class="caps-lab" x="860" y="222">PD</text>
   </g>
-  <g class="n-open" data-mention="industrial">
-    <rect x="310" y="221" width="50" height="18" rx="4" ry="4"/>
-    <text class="caps-lab" x="335" y="230">PD</text>
-  </g>
+
+  <!-- TX — LT (vertical sobre TEXTIL) -->
   <g class="n-open" data-mention="textil">
-    <rect x="75" y="423" width="50" height="18" rx="4" ry="4"/>
-    <text class="caps-lab" x="100" y="432">LT</text>
+    <rect x="975" y="217" width="50" height="18" rx="4" ry="4"/>
+    <text class="caps-lab" x="1000" y="226">LT</text>
   </g>
+
+  <!-- DI — LID (vertical sobre INTERACCIÓN) -->
   <g class="n-open" data-mention="interaccion">
-    <rect x="255" y="423" width="50" height="18" rx="4" ry="4"/>
-    <text class="caps-lab" x="280" y="432">LID</text>
+    <rect x="1175" y="191" width="50" height="18" rx="4" ry="4"/>
+    <text class="caps-lab" x="1200" y="200">LID</text>
   </g>
 
   <!-- ════════════════════════════════════════════
-       Ciclos en escalera descendente: CP (der) → CL (centro) → CI (izq)
+       Cápsulas Ciclo Inicial / Licenciatura / Profesional
        ════════════════════════════════════════════ -->
+  <!-- CI · Ciclo Inicial · centro (717, 603) -->
   <g class="n-filled">
-    <rect x="25" y="716" width="130" height="28" rx="8" ry="8"/>
-    <text class="caps-name" x="90" y="730">CICLO INICIAL</text>
+    <rect x="652" y="589" width="130" height="28" rx="8" ry="8"/>
+    <text class="caps-name" x="717" y="603">CICLO INICIAL</text>
   </g>
+
+  <!-- CL · Ciclo Licenciatura · centro (991, 549) -->
   <g class="n-filled">
-    <rect x="125" y="666" width="130" height="28" rx="8" ry="8"/>
-    <text class="caps-name" x="190" y="680">CICLO LICENCIATURA</text>
+    <rect x="926" y="535" width="130" height="28" rx="8" ry="8"/>
+    <text class="caps-name" x="991" y="549">CICLO LICENCIATURA</text>
   </g>
+
+  <!-- CP · Ciclo Profesional · centro (1263, 497) -->
   <g class="n-filled">
-    <rect x="225" y="616" width="130" height="28" rx="8" ry="8"/>
-    <text class="caps-name" x="290" y="630">CICLO PROFESIONAL</text>
+    <rect x="1198" y="483" width="130" height="28" rx="8" ry="8"/>
+    <text class="caps-name" x="1263" y="497">CICLO PROFESIONAL</text>
   </g>
 
   <!-- ════════════════════════════════════════════
-       Nodos de soporte
+       Nodos de soporte (n-filled — blanco)
        ════════════════════════════════════════════ -->
+  <!-- MC · Mejora Continua · centro (540, 540) -->
   <g class="n-filled">
-    <rect x="35" y="996" width="130" height="28" rx="8" ry="8"/>
-    <text class="caps-name" x="100" y="1010">MEJORA CONTINUA</text>
+    <rect x="475" y="526" width="130" height="28" rx="8" ry="8"/>
+    <text class="caps-name" x="540" y="540">MEJORA CONTINUA</text>
   </g>
+
+  <!-- TE · Teoría · centro (1440, 677) -->
   <g class="n-filled">
-    <rect x="250" y="921" width="100" height="28" rx="8" ry="8"/>
-    <text class="caps-name" x="300" y="935">TEORÍA</text>
+    <rect x="1390" y="663" width="100" height="28" rx="8" ry="8"/>
+    <text class="caps-name" x="1440" y="677">TEORÍA</text>
   </g>
+
+  <!-- CE · Centro Editorial · centro (1320, 420) · estilo mención (n-open) -->
   <g class="n-open">
-    <rect x="215" y="554" width="150" height="32" rx="8" ry="8"/>
-    <text class="caps-name" x="290" y="570">CENTRO EDITORIAL</text>
+    <rect x="1245" y="404" width="150" height="32" rx="8" ry="8"/>
+    <text class="caps-name" x="1320" y="420">CENTRO EDITORIAL</text>
   </g>
+
+  <!-- AA · Apoyo al Aprendizaje · centro (707, 780) -->
   <g class="n-filled">
-    <rect x="183" y="996" width="174" height="28" rx="8" ry="8"/>
-    <text class="caps-name" x="270" y="1010">APOYO AL APRENDIZAJE</text>
+    <rect x="620" y="766" width="174" height="28" rx="8" ry="8"/>
+    <text class="caps-name" x="707" y="780">APOYO AL APRENDIZAJE</text>
+  </g>
+
+  <!-- VCM · Vinculación con el Medio · centro (1560, 180) -->
+  <g class="n-filled">
+    <rect x="1460" y="166" width="200" height="28" rx="8" ry="8"/>
+    <text class="caps-name" x="1560" y="180">VINCULACIÓN CON EL MEDIO</text>
   </g>
 
   <!-- ════════════════════════════════════════════
-       Vinculación con el Medio (arriba) + 5 satélites
-       COM · ADM arriba · LINC · INT a los lados · EXT abajo
+       Departamentos en órbita elíptica alrededor de VCM
+       Eje a=130 (horizontal) · b=120 (vertical) — ajustado
+       para acortar líneas y mantener clearance al rect superior.
+       Ángulos: 30° · 102° · 174° · 246° · 318° (offset 30°).
+       Ningún pill toca los bordes del recuadro grande.
        ════════════════════════════════════════════ -->
-  <path class="edge-lab" d="M 190 70 L 190 48 Q 190 40 182 40 L 100 40"/>    <!-- → COM  -->
-  <path class="edge-lab" d="M 190 70 L 190 48 Q 190 40 198 40 L 280 40"/>    <!-- → ADM  -->
-  <path class="edge-lab" d="M 190 98 L 190 114 Q 190 122 182 122 L 100 122"/> <!-- → LINC -->
-  <path class="edge-lab" d="M 190 98 L 190 114 Q 190 122 198 122 L 280 122"/> <!-- → INT  -->
-  <path class="edge-lab" d="M 190 98 L 190 160"/>                             <!-- → EXT  -->
+  <!-- Aristas VCM → satélites (rect-exit en bordes) -->
+  <!-- VCM (1560, 166/194 = top/bottom) → satélites · L-shape con r=8 (mismo patrón que el resto) -->
+  <path class="edge-lab" d="M 1560 166 L 1560 117 Q 1560 109 1552 109 L 1463 109"/> <!-- → COM  -->
+  <path class="edge-lab" d="M 1560 166 L 1560 117 Q 1560 109 1568 109 L 1657 109"/> <!-- → ADM  -->
+  <path class="edge-lab" d="M 1560 194 L 1560 223 Q 1560 231 1568 231 L 1673 231"/> <!-- → INT  -->
+  <path class="edge-lab" d="M 1560 194 L 1560 280 Q 1560 288 1552 288 L 1533 288"/> <!-- → EXT  -->
+  <path class="edge-lab" d="M 1560 194 L 1560 223 Q 1560 231 1552 231 L 1447 231"/> <!-- → LINC -->
 
-  <g class="n-filled">
-    <rect x="90" y="70" width="200" height="28" rx="8" ry="8"/>
-    <text class="caps-name" x="190" y="84">VINCULACIÓN CON EL MEDIO</text>
-  </g>
+
+  <!-- COM (mirror de ADM) -->
   <g class="n-open">
-    <rect x="75" y="22" width="50" height="18" rx="4" ry="4"/>
-    <text class="caps-lab" x="100" y="31">COM</text>
+    <rect x="1438" y="91" width="50" height="18" rx="4" ry="4"/>
+    <text class="caps-lab" x="1463" y="100">COM</text>
   </g>
+  <!-- ADM (318° · arriba-der) -->
   <g class="n-open">
-    <rect x="255" y="22" width="50" height="18" rx="4" ry="4"/>
-    <text class="caps-lab" x="280" y="31">ADM</text>
+    <rect x="1632" y="91" width="50" height="18" rx="4" ry="4"/>
+    <text class="caps-lab" x="1657" y="100">ADM</text>
   </g>
+  <!-- LINC (150° · mirror de INT) -->
   <g class="n-open">
-    <rect x="75" y="122" width="50" height="18" rx="4" ry="4"/>
-    <text class="caps-lab" x="100" y="131">LINC</text>
+    <rect x="1422" y="231" width="50" height="18" rx="4" ry="4"/>
+    <text class="caps-lab" x="1447" y="240">LINC</text>
   </g>
+  <!-- INT (30° · abajo-der) -->
   <g class="n-open">
-    <rect x="255" y="122" width="50" height="18" rx="4" ry="4"/>
-    <text class="caps-lab" x="280" y="131">INT</text>
+    <rect x="1648" y="231" width="50" height="18" rx="4" ry="4"/>
+    <text class="caps-lab" x="1673" y="240">INT</text>
   </g>
+  <!-- EXT (102° · abajo) -->
   <g class="n-open">
-    <rect x="165" y="160" width="50" height="18" rx="4" ry="4"/>
-    <text class="caps-lab" x="190" y="169">EXT</text>
+    <rect x="1508" y="288" width="50" height="18" rx="4" ry="4"/>
+    <text class="caps-lab" x="1533" y="297">EXT</text>
   </g>
 
   <!-- Highlight de la + activa (hover) -->
@@ -1550,51 +1474,7 @@
       </div>
     </div>
   </foreignObject>
-
-  <!-- Popup de detalle de curso · alto responsivo al contenido -->
-  <foreignObject id="curso-popup" x="0" y="0" width="300" height="500" style="display:none; overflow: visible;">
-    <div xmlns="http://www.w3.org/1999/xhtml" id="cp-card" class="crs-popup">
-      <img id="cp-img" class="crs-popup-img" src="" alt="" style="display:none;"/>
-      <div class="crs-popup-taller" id="cp-taller"></div>
-      <div class="crs-popup-curso" id="cp-curso"></div>
-      <div class="crs-popup-divider"></div>
-      <div class="crs-popup-section" id="cp-prof-section">
-        <div class="crs-popup-label">Docente</div>
-        <div class="crs-popup-value" id="cp-prof"></div>
-      </div>
-      <div class="crs-popup-section" id="cp-sec-section">
-        <div class="crs-popup-label">Sección</div>
-        <div class="crs-popup-value" id="cp-sec"></div>
-      </div>
-      <div class="crs-popup-section" id="cp-desc-section">
-        <div class="crs-popup-label">Descripción</div>
-        <div class="crs-popup-desc" id="cp-desc"></div>
-      </div>
-    </div>
-  </foreignObject>
 </svg>
-
-<!-- MOBILE · panel inferior con la ficha del docente (se abre al tocar un punto) -->
-<div id="dc-sheet" role="dialog" aria-modal="false" aria-labelledby="dcs-name" aria-hidden="true">
-  <div class="dcs-handle"></div>
-  <button class="dcs-close" id="dcs-close" aria-label="Cerrar">✕</button>
-  <div class="dcs-area" id="dcs-area"></div>
-  <div class="dcs-name" id="dcs-name"></div>
-  <div class="dcs-cargo" id="dcs-cargo"></div>
-  <div class="dcs-divider"></div>
-  <div class="dcs-section" id="dcs-pregrado-section">
-    <div class="dcs-label">Pregrado</div>
-    <div class="dcs-value" id="dcs-pregrado"></div>
-  </div>
-  <div class="dcs-section" id="dcs-postgrados-section">
-    <div class="dcs-label" id="dcs-postgrados-label">Postgrados</div>
-    <div class="dcs-value" id="dcs-postgrados"></div>
-  </div>
-  <div class="dcs-section" id="dcs-skills-section">
-    <div class="dcs-label">Áreas</div>
-    <div class="dcs-value" id="dcs-skills"></div>
-  </div>
-</div>
 
 <!-- Tooltip de coordenadas -->
 <div id="coord-tip"></div>
@@ -1606,151 +1486,6 @@
 <script>
 (function () {
   'use strict';
-
-  // ══════════════════════════════════════════════════
-  // Lista de cursos dinámica + popup de detalle
-  // ══════════════════════════════════════════════════
-  var IMGS_BASE = '../cursos/datos_catalogo/imagenes/';
-  var cursosData = [];
-
-  var CAT_ORDER = [
-    'Taller III',
-    'Talleres Verticales',
-    'Cursos de Profundización',
-    'Prácticas Electivas',
-    'Cursos de Especialización',
-    'Seminario de Título'
-  ];
-
-  function buildCourseList(cursos) {
-    var byCategory = {};
-    cursos.forEach(function (c) {
-      var cat = c.categoria || 'Otro';
-      if (!byCategory[cat]) byCategory[cat] = [];
-      byCategory[cat].push(c);
-    });
-
-    var listEl = document.getElementById('crs-list');
-    if (!listEl) return;
-    listEl.innerHTML = '';
-
-    var order = CAT_ORDER.filter(function (k) { return byCategory[k]; });
-    Object.keys(byCategory).forEach(function (k) {
-      if (order.indexOf(k) < 0) order.push(k);
-    });
-
-    order.forEach(function (cat) {
-      var items = byCategory[cat];
-      var block = document.createElement('div');
-      block.className = 'crs-cat-block';
-
-      var hr = document.createElement('hr');
-      hr.className = 'crs-cat-divider';
-      block.appendChild(hr);
-
-      var hdr = document.createElement('div');
-      hdr.className = 'crs-cat-header-row';
-      hdr.innerHTML =
-        '<span class="crs-cat-title">' + cat + '</span>' +
-        '<span class="crs-cat-count">' + items.length + ' curso' + (items.length !== 1 ? 's' : '') + '</span>';
-      block.appendChild(hdr);
-
-      items.forEach(function (c, idx) {
-        var row = document.createElement('div');
-        row.className = 'crs-row';
-        var code = c.codigo ? c.codigo.split(' ')[0] : ('p' + String(c.pagina).padStart(2, '0'));
-        var nombre = c.nombre_taller || c.nombre_curso || '—';
-        row.innerHTML =
-          '<span class="crs-row-code">' + code + '</span>' +
-          '<span class="crs-row-name">' + nombre + '</span>';
-        row.addEventListener('click', function (e) {
-          e.stopPropagation();
-          openCursoPopup(c, row);
-        });
-        block.appendChild(row);
-      });
-
-      listEl.appendChild(block);
-    });
-  }
-
-  // ── Popup de curso ──
-  var cursoPopup = document.getElementById('curso-popup');
-  var activeCursoRow = null;
-
-  function setCpSection(secId, valId, val) {
-    var sec = document.getElementById(secId);
-    var v   = document.getElementById(valId);
-    if (val && String(val).trim()) {
-      v.textContent = val;
-      if (sec) sec.style.display = '';
-    } else {
-      if (v) v.textContent = '';
-      if (sec) sec.style.display = 'none';
-    }
-  }
-
-  function openCursoPopup(c, rowEl) {
-    if (activeCursoRow) activeCursoRow.style.background = '';
-    activeCursoRow = rowEl;
-    rowEl.style.background = 'rgba(255,255,255,0.12)';
-
-    var img = document.getElementById('cp-img');
-    if (c.imagenes && c.imagenes.length) {
-      img.src = IMGS_BASE + c.imagenes[0];
-      img.style.display = 'block';
-    } else {
-      img.src = '';
-      img.style.display = 'none';
-    }
-
-    document.getElementById('cp-taller').textContent = c.nombre_taller || c.nombre_curso || '—';
-    document.getElementById('cp-curso').textContent  = c.nombre_curso || '';
-    setCpSection('cp-prof-section', 'cp-prof', c.profesores || '');
-    setCpSection('cp-sec-section',  'cp-sec',  c.seccion    || '');
-    setCpSection('cp-desc-section', 'cp-desc', c.descripcion || '');
-
-    // Posicionar popup: a la izquierda del panel de cursos (x=1590), centrado verticalmente
-    var W = 300;
-    var svgEl = document.querySelector('svg');
-    cursoPopup.setAttribute('width', W);
-    cursoPopup.setAttribute('height', 600);
-    cursoPopup.setAttribute('x', '-9999');
-    cursoPopup.setAttribute('y', '-9999');
-    cursoPopup.style.display = 'block';
-
-    var inner = document.getElementById('cp-card');
-    var H = Math.ceil(inner.offsetHeight);
-
-    var cx = 1590 - W - 16;
-    var cy = 300 + (720 - H) / 2;
-    if (cy < 20) cy = 20;
-    if (cy + H > 1060) cy = 1060 - H;
-
-    cursoPopup.setAttribute('x', cx.toFixed(1));
-    cursoPopup.setAttribute('y', cy.toFixed(1));
-    cursoPopup.setAttribute('height', H);
-  }
-
-  function closeCursoPopup() {
-    cursoPopup.style.display = 'none';
-    if (activeCursoRow) activeCursoRow.style.background = '';
-    activeCursoRow = null;
-  }
-
-  fetch('../cursos/datos_catalogo/cursos.json')
-    .then(function (r) { return r.json(); })
-    .then(function (data) {
-      cursosData = data;
-      buildCourseList(data);
-    })
-    .catch(function () {
-      var listEl = document.getElementById('crs-list');
-      if (listEl) listEl.innerHTML =
-        '<div style="font-family:NectoMono,monospace;font-size:8px;color:rgba(255,255,255,0.4);padding:8px 0;letter-spacing:.1em;">Ejecuta con servidor local para ver los cursos.</div>';
-    });
-
-  // ══════════════════════════════════════════════════
 
   var svg       = document.querySelector('svg');
   var hoverArea = document.getElementById('hover-area');
@@ -2027,18 +1762,17 @@
   // (CI / CL) solo tienen al coordinador específico (Morales / Tetzner). CP retiene
   // a Bejares + Faúndez + profesores de Gestión/Adm Financiera (no diseño).
   var regions = {
-    // MOBILE · regiones reubicadas al layout vertical (380 × 1070)
-    grafico:     { cx: 100, cy: 300,  rx: 82,  ry: 68 },
-    industrial:  { cx: 280, cy: 300,  rx: 82,  ry: 68 },
-    textil:      { cx: 100, cy: 470,  rx: 75,  ry: 55 },
-    interaccion: { cx: 280, cy: 470,  rx: 78,  ry: 58 },
-    ci:          { cx: 90,  cy: 730,  rx: 50,  ry: 28 },
-    cl:          { cx: 190, cy: 680,  rx: 50,  ry: 28 },
-    cp:          { cx: 290, cy: 630,  rx: 70,  ry: 32 },
-    dir:         { cx: 190, cy: 838,  rx: 150, ry: 66 },
-    aa:          { cx: 270, cy: 1010, rx: 100, ry: 26 },
-    mc:          { cx: 100, cy: 1010, rx: 70,  ry: 26 },
-    te:          { cx: 300, cy: 935,  rx: 50,  ry: 26 }
+    grafico:     { cx: 600,  cy: 320, rx: 105, ry: 75 },
+    industrial:  { cx: 800,  cy: 292, rx: 100, ry: 75 },
+    textil:      { cx: 1000, cy: 264, rx: 85,  ry: 60 },
+    interaccion: { cx: 1200, cy: 236, rx: 95,  ry: 70 },
+    ci:          { cx: 717,  cy: 603, rx: 50,  ry: 30 },
+    cl:          { cx: 991,  cy: 549, rx: 50,  ry: 30 },
+    cp:          { cx: 1263, cy: 497, rx: 90,  ry: 50 },
+    dir:         { cx: 1173, cy: 663, rx: 130, ry: 60 },
+    aa:          { cx: 707,  cy: 780, rx: 130, ry: 28 },
+    mc:          { cx: 540,  cy: 540, rx: 95,  ry: 50 },
+    te:          { cx: 1440, cy: 677, rx: 60,  ry: 40 }
   };
 
   // Bounds reales de TODOS los nodos · n-filled + n-open (menciones, labs,
@@ -2047,42 +1781,38 @@
   // o tocando el borde de un nodo.
   var filledBounds = [
     // n-filled
-    // MOBILE · bounds del layout vertical
-    { x1: 80,  y1: 790,  x2: 300, y2: 886 },   // DIR
-    { x1: 25,  y1: 716,  x2: 155, y2: 744 },   // CI
-    { x1: 125, y1: 666,  x2: 255, y2: 694 },   // CL
-    { x1: 225, y1: 616,  x2: 355, y2: 644 },   // CP
-    { x1: 35,  y1: 996,  x2: 165, y2: 1024 },  // MC
-    { x1: 183, y1: 996,  x2: 357, y2: 1024 },  // AA
-    { x1: 250, y1: 921,  x2: 350, y2: 949 },   // TE
-    { x1: 90,  y1: 70,   x2: 290, y2: 98 },    // VCM
+    { x1: 1063, y1: 615, x2: 1283, y2: 711 },  // DIR
+    { x1: 652,  y1: 589, x2: 782,  y2: 617 },  // CI
+    { x1: 926,  y1: 535, x2: 1056, y2: 563 },  // CL
+    { x1: 1198, y1: 483, x2: 1328, y2: 511 },  // CP
+    { x1: 475,  y1: 526, x2: 605,  y2: 554 },  // MC
+    { x1: 620,  y1: 766, x2: 794,  y2: 794 },  // AA
+    { x1: 1390, y1: 663, x2: 1490, y2: 691 },  // TE
+    { x1: 1460, y1: 166, x2: 1660, y2: 194 },  // VCM
     // n-open menciones
-    { x1: 25,  y1: 284,  x2: 175, y2: 316 },   // GRÁFICO
-    { x1: 205, y1: 284,  x2: 355, y2: 316 },   // INDUSTRIAL
-    { x1: 25,  y1: 454,  x2: 175, y2: 486 },   // TEXTIL
-    { x1: 205, y1: 454,  x2: 355, y2: 486 },   // INTERACCIÓN
+    { x1: 525,  y1: 304, x2: 675,  y2: 336 },  // GRÁFICO
+    { x1: 725,  y1: 276, x2: 875,  y2: 308 },  // INDUSTRIAL
+    { x1: 925,  y1: 248, x2: 1075, y2: 280 },  // TEXTIL
+    { x1: 1125, y1: 220, x2: 1275, y2: 252 },  // INTERACCIÓN
     // n-open Centro Editorial
-    { x1: 215, y1: 554,  x2: 365, y2: 586 },   // CE
+    { x1: 1245, y1: 404, x2: 1395, y2: 436 },  // CE
     // n-open laboratorios
-    { x1: 20,  y1: 221,  x2: 70,  y2: 239 },   // LAB360
-    { x1: 130, y1: 221,  x2: 180, y2: 239 },   // OTF
-    { x1: 200, y1: 221,  x2: 250, y2: 239 },   // LAMP
-    { x1: 310, y1: 221,  x2: 360, y2: 239 },   // PD
-    { x1: 75,  y1: 423,  x2: 125, y2: 441 },   // LT
-    { x1: 255, y1: 423,  x2: 305, y2: 441 },   // LID
+    { x1: 515,  y1: 241, x2: 565,  y2: 259 },  // LAB360
+    { x1: 635,  y1: 241, x2: 685,  y2: 259 },  // OTF
+    { x1: 715,  y1: 213, x2: 765,  y2: 231 },  // LAMP
+    { x1: 835,  y1: 213, x2: 885,  y2: 231 },  // PD
+    { x1: 975,  y1: 217, x2: 1025, y2: 235 },  // LT
+    { x1: 1175, y1: 191, x2: 1225, y2: 209 },  // LID
     // n-open satélites VCM
-    { x1: 75,  y1: 22,   x2: 125, y2: 40 },    // COM
-    { x1: 255, y1: 22,   x2: 305, y2: 40 },    // ADM
-    { x1: 75,  y1: 122,  x2: 125, y2: 140 },   // LINC
-    { x1: 255, y1: 122,  x2: 305, y2: 140 },   // INT
-    { x1: 165, y1: 160,  x2: 215, y2: 178 }    // EXT
+    { x1: 1438, y1: 91,  x2: 1488, y2: 109 },  // COM
+    { x1: 1632, y1: 91,  x2: 1682, y2: 109 },  // ADM
+    { x1: 1422, y1: 231, x2: 1472, y2: 249 },  // LINC
+    { x1: 1648, y1: 231, x2: 1698, y2: 249 },  // INT
+    { x1: 1508, y1: 288, x2: 1558, y2: 306 }   // EXT
   ];
 
   // Padding = radio del punto (5.2) + 1 px de aire al borde
   var DOT_R = 5.2;
-
-  // MOBILE · tamaño del viewBox vertical (para acotar las cards)
-  var VB_W = 380, VB_H = 1070;
   var DOT_PAD = DOT_R + 1;
 
   function isInsideFilled(x, y) {
@@ -2123,13 +1853,12 @@
   // en VCM y satélites (mismo docente aparece 2 veces, conectado por línea).
   // Coords elegidas fuera de los bounds (con buffer 6.2) para no superponer.
   var secondaryPositions = {
-    // MOBILE · layout vertical
-    vcm:  { x: 190, y: 58 },    // sobre nodo VCM
-    linc: { x: 100, y: 158 },   // bajo satélite LINC
-    int:  { x: 280, y: 158 },   // bajo satélite INT
-    com:  { x: 100, y: 56 },    // bajo satélite COM
-    adm:  { x: 280, y: 56 },    // bajo satélite ADM
-    ext:  { x: 190, y: 194 }    // bajo satélite EXT
+    vcm:  { x: 1560, y: 145 },  // sobre nodo VCM
+    linc: { x: 1447, y: 270 },  // bajo satélite LINC
+    int:  { x: 1673, y: 270 },  // bajo satélite INT
+    com:  { x: 1463, y: 130 },  // bajo satélite COM
+    adm:  { x: 1657, y: 130 },  // bajo satélite ADM
+    ext:  { x: 1533, y: 325 }   // bajo satélite EXT
   };
 
   // Hash determinista por clave de área: cada nodo y sus puntos asociados
@@ -2280,10 +2009,10 @@
     var dotY = parseFloat(dot.getAttribute('cy'));
     var cx = dotX + 14;
     var cy = dotY - H / 2;
-    if (cx + W > VB_W - 10) cx = dotX - W - 14;
-    if (cx < 10) cx = Math.max(10, VB_W - W - 10);
+    if (cx + W > 1920) cx = dotX - W - 14;
+    if (cx < 10) cx = 10;
     if (cy < 10) cy = 10;
-    if (cy + H > VB_H - 10) cy = VB_H - 10 - H;
+    if (cy + H > 1070) cy = 1070 - H;
 
     card.setAttribute('x', cx.toFixed(1));
     card.setAttribute('y', cy.toFixed(1));
@@ -2409,14 +2138,10 @@
 
     var cx = rx + rw + 14;
     var cy = ccy - H / 2;
-    if (cx + W > VB_W - 10) cx = rx - W - 14;
-    if (cx < 10) {
-      // MOBILE · no cabe al lado → va debajo del nodo, centrada
-      cx = Math.max(10, Math.min(ccx - W / 2, VB_W - W - 10));
-      cy = ry + rh + 10;
-    }
+    if (cx + W > 1920) cx = rx - W - 14;
+    if (cx < 10) cx = 10;
     if (cy < 10) cy = 10;
-    if (cy + H > VB_H - 10) cy = ry - H - 10;
+    if (cy + H > 1070) cy = 1070 - H;
 
     nodeInfoCard.setAttribute('x', cx.toFixed(1));
     nodeInfoCard.setAttribute('y', cy.toFixed(1));
@@ -2434,10 +2159,12 @@
   var coordTip    = document.getElementById('coord-tip');
   var coordMarker = document.getElementById('coord-marker');
   hoverArea.addEventListener('mousemove', function (e) {
-    // MOBILE · sobre un punto sólo se indica que es tocable; la ficha
-    // se abre con click/tap en el panel inferior (ver más abajo).
-    var dot = findNearestDot(e.clientX, e.clientY);
+    var dot = findDotAt(e.clientX, e.clientY);
     if (dot) {
+      if (dot !== activeDot) {
+        var idx = +dot.getAttribute('data-idx');
+        openCard(idx, dot);
+      }
       if (activeNodeKey) closeNodeInfo();
       coordTip.classList.remove('visible');
       coordMarker.classList.remove('visible');
@@ -2460,99 +2187,6 @@
     if (activeDot)     closeCard();
     if (activeNodeKey) closeNodeInfo();
     hoverArea.style.cursor = 'crosshair';
-  });
-
-
-  // ==== MOBILE · ficha del docente en panel inferior ====
-  // Los puntos miden ~10 px: el tap busca el punto más cercano dentro de
-  // un radio táctil de 22 px (≈ 44 px de diámetro) usando su posición real
-  // en pantalla, que incluye la flotación animada.
-  var TAP_RADIUS = 22;
-  function findNearestDot(clientX, clientY) {
-    var best = null, bestD = TAP_RADIUS;
-    docentesGroup.querySelectorAll('.docente-point').forEach(function (d) {
-      var r = d.getBoundingClientRect();
-      var dx = r.left + r.width / 2 - clientX;
-      var dy = r.top + r.height / 2 - clientY;
-      var dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < bestD) { bestD = dist; best = d; }
-    });
-    return best;
-  }
-
-  var sheet = document.getElementById('dc-sheet');
-  function setSheetSection(secId, valId, val) {
-    var sec = document.getElementById(secId);
-    var v   = document.getElementById(valId);
-    if (val && String(val).trim()) { v.textContent = val; sec.style.display = ''; }
-    else                           { v.textContent = '';  sec.style.display = 'none'; }
-  }
-  function openSheet(idx, dot) {
-    var doc = docentes[idx];
-    if (!doc) return;
-    if (activeDot) activeDot.classList.remove('is-active');
-    activeDot = dot;
-    dot.classList.add('is-active');
-    if (activeNodeKey) closeNodeInfo();
-
-    var area = nodeInfo[doc.area];
-    var areaEl = document.getElementById('dcs-area');
-    areaEl.textContent = area ? area.title : '';
-    areaEl.style.display = area ? '' : 'none';
-    document.getElementById('dcs-name').textContent = doc.name || '';
-    var cargoEl = document.getElementById('dcs-cargo');
-    cargoEl.textContent = doc.cargo || '';
-    cargoEl.style.display = doc.cargo ? '' : 'none';
-    setSheetSection('dcs-pregrado-section',   'dcs-pregrado',   (doc.pregrado && doc.pregrado !== '—') ? doc.pregrado : '');
-    // Los part-time guardan sus cursos en `postgrados` ("Cursos: …") → etiqueta propia
-    var pg = doc.postgrados || '';
-    var isCursos = pg.indexOf('Cursos: ') === 0;
-    document.getElementById('dcs-postgrados-label').textContent = isCursos ? 'Cursos' : 'Postgrados';
-    setSheetSection('dcs-postgrados-section', 'dcs-postgrados', isCursos ? pg.slice(8) : pg);
-    setSheetSection('dcs-skills-section',     'dcs-skills',     (doc.skills || []).join(' · '));
-
-    sheet.scrollTop = 0;
-    sheet.classList.add('open');
-    sheet.setAttribute('aria-hidden', 'false');
-  }
-  function closeSheet() {
-    sheet.classList.remove('open');
-    sheet.setAttribute('aria-hidden', 'true');
-    if (activeDot) activeDot.classList.remove('is-active');
-    activeDot = null;
-  }
-
-  // Tap sobre el diagrama: punto cercano → abre ficha · fuera → cierra.
-  // Se registra en captura para resolverse antes que menciones/proyectos.
-  document.addEventListener('click', function (e) {
-    if (sheet.contains(e.target)) return;
-    var dot = findNearestDot(e.clientX, e.clientY);
-    if (dot) {
-      openSheet(+dot.getAttribute('data-idx'), dot);
-      e.stopImmediatePropagation();
-      return;
-    }
-    if (sheet.classList.contains('open')) closeSheet();
-  }, true);
-  document.getElementById('dcs-close').addEventListener('click', closeSheet);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
-
-  // Deslizar el panel hacia abajo lo cierra
-  var dragY0 = null;
-  sheet.addEventListener('touchstart', function (e) {
-    dragY0 = sheet.scrollTop <= 0 ? e.touches[0].clientY : null;
-  }, { passive: true });
-  sheet.addEventListener('touchmove', function (e) {
-    if (dragY0 === null) return;
-    var dy = e.touches[0].clientY - dragY0;
-    if (dy > 0) sheet.style.transform = 'translateY(' + dy + 'px)';
-  }, { passive: true });
-  sheet.addEventListener('touchend', function (e) {
-    if (dragY0 === null) return;
-    var dy = e.changedTouches[0].clientY - dragY0;
-    sheet.style.transform = '';
-    dragY0 = null;
-    if (dy > 70) closeSheet();
   });
 
   // ==== Flotación de nodos · cada nodo flota con el timing de su área
@@ -2717,10 +2351,9 @@
       e.stopPropagation();
       return;
     }
-    // 3) Click fuera → apaga todo
+    // 3) Click fuera → apaga ambos
     if (activeMention) clearActivePath();
     if (activeProj)   clearProjActivation();
-    if (typeof closeCursoPopup === 'function') closeCursoPopup();
   }, true);
 
   // ╔════════════════════════════════════════════════════════════════════╗
