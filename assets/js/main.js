@@ -593,6 +593,7 @@
                     if (nameEl) nameEl.textContent = 'Electivo de mención';
                     cell.dataset.nombre = 'Electivo de mención';
                 });
+                _mcAtenuarPorMencion();
                 return;
             }
             const claseColor = 'mi-h-' + mencionesActivas[0];
@@ -605,6 +606,21 @@
                 const nameEl = cell.querySelector('.mi-cell-name');
                 if (nameEl) nameEl.textContent = texto;
                 cell.dataset.nombre = texto;
+            });
+            _mcAtenuarPorMencion();
+        }
+
+        /* Atenúa en la lista del popup los cursos que quedan fuera de la mención elegida.
+           Espeja exactamente lo que hace la grilla: lo encendido es el camino
+           (talleres y electivos de la mención); el resto del plan se atenúa. */
+        function _mcAtenuarPorMencion() {
+            const cards = document.querySelectorAll('.mc-card[data-mc-idx]');
+            if (!cards.length) return;
+            const hayMencion = mencionesActivas.length > 0;
+            cards.forEach(card => {
+                if (!hayMencion) { card.classList.remove('mc-card-atenuado'); return; }
+                const cell = _mcFlat[Number(card.dataset.mcIdx)];
+                card.classList.toggle('mc-card-atenuado', !(cell && cell.classList.contains('mi-camino')));
             });
         }
 
@@ -857,6 +873,7 @@
             html += '</div>';
 
             _mcFadeContent(html, (cont) => {
+                _mcAtenuarPorMencion();
                 const active = cont.querySelector('.mc-card.activo');
                 if (active) setTimeout(() => active.scrollIntoView({ block: 'center', behavior: 'smooth' }), 60);
             });

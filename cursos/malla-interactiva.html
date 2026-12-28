@@ -25,16 +25,6 @@
             </div>
         </div>
 
-        <!-- Etiquetas de mención -->
-        <div class="malla-controles" id="malla-controles">
-            <button class="mi-filtro-btn activo" data-filtro="" onclick="mallaFiltrar(this)">Plan Completo</button>
-            <button class="mi-filtro-btn" data-filtro="grafico" onclick="mallaFiltrar(this)">Diseño Gráfico</button>
-            <button class="mi-filtro-btn" data-filtro="industrial" onclick="mallaFiltrar(this)">Diseño Industrial</button>
-            <button class="mi-filtro-btn" data-filtro="interaccion" onclick="mallaFiltrar(this)">Diseño de Interacción</button>
-            <button class="mi-filtro-btn" data-filtro="indumentaria" onclick="mallaFiltrar(this)">Textil e Indumentaria</button>
-            <button class="mi-filtro-btn mi-filtro-doble" data-filtro="doble" onclick="mallaToggleDoble(this)">+ Doble Mención</button>
-        </div>
-
         <!-- Navegación por categoría de ramo -->
         <div class="malla-controles" id="malla-controles-categoria">
             <button class="mi-ciclo-btn" data-categoria="interdisciplinar" onclick="mallaFiltrarCategoria(this)">Interdisciplinar FAAD</button>
@@ -240,7 +230,16 @@
                     <button class="mc-close" onclick="cerrarMCPopup()" aria-label="Cerrar">✕</button>
                 </div>
                 <div class="mc-body">
-                    <nav class="mc-nav" id="mc-nav"></nav>
+                    <nav class="mc-nav" id="mc-nav" aria-label="Filtrar por mención">
+                        <div class="malla-controles" id="malla-controles">
+                            <button class="mi-filtro-btn activo" data-filtro="" onclick="mallaFiltrar(this)">Plan Completo</button>
+                            <button class="mi-filtro-btn" data-filtro="grafico" onclick="mallaFiltrar(this)">Diseño Gráfico</button>
+                            <button class="mi-filtro-btn" data-filtro="industrial" onclick="mallaFiltrar(this)">Diseño Industrial</button>
+                            <button class="mi-filtro-btn" data-filtro="interaccion" onclick="mallaFiltrar(this)">Diseño de Interacción</button>
+                            <button class="mi-filtro-btn" data-filtro="indumentaria" onclick="mallaFiltrar(this)">Textil e Indumentaria</button>
+                            <button class="mi-filtro-btn mi-filtro-doble" data-filtro="doble" onclick="mallaToggleDoble(this)">+ Doble Mención</button>
+                        </div>
+                    </nav>
                     <div class="mc-content" id="mc-content">
                         <div class="mc-empty">Selecciona un curso</div>
                     </div>

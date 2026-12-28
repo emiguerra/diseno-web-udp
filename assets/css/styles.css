@@ -2436,9 +2436,14 @@
         }
         .mc-close { background: none; border: none; color: rgba(244,244,244,0.45); font-size: 1rem; line-height: 1; cursor: pointer; flex-shrink: 0; transition: color 0.18s; }
         .mc-close:hover { color: #f4f3ee; }
-        .mc-body { display: block; overflow: hidden; height: 100%; }
-        .mc-nav { display: none; }
-        .mc-content { overflow-y: auto; padding: 0; height: 100%; transition: opacity 0.15s ease; }
+        .mc-body { display: flex; flex-direction: column; overflow: hidden; height: 100%; }
+        /* Navegación del popup: las etiquetas de mención viven aquí, no sobre la grilla. */
+        .mc-nav {
+            flex-shrink: 0; padding: 12px 26px;
+            border-bottom: 1px solid #e3e2dc; background: var(--bg);
+        }
+        .mc-nav .malla-controles { margin-bottom: 0; }
+        .mc-content { overflow-y: auto; padding: 0; flex: 1 1 auto; min-height: 0; transition: opacity 0.15s ease; }
         .mc-content.mc-fade-out { opacity: 0; pointer-events: none; }
         .mc-empty {
             display: flex; align-items: center; justify-content: center; height: 100%;
@@ -2460,6 +2465,9 @@
             padding: 0 24px;
         }
         .mc-browse-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
+        /* Curso fuera de la mención elegida: sigue legible y clicable, solo retrocede. */
+        .mc-card-atenuado { opacity: 0.3; transition: opacity 0.18s ease; }
+        .mc-card-atenuado:hover { opacity: 0.65; }
         .mc-card {
             background: #ededea; padding: 18px 18px 20px;
             display: flex; flex-direction: column; justify-content: space-between;
