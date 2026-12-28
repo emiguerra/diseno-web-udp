@@ -8,6 +8,52 @@ es además la **fuente para la migración a WordPress** que hará la agencia.
 
 ---
 
+## Antes de empezar: qué está publicado y dónde
+
+Hay **dos sitios en línea** y se confunden con facilidad:
+
+| | Qué es | Quién lo mantiene |
+|---|---|---|
+| https://emiguerra.github.io/diseno-web-udp/ | Este repositorio, publicado por GitHub Pages. Sitio estático y fuente de la migración. | Este repo |
+| https://diseno.udp.cl/ | El **sitio oficial** de la Escuela, ya en WordPress. | La agencia |
+
+El sitio oficial **no lee este repo en vivo**, salvo una excepción:
+
+- `cursos/convenios-3d.html` se carga por iframe desde GitHub Pages dentro de
+  `https://diseno.udp.cl/escuela/`. **Si se mueve o se renombra, el mapa de
+  convenios del sitio oficial se rompe.**
+- `cursos/diagrama-03-equipo.html` está en el sitio oficial como una **copia**
+  subida a WordPress (`/cms/wp-content/uploads/2026/12/diagrama-03-equipo-1.html`),
+  con las fuentes y los retratos incrustados en base64. Editar aquí no cambia
+  esa copia: hay que regenerarla y volver a subirla.
+- La **malla** del sitio oficial fue reescrita como bloque nativo de WordPress.
+  Ya no es una copia de este repo: ver *Malla · tres copias* más abajo.
+
+### El organigrama vigente es el Diagrama 03
+
+El organigrama tuvo tres generaciones. Solo la última está en uso:
+
+1. `constelacion.html` (+ celular) — **superada**, en `cursos/archivo/`
+2. `diagrama-01-organigrama.html` (+ celular) — **superada**, en `cursos/archivo/`
+3. **`cursos/diagrama-03-equipo.html` — vigente.** Es el que publica el sitio
+   oficial y el que carga `nosotros.html`. Responsivo en un solo archivo: no
+   tiene variante celular aparte.
+
+Ver [`cursos/archivo/LEEME.md`](cursos/archivo/LEEME.md).
+
+### Malla · tres copias, tres estados
+
+| Dónde | Estado |
+|---|---|
+| `https://diseno.udp.cl/escuela/#malla` | Datos idénticos al repo (48 celdas, 0 diferencias). Aporta vista lista, créditos en cada celda, celdas accesibles (`<button>`, `aria-*`) y la descarga del plan **2027**. Le falta el filtro de mención dentro del pop-up. |
+| [cursos/malla-interactiva.html](cursos/malla-interactiva.html) | **La copia a editar.** Única con el filtro de mención dentro del pop-up del curso. Le faltan vista lista, créditos en la celda y celdas accesibles, y enlaza el PDF **2025-1**. |
+| [nosotros.html](nosotros.html) (bloque embebido) | La más antigua: mismas 45 asignaturas, pero **32 con descripciones de relleno** (`"Formación complementaria."`). También enlaza el PDF **2025-1**. |
+
+Al editar la malla, editar `cursos/malla-interactiva.html` —es la copia más
+completa del repo— y recordar que el bloque de `nosotros.html` es otro archivo.
+
+---
+
 ## Entradas rápidas
 
 ### Para la agencia (migración a WordPress)
@@ -33,18 +79,14 @@ es además la **fuente para la migración a WordPress** que hará la agencia.
 | Página | En línea | Archivo |
 |---|---|---|
 | Portada y proyectos | [ver](https://emiguerra.github.io/diseno-web-udp/) | [index.html](index.html) |
-| Nosotros (escuela, docentes, malla, organigrama) | [ver](https://emiguerra.github.io/diseno-web-udp/nosotros.html) | [nosotros.html](nosotros.html) |
+| Nosotros (escuela, docentes, malla, organigrama → Diagrama 03) | [ver](https://emiguerra.github.io/diseno-web-udp/nosotros.html) | [nosotros.html](nosotros.html) |
 | Noticias (incluye Laboral) | [ver](https://emiguerra.github.io/diseno-web-udp/noticias.html) | [noticias.html](noticias.html) |
 | Explora | [ver](https://emiguerra.github.io/diseno-web-udp/explora.html) | [explora.html](explora.html) |
 | Postula (incluye Visita FAAD) | [ver](https://emiguerra.github.io/diseno-web-udp/postula.html) | [postula.html](postula.html) |
-| Organigrama · escritorio (constelación original) | [ver](https://emiguerra.github.io/diseno-web-udp/cursos/constelacion.html) | [cursos/constelacion.html](cursos/constelacion.html) |
-| Organigrama · celular (constelación original) | [ver](https://emiguerra.github.io/diseno-web-udp/cursos/constelacion-mobile.html) | [cursos/constelacion-mobile.html](cursos/constelacion-mobile.html) |
-| Diagrama 01 · Organigrama → constelación (scrollytelling) | [ver](https://emiguerra.github.io/diseno-web-udp/cursos/diagrama-01-organigrama.html) | [cursos/diagrama-01-organigrama.html](cursos/diagrama-01-organigrama.html) |
-| Diagrama 01 · celular | [ver](https://emiguerra.github.io/diseno-web-udp/cursos/diagrama-01-organigrama-mobile.html) | [cursos/diagrama-01-organigrama-mobile.html](cursos/diagrama-01-organigrama-mobile.html) |
 | Diagrama 02 · Proyecto Académico | [ver](https://emiguerra.github.io/diseno-web-udp/cursos/diagrama-02-proyecto-academico.html) | [cursos/diagrama-02-proyecto-academico.html](cursos/diagrama-02-proyecto-academico.html) |
-| Diagrama 03 · Equipo → organigrama → ecosistema (scrollytelling) | [ver](https://emiguerra.github.io/diseno-web-udp/cursos/diagrama-03-equipo.html) | [cursos/diagrama-03-equipo.html](cursos/diagrama-03-equipo.html) |
+| **Diagrama 03 · Equipo → organigrama → ecosistema** — organigrama vigente | [ver](https://emiguerra.github.io/diseno-web-udp/cursos/diagrama-03-equipo.html) | [cursos/diagrama-03-equipo.html](cursos/diagrama-03-equipo.html) |
 | Malla Curricular · interactiva por mención y categoría | [ver](https://emiguerra.github.io/diseno-web-udp/cursos/malla-interactiva.html) | [cursos/malla-interactiva.html](cursos/malla-interactiva.html) |
-| Convenios · vista de planta | [ver](https://emiguerra.github.io/diseno-web-udp/cursos/convenios-3d.html) | [cursos/convenios-3d.html](cursos/convenios-3d.html) |
+| Convenios · vista de planta — **la usa el sitio oficial, no mover** | [ver](https://emiguerra.github.io/diseno-web-udp/cursos/convenios-3d.html) | [cursos/convenios-3d.html](cursos/convenios-3d.html) |
 | Formulario oportunidad laboral | [ver](https://emiguerra.github.io/diseno-web-udp/formularios/oportunidad-laboral.html) | [formularios/oportunidad-laboral.html](formularios/oportunidad-laboral.html) |
 | Formulario visita FAAD | [ver](https://emiguerra.github.io/diseno-web-udp/formularios/visita.html) | [formularios/visita.html](formularios/visita.html) |
 
@@ -56,6 +98,7 @@ es además la **fuente para la migración a WordPress** que hará la agencia.
 | [arquitectura.md](documentacion/arquitectura.md) | Resumen de cómo está armado el sitio |
 | [respuestas-IT.txt](documentacion/respuestas-IT.txt) | Respuestas técnicas para IT / UDP |
 | [plan-panel-admin.md](documentacion/plan-panel-admin.md) | Plan original de panel `/admin` (en pausa por la migración a WordPress) |
+| [correcciones-agencia.md](documentacion/correcciones-agencia.md) | Lista de cambios pendientes en `diseno.udp.cl`, ficha por ficha, para enviar a la agencia |
 
 ---
 
@@ -87,13 +130,14 @@ es además la **fuente para la migración a WordPress** que hará la agencia.
 │   └── vendor/            librerías de terceros
 │
 ├── cursos/
-│   ├── constelacion.html          organigrama, versión escritorio
-│   ├── constelacion-mobile.html   organigrama, versión celular (≤ 768 px)
-│   ├── diagrama-01-organigrama.html         organigrama → constelación (scrollytelling)
-│   ├── diagrama-01-organigrama-mobile.html  ídem, versión celular
 │   ├── diagrama-02-proyecto-academico.html  diagrama del proyecto académico (scrollytelling)
-│   ├── diagrama-03-equipo.html    equipo → organigrama → ecosistema (scrollytelling)
+│   ├── diagrama-03-equipo.html    ORGANIGRAMA VIGENTE: equipo → organigrama
+│   │                              → ecosistema (scrollytelling, responsivo)
+│   ├── malla-interactiva.html     malla por mención y categoría
 │   ├── convenios-3d.html          convenios en vista de planta
+│   │                              (el sitio oficial lo carga por iframe: no mover)
+│   ├── archivo/                   versiones superadas del organigrama,
+│   │                              no se publican (ver archivo/LEEME.md)
 │   ├── datos_catalogo/            cursos.json, cursos.csv e imagenes/
 │   └── scraper_catalogo.py        regenera cursos.json desde el catálogo
 │
@@ -106,7 +150,10 @@ es además la **fuente para la migración a WordPress** que hará la agencia.
 ```
 
 Reglas: los `.html` van en la raíz; todo recurso estático bajo `assets/`;
-rutas siempre **relativas** (`assets/...`); lo que no se usa no vive en el repo.
+rutas siempre **relativas** (`assets/...`); lo que no se usa no vive en el repo,
+con una sola excepción declarada: `cursos/archivo/`, que guarda las versiones
+superadas del organigrama porque son la fuente documentada de datos que siguen
+en uso (ver [`cursos/archivo/LEEME.md`](cursos/archivo/LEEME.md)).
 
 ---
 
@@ -302,3 +349,15 @@ restaurarla (*revert*). El sitio se vuelve a publicar solo.
    proyecto asociado.
 6. **Repositorio:** transferirlo a la organización GitHub `disenoUDP`.
 7. **Agenda:** quitar la lectura en vivo de `rss2json.com`.
+8. **Malla · alinear con el sitio oficial** (ver *Malla · tres copias* arriba):
+   cambiar el PDF `MALLA-DISENO-2025-1.pdf` por el plan 2027; portar la vista
+   lista, el crédito visible en cada celda y las celdas accesibles
+   (`<button>` + `aria-haspopup`/`aria-label` en vez de `onclick` en `<div>`);
+   y llevar al bloque de `nosotros.html` las 32 descripciones que allí siguen
+   siendo texto de relleno.
+9. **Diagrama 03:** el sitio oficial corrigió "Postgrado" por **"Posgrado"**
+   solo en su copia subida a WordPress. Traer esa corrección al repo, o volverá
+   el error la próxima vez que se regenere el archivo.
+10. **Laboratorios:** `nosotros.html` declara **6** y el sitio oficial lista
+    **7** núcleos (LID, Lab 360, Lab OTF, Centro Editorial, LINC, Labtex y
+    Lab Biomateriales). Confirmar la cifra con la Escuela.
