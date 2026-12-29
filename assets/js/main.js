@@ -2212,7 +2212,7 @@
                     titulo: 'Festival 26 Fauna Primavera · Cartel y señalética',
                     num: '(01)', mencion: 'grafico', anio: '2025',
                     tipo: 'Identidad · Festival',
-                    colaboradores: 'Manuel Córdoba',
+                    colaboradores: 'Manuel Córdova',
                     desc: 'Registro fotográfico del Festival 26 Fauna Primavera: cartelería, señalética y producción gráfica del evento. Identidad visual desarrollada en colaboración con el equipo de comunicaciones de la Escuela de Diseño UDP.',
                     img: 'assets/img/fauna_raw.jpg', galeria: ['assets/img/fauna_raw.jpg'],
                 },
