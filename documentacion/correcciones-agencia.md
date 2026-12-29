@@ -28,7 +28,9 @@ el punto 7.
 `/cms/wp-content/uploads/2026/12/diagrama-03-equipo-1.html` es idéntico al del
 repositorio salvo el empaquetado (las fuentes y los retratos van incrustados,
 lo cual está bien) y una mejora que ustedes hicieron y nosotros no teníamos
-("Posgrado" en vez de "Postgrado"). El diagrama no necesita ningún cambio.
+("Posgrado" en vez de "Postgrado"). **El contenido del diagrama no cambia.** Lo
+que sí cambió en el repositorio es el comportamiento: ahora cada docente del
+organigrama enlaza a su ficha. Hay que volver a subir el archivo (ver punto 8).
 
 **Lo que sí está desfasado es otra cosa:** las listas de **Equipo docente** y
 **Núcleos**, que se mantienen como contenido de WordPress aparte del diagrama.
@@ -189,6 +191,36 @@ que falta es replicarlo en WordPress.
 
 ---
 
+## 8. Resubir el organigrama embebido: los docentes ahora enlazan a su ficha
+
+Cambio de **comportamiento** del diagrama, no de contenido. Afecta solo al
+archivo del organigrama que está embebido en `/escuela/`.
+
+- **Dónde:** el archivo subido en
+  `/cms/wp-content/uploads/.../diagrama-03-equipo-1.html` (el que se embebe en
+  `/escuela/`).
+- **Qué hace ahora** (en el repositorio, `cursos/diagrama-03-equipo.html`): al
+  hacer clic en una persona del organigrama —su punto, su círculo o su nombre en
+  el listado de la derecha— se abre su ficha `/docentes/<slug>/` en una pestaña
+  nueva. Además, al pasar el cursor por un nombre del listado se enciende **solo
+  su punto** (antes encendía también sus ramos y atenuaba la lista).
+- **A quiénes enlaza:** a las **57 personas del organigrama que hoy tienen ficha
+  publicada** en `/docentes/`. Las personas sin ficha no enlazan (no pasa nada al
+  hacer clic). Es decir, las 6 fichas del punto 3 y, en general, quien no tenga
+  ficha, quedan sin enlace hasta que exista la ficha.
+- **Qué hacer:** reemplazar el archivo embebido por la versión actual del
+  repositorio, manteniendo el mismo empaquetado que ya usan (fuentes y retratos
+  incrustados). No hay que tocar nada más de WordPress.
+- **Ojo con los slugs:** los enlaces usan el slug **tal como existe hoy** en el
+  sitio (por ejemplo `manuel-cordoba` y `angello-garcia-bassi`). Si al resolver
+  los puntos 1, 3 o 6 cambia el slug de alguna ficha, hay que actualizar también
+  el enlace en el diagrama para que no quede roto; avísennos y lo regeneramos.
+- **Cómo comprobarlo:** en `/escuela/`, abrir el organigrama y hacer clic en una
+  persona con ficha (p. ej. Aarón Montoya) → debe abrir
+  `/docentes/aaron-montoya-moraga/` en una pestaña nueva.
+
+---
+
 ## Resumen para priorizar
 
 | # | Cambio | Esfuerzo | ¿Necesita confirmación previa? |
@@ -201,9 +233,11 @@ que falta es replicarlo en WordPress.
 | 5 | Agregar Pañol Digital a Núcleos | — | Sí, la Escuela confirma |
 | 6 | Angelo / Angello | — | Sí, no tocar aún |
 | 7 | Mover el filtro de mención al pop-up | — | No |
+| 8 | Resubir el organigrama (ahora enlaza a las fichas) | — | No |
 
-Los puntos **1.1, 1.2, 3, 4 y 7 se pueden hacer de inmediato**, sin esperar
-respuesta de nadie: 8 cambios en 8 fichas, más el traslado del filtro.
+Los puntos **1.1, 1.2, 3, 4, 7 y 8 se pueden hacer de inmediato**, sin esperar
+respuesta de nadie: 8 cambios en 8 fichas, el traslado del filtro y la resubida
+del organigrama.
 
 ---
 
@@ -218,5 +252,8 @@ y la comparamos de forma automática contra el repositorio, campo por campo.
   `/cms/wp-content/uploads/2026/12/`, descontando el empaquetado en base64.
 - El equipo se comparó contra los datos del organigrama, emparejando por
   nombre y primer apellido.
+- Los enlaces del organigrama (punto 8) se armaron con los slugs reales de
+  `/escuela/` y se verificaron uno por uno: las 57 fichas responden 200 y el
+  clic abre la URL correcta.
 
 Cuando apliquen los cambios, repetimos la comparación y confirmamos.
